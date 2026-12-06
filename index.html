@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OPS Juniors">
+<meta name="theme-color" content="#131a30">
+<title>OPS JUNIORS' Activity Game — Play the Books &amp; Movies</title>
+<style>
+:root{
+  --ink:#1c2440; --muted:#5b6a8c; --paper:#ffffff;
+  --chain:#0e9f6e; --chain-dark:#0b7a55;
+  --mind:#d97706; --mind-dark:#b45309;
+  --accent:#f0562e; --accent-dark:#c7431f;
+  --good:#12a15c; --bad:#e5484d;
+  --line:rgba(28,36,64,.09);
+  --shadow:0 10px 30px rgba(28,36,64,.09);
+  --shadow-sm:0 4px 14px rgba(28,36,64,.08);
+  --radius:22px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:linear-gradient(180deg,#e7efff 0%,#f5f8ff 42%,#fff7e9 100%);
+  color:var(--ink); min-height:100vh; line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{letter-spacing:-.01em; font-weight:800;}
+button{font-family:inherit; cursor:pointer; border:none; border-radius:999px; transition:transform .12s ease, box-shadow .12s ease, background .12s ease;}
+button:focus-visible, a:focus-visible, input:focus-visible{outline:3px solid #7db4ff; outline-offset:2px;}
+header.top{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  padding:12px 16px; color:#fff; position:sticky; top:0; z-index:20;
+  background:rgba(19,27,52,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 6px 24px rgba(19,27,52,.25);
+}
+header.top .logo{font-weight:800; letter-spacing:.02em; font-size:1.02rem;}
+header.top .logo span{color:#ffc531;}
+header.top .spacer{flex:1;}
+.chipbtn{background:#ffc531; color:#1c2440; font-weight:700; padding:9px 16px; font-size:.93rem; box-shadow:var(--shadow-sm);}
+.chipbtn:hover{transform:translateY(-1px);}
+.chipbtn.ghost{background:rgba(255,255,255,.08); color:#fff; border:1.5px solid rgba(255,197,49,.85); box-shadow:none;}
+.chipbtn[aria-pressed="true"]{background:var(--good); color:#fff;}
+.starpill{background:#fff; color:#1c2440; border-radius:999px; padding:7px 13px; font-weight:800; box-shadow:var(--shadow-sm);}
+main{max-width:1040px; margin:0 auto; padding:22px 16px 44px;}
+.hero{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  padding:26px 22px; box-shadow:var(--shadow); text-align:center;
+}
+.hero h1{margin:4px 0 8px; font-size:clamp(1.55rem,5vw,2.35rem);}
+.hero p{margin:4px auto; max-width:660px; font-size:clamp(.96rem,2.6vw,1.07rem); color:#33405e;}
+.cast{display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin:16px 0 4px;}
+.cast figure{margin:0; width:104px;}
+.cast img{width:104px; height:104px; object-fit:cover; object-position:top; border-radius:50%; border:3px solid #ffc531; background:#eef2f9; box-shadow:var(--shadow-sm);}
+.cast figcaption{font-weight:700; font-size:.9rem; margin-top:6px;}
+.bandrow{display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; margin:16px 0 4px;}
+.bandrow .lbl{font-weight:800;}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:16px; margin-top:16px;}
+.actcard{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:18px;
+  text-align:left; box-shadow:var(--shadow-sm); border-top:6px solid var(--chain);
+  display:flex; flex-direction:column; gap:7px; min-height:176px;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.actcard:hover{transform:translateY(-3px); box-shadow:var(--shadow);}
+.actcard.mind{border-top-color:var(--mind);}
+.actcard h3{margin:0; font-size:1.1rem;}
+.actcard .desc{font-size:.93rem; color:#33405e; flex:1;}
+.actcard .tie{font-size:.79rem; font-weight:600; color:var(--muted);}
+.actcard .play{align-self:flex-start; background:linear-gradient(180deg,#12b981,var(--chain-dark)); color:#fff; font-weight:800; padding:10px 20px; font-size:.98rem; box-shadow:0 4px 12px rgba(11,122,85,.35);}
+.actcard.mind .play{background:linear-gradient(180deg,#f59e0b,var(--mind-dark)); box-shadow:0 4px 12px rgba(180,83,9,.35);}
+.actcard .play:active{transform:scale(.97);}
+.actcard .done{font-weight:800; color:var(--good); font-size:.9rem; min-height:1.1em;}
+.lanehead{margin:26px 0 2px; font-size:1.28rem;}
+.lanehead small{font-weight:600; color:var(--muted); font-size:.85rem;}
+footer{max-width:1040px; margin:0 auto; padding:0 16px 36px; text-align:center; color:#44506e; font-size:.9rem;}
+footer a{color:var(--chain-dark); font-weight:700;}
+.famlinks{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:10px 0;}
+.famlinks a{background:#fff; border:1px solid var(--line); padding:10px 16px; border-radius:999px; box-shadow:var(--shadow-sm); text-decoration:none;}
+/* ---------- game screen ---------- */
+#gameView{display:none;}
+.gamehead{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;}
+.gamehead h2{margin:0; font-size:clamp(1.2rem,4vw,1.55rem); flex:1;}
+.stage{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  padding:22px; box-shadow:var(--shadow); min-height:340px;
+}
+.speaker{display:flex; gap:12px; align-items:center; margin-bottom:14px;}
+.speaker img{width:64px; height:64px; border-radius:50%; object-fit:cover; object-position:top; border:3px solid #ffc531; background:#eef2f9; box-shadow:var(--shadow-sm);}
+.speaker .bubble{background:#fff8e1; border:1px solid #f3d67b; border-radius:16px; padding:12px 16px; font-size:clamp(.97rem,2.8vw,1.08rem); font-weight:600; flex:1; box-shadow:var(--shadow-sm);}
+.feedback{min-height:1.5em; font-weight:800; font-size:1.04rem; margin:10px 0;}
+.feedback.good{color:var(--good);} .feedback.bad{color:var(--bad);}
+.bigbtn{background:linear-gradient(180deg,#ff7043,var(--accent-dark)); color:#fff; font-weight:800; padding:13px 26px; font-size:1.08rem; box-shadow:0 6px 16px rgba(199,67,31,.35);}
+.bigbtn:active{transform:scale(.97);}
+.bigbtn.green{background:linear-gradient(180deg,#12b981,#0b7a55); box-shadow:0 6px 16px rgba(11,122,85,.35);}
+.bigbtn:disabled{opacity:.45; cursor:default; box-shadow:none;}
+/* chain blocks */
+.chainrow{display:flex; gap:9px; flex-wrap:wrap; justify-content:center; margin:14px 0;}
+.block{
+  width:88px; height:88px; border-radius:18px; background:linear-gradient(180deg,#ffffff,#f2f6fc); border:2px solid #c3d2e6;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  font-weight:800; font-size:1.3rem; position:relative; user-select:none; box-shadow:var(--shadow-sm); color:var(--ink);
+}
+.block .seal{font-size:.7rem; font-weight:700; color:var(--muted); letter-spacing:.03em;}
+.block.linked{border-color:var(--good); background:linear-gradient(180deg,#eefbf4,#dcf5e7);}
+.block.fake{border-color:var(--bad); background:linear-gradient(180deg,#fff1f1,#ffe0e0);}
+.block.pick{cursor:pointer; transition:transform .12s ease, border-color .12s ease;}
+.block.pick:hover{transform:translateY(-3px); border-color:var(--accent);}
+.block.shake{animation:shake .35s;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.slotrow{display:flex; gap:9px; justify-content:center; margin:10px 0; flex-wrap:wrap;}
+.slot{width:88px; height:88px; border-radius:18px; border:2px dashed #bfcfe4; display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:#b3c3da; background:#f7fafd;}
+.slot.filled{border-style:solid; border-color:var(--good); background:linear-gradient(180deg,#eefbf4,#dcf5e7); color:var(--ink); font-size:1.02rem; font-weight:800; flex-direction:column; box-shadow:var(--shadow-sm);}
+/* sorter */
+.itemcard{
+  background:#fff8e1; border:2px solid #f3d67b; border-radius:18px; padding:18px;
+  text-align:center; font-size:clamp(1.18rem,4vw,1.55rem); font-weight:800; margin:12px auto; max-width:440px; box-shadow:var(--shadow-sm);
+}
+.bins{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+.bin{
+  min-width:170px; flex:1; max-width:330px; padding:18px 12px; border-radius:18px; font-size:1.08rem; font-weight:800; color:#fff;
+  box-shadow:var(--shadow-sm);
+}
+.bin:active{transform:scale(.98);}
+.bin.share{background:linear-gradient(180deg,#12b981,#0b7a55);} .bin.secret{background:linear-gradient(180deg,#8b5cf6,#6d28d9);}
+.bin.need{background:linear-gradient(180deg,#12b981,#0b7a55);} .bin.want{background:linear-gradient(180deg,#f59e0b,#b45309);}
+/* choice cards */
+.choices{display:flex; flex-direction:column; gap:10px; max-width:640px; margin:10px auto;}
+.choice{
+  background:#fff; border:2px solid #c3d2e6; border-radius:16px; padding:15px 17px;
+  font-size:1.04rem; font-weight:700; text-align:left; width:100%; color:var(--ink); box-shadow:var(--shadow-sm);
+}
+.choice:hover{border-color:var(--accent);}
+.choice.right{border-color:var(--good); background:#eefbf4;}
+.choice.wrong{border-color:var(--bad); background:#fff1f1;}
+.dealpair{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+.deal{
+  background:#fff; border:2px solid #c3d2e6; border-radius:18px; padding:18px; width:232px;
+  font-size:1.08rem; font-weight:800; text-align:center; color:var(--ink); box-shadow:var(--shadow-sm);
+}
+.deal:hover{border-color:var(--mind);}
+/* pockets / iso */
+.pockets{display:flex; flex-direction:column; gap:10px; max-width:640px; margin:0 auto;}
+.pocket{border:2px solid #c3d2e6; border-radius:16px; padding:12px 15px; background:#f8fafd;}
+.pocket .plabel{font-weight:800; font-size:.82rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em;}
+.pocket .pval{font-size:1.1rem; font-weight:800; min-height:1.4em;}
+.pocket.filled{border-color:var(--good); background:#eefbf4;}
+.chips{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:12px;}
+.chip{background:#fff; border:2px solid #f3d67b; padding:10px 15px; font-weight:700; font-size:.99rem; border-radius:999px; color:var(--ink); box-shadow:var(--shadow-sm);}
+.chip.sel{border-color:var(--accent); background:#ffe9df;}
+.stones{display:flex; align-items:center; gap:6px; justify-content:center; flex-wrap:wrap; margin:14px 0;}
+.stone{background:#bfe3f7; border-radius:50% 50% 46% 46%; padding:12px 14px; font-weight:800; font-size:.9rem; border:2px solid #7cb8dd; color:var(--ink);}
+.stone.lit{background:#ffc531; border-color:#d9a400;}
+.arrow{font-weight:800; color:var(--muted);}
+/* token designer */
+.crayons{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 12px;}
+.crayon{width:52px; height:52px; border-radius:14px; border:2px solid rgba(28,36,64,.18); font-size:1.25rem;}
+.crayon.sel{border-color:#1c2440; transform:scale(1.1);}
+.optrow{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 12px;}
+.opt{background:#fff; border:2px solid #c3d2e6; padding:10px 16px; font-weight:700; border-radius:999px; color:var(--ink);}
+.opt.sel{border-color:var(--accent); background:#ffe9df;}
+.tokencard{
+  max-width:420px; margin:14px auto; border-radius:20px; padding:22px; color:#fff; text-align:center;
+  box-shadow:0 14px 30px rgba(28,36,64,.28);
+}
+.tokencard .tsym{font-size:3rem; line-height:1;}
+.tokencard .tname{font-size:1.5rem; font-weight:800; margin:4px 0;}
+.tokencard table{margin:10px auto 0; text-align:left; font-size:.95rem; border-collapse:collapse;}
+.tokencard td{padding:2px 8px;} .tokencard td:first-child{opacity:.85; font-weight:600;}
+input.namein{
+  font-family:inherit; font-size:1.08rem; font-weight:700; padding:11px 15px; border-radius:14px;
+  border:2px solid #c3d2e6; width:min(340px,90%); color:var(--ink); background:#fff;
+}
+/* plant a coin */
+.garden{display:flex; gap:18px; justify-content:center; flex-wrap:wrap; margin:14px 0;}
+.pot{width:232px; border-radius:18px; padding:15px; text-align:center; background:#f8fafd; border:2px solid #c3d2e6;}
+.pot .plants{font-size:2rem; min-height:2.6em; line-height:1.25; word-break:break-all;}
+.coinbank{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:10px 0;}
+.coin{width:56px; height:56px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#ffe680,#ffb700); border:2px solid #d9a400; font-weight:800; font-size:1.15rem; color:#7a5a00; box-shadow:var(--shadow-sm);}
+.coin.spent{opacity:.25;}
+/* certificate */
+#certView{display:none;}
+#connectionsView{display:none;}
+#parentsView{display:none;}
+#installView{display:none;}
+#playView{display:none;}
+#coursesView{display:none;}
+#courseView{display:none;}
+#lessonView{display:none;}
+#testView{display:none;}
+#walletView{display:none;}
+#messageView{display:none;}
+#goddessView{display:none;}
+#feedbackView{display:none;}
+.lessonrow{
+  display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+  background:#fff; border:2px solid #c3d2e6; border-radius:16px; padding:15px 17px;
+  font-size:1.02rem; font-weight:700; color:var(--ink); box-shadow:var(--shadow-sm); margin:0 0 10px;
+}
+.lessonrow:hover{border-color:var(--accent);}
+.lessonrow .ldone{margin-left:auto; font-weight:800; color:var(--good); white-space:nowrap;}
+.lessonbody p{font-size:clamp(1rem,2.8vw,1.1rem); margin:10px 0;}
+.choice.sel{border-color:var(--accent); background:#ffe9df;}
+/* goddess floating head + idle bubble */
+#goddessHead{
+  position:fixed; left:14px; bottom:14px; z-index:31; width:54px; height:54px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #ffe9a8, #ffc531 60%, #e0a800);
+  font-size:1.45rem; box-shadow:0 6px 18px rgba(19,26,48,.35); border:2.5px solid #fff;
+  display:flex; align-items:center; justify-content:center; padding:0;
+}
+#goddessHead.pulse{animation:gpulse 1.2s ease-in-out infinite;}
+@keyframes gpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+#goddessBubble{
+  position:fixed; left:76px; bottom:26px; z-index:31; max-width:230px; display:none;
+  background:#fff; border:2px solid #ffc531; color:var(--ink); font-weight:700; font-size:.92rem;
+  border-radius:16px; padding:10px 13px; box-shadow:var(--shadow);
+}
+#goddessBubble.show{display:block;}
+.gmsg{border-radius:16px; padding:11px 14px; margin:8px 0; font-size:1rem;}
+.gmsg.q{background:#eef2f9; font-weight:700; text-align:right;}
+.gmsg.a{background:#fff8e1; border:1px solid #f3d67b;}
+/* parent gate */
+#gateModal{
+  position:fixed; inset:0; z-index:60; background:rgba(19,26,48,.55);
+  align-items:center; justify-content:center; padding:16px;
+}
+.gatecard{background:#fff; border-radius:22px; padding:24px; max-width:400px; width:100%; text-align:center; box-shadow:var(--shadow);}
+.gatecard .namein{width:100%; text-align:center;}
+.addr{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem; word-break:break-all; background:#f2f6fc; border:1.5px solid #c3d2e6; border-radius:12px; padding:10px 12px;}
+.wordgrid{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px 0;}
+.wordgrid span{background:#fff8e1; border:1.5px solid #f3d67b; border-radius:10px; padding:7px 11px; font-weight:800;}
+/* ---------- play-it-on (console / VR readiness) ---------- */
+.playtiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:14px 0;}
+.playtile{
+  border:2px solid #c3d2e6; border-radius:18px; padding:18px 16px; text-align:center;
+  background:linear-gradient(180deg,#ffffff,#f2f6fc); box-shadow:var(--shadow-sm);
+}
+.playtile .picon{font-size:2.6rem; line-height:1;}
+.playtile h3{margin:8px 0 4px; font-size:1.15rem;}
+.playtile p{font-size:.92rem; color:#33405e; margin:6px 0;}
+.soonbadge{
+  display:inline-block; background:#ffc531; color:#1c2440; font-weight:800; font-size:.8rem;
+  letter-spacing:.06em; padding:5px 13px; border-radius:999px; margin-top:4px;
+}
+.padstatus{
+  display:inline-block; font-weight:800; font-size:.95rem; padding:9px 16px; border-radius:999px;
+  background:#eef2f9; border:2px solid #c3d2e6; color:#33405e; margin-top:8px;
+}
+.padstatus.on{background:#eefbf4; border-color:var(--good); color:#0b7a55;}
+button.gpfocus{outline:4px solid var(--accent) !important; outline-offset:3px; box-shadow:0 0 0 6px rgba(240,86,46,.18);}
+#vrScene{
+  position:relative; height:190px; border-radius:18px; overflow:hidden; cursor:grab;
+  border:2px solid #7cb8dd; touch-action:pan-y; user-select:none; -webkit-user-select:none;
+  background:linear-gradient(180deg,#a8d8ff 0%,#d8efff 55%,#b9e6a8 55.2%,#8fd07e 100%);
+  box-shadow:var(--shadow-sm);
+}
+#vrScene:active{cursor:grabbing;}
+#vrWorld{position:absolute; top:0; left:0; height:100%; width:220%; will-change:transform;}
+#vrWorld .vrthing{position:absolute; bottom:16%; font-size:3rem; transform:translateX(-50%);}
+/* large / TV-size screens: use the width, keep cards readable */
+@media (min-width:1600px){
+  main,footer{max-width:1400px;}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));}
+  body{font-size:1.12rem;}
+}
+/* low-power devices: lighter effects (auto quality scaling adds .litefx) */
+body.litefx *{box-shadow:none !important; transition:none !important;}
+body.litefx header.top{backdrop-filter:none; -webkit-backdrop-filter:none;}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; animation:none !important;}
+}
+#backTopBtn{
+  position:fixed; right:16px; bottom:16px; z-index:30;
+  background:#131a30; color:#ffc531; font-weight:800; padding:11px 18px;
+  box-shadow:0 8px 22px rgba(19,26,48,.35); display:none; font-size:.95rem;
+}
+#backTopBtn.show{display:block;}
+.conncard,.installcard{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  padding:22px; box-shadow:var(--shadow); max-width:720px; margin:0 auto 16px;
+}
+.conncard h2,.installcard h2{margin-top:0;}
+.conncard a{color:var(--chain-dark); font-weight:700;}
+.installcard ol{padding-left:22px;}
+.installcard li{margin:6px 0;}
+.footer-connections{
+  background:none; border:none; color:var(--chain-dark); font-weight:700;
+  font-size:.9rem; padding:2px 6px; text-decoration:underline; cursor:pointer;
+}
+.cert{
+  background:#fffdf6; border:5px double #c9a227; border-radius:14px; padding:32px 24px; text-align:center;
+  max-width:720px; margin:10px auto; box-shadow:var(--shadow);
+}
+.cert h2{margin:6px 0; font-size:clamp(1.4rem,5vw,2rem);}
+.cert .cname{font-size:clamp(1.5rem,6vw,2.2rem); font-weight:800; color:var(--chain-dark); border-bottom:3px solid #ffc531; display:inline-block; padding:2px 18px; margin:8px 0;}
+.cert .cast{display:flex; justify-content:center; gap:8px;}
+.cert .cast img{width:64px; height:64px; border-radius:50%; object-fit:cover; object-position:top; border:3px solid #ffc531;}
+@media print{
+  body{background:#fff;} header.top, #homeView, #gameView, #connectionsView, #installView, #parentsView, #playView, #coursesView, #courseView, #lessonView, #testView, #walletView, #messageView, #goddessView, #feedbackView, #backTopBtn, #goddessHead, #goddessBubble, .noprint{display:none !important;}
+  #certView{display:block !important;} .cert{box-shadow:none;}
+}
+@media (max-width:480px){
+  .block,.slot{width:66px; height:66px; font-size:1.02rem;}
+  .cast figure{width:80px;} .cast img{width:80px; height:80px;}
+  .stage{padding:16px;}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">OPS JUNIORS' <span>ACTIVITY GAME</span></div>
+  <div class="spacer"></div>
+  <div class="starpill" id="starPill" aria-label="Stars earned">★ 0</div>
+  <button class="chipbtn ghost" id="soundBtn" aria-pressed="true" title="Sound on or off">🔊 Sound</button>
+  <button class="chipbtn ghost" id="installBtn">📲 Install</button>
+  <button class="chipbtn" id="homeBtn">🏠 Home</button>
+</header>
+
+<main>
+  <!-- ============ HOME ============ -->
+  <section id="homeView">
+    <div class="hero">
+      <h1>Play the Books. Play the Movies. 🎬📚</h1>
+      <p>Welcome, Junior! The Keeper, Maya, Jonah and Priya turned their books and movies into games you can <b>do</b>. Build the chain, catch the fake link, plant a coin, hunt the great deal — and earn your stars!</p>
+      <div class="cast">
+        <figure><img src="assets/head_keeper.png" alt="The Keeper"><figcaption>The Keeper</figcaption></figure>
+        <figure><img src="assets/head_maya.png" alt="Maya"><figcaption>Maya</figcaption></figure>
+        <figure><img src="assets/head_jonah.png" alt="Jonah"><figcaption>Jonah</figcaption></figure>
+        <figure><img src="assets/head_priya.png" alt="Priya"><figcaption>Priya</figcaption></figure>
+      </div>
+      <div class="bandrow" role="group" aria-label="Choose your age band">
+        <span class="lbl">I am:</span>
+        <button class="chipbtn" id="bandYoung" aria-pressed="true">Ages 4–7 · Little Juniors</button>
+        <button class="chipbtn" id="bandOld" aria-pressed="false">Ages 8–13 · Big Juniors</button>
+      </div>
+      <p style="font-size:.88rem;color:#5a6a86;">Grown-ups: every game names the book part and movie it comes from — read it, watch it, then play it!</p>
+    </div>
+
+    <h2 class="lanehead">🔗 OPS JUNIORS' BLOCKCHAIN <small>— from the book &amp; Movies 1–9</small></h2>
+    <div class="grid" id="gridChain"></div>
+
+    <h2 class="lanehead">🌟 OPS JUNIORS' MINDSET <small>— from the book &amp; Movies 10–18</small></h2>
+    <div class="grid" id="gridMind"></div>
+
+    <div class="hero" style="margin-top:22px;">
+      <h2 style="margin:4px 0;">🏆 Junior Keeper Certificate</h2>
+      <p id="certTeaser">Finish all 10 activities to earn your certificate!</p>
+      <button class="bigbtn green" id="openCertBtn" disabled>My Certificate</button>
+    </div>
+
+    <div class="hero" style="margin-top:22px;">
+      <h2 style="margin:4px 0;">🎮 Play It On…</h2>
+      <p>See where else you can play — and play this game with a real game controller today!</p>
+      <button class="bigbtn" id="openPlayBtn">See Where Else You Can Play</button>
+    </div>
+
+    <div class="hero" style="margin-top:22px;">
+      <h2 style="margin:4px 0;">📚 Courses</h2>
+      <p>Learn the books lesson by lesson — short reads, quick checks, and your progress saved on this device.</p>
+      <button class="bigbtn green" id="openCoursesBtn">Open the Courses</button>
+    </div>
+
+    <div class="hero" style="margin-top:22px;">
+      <h2 style="margin:4px 0;">👛 My Wallet</h2>
+      <p>Your very own real Bitcoin wallet, right inside the game — set up with a grown-up.</p>
+      <button class="bigbtn" id="openWalletBtn">Open My Wallet</button>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="gameView">
+    <div class="gamehead">
+      <button class="chipbtn" id="backBtn">⬅ All Games</button>
+      <h2 id="gameTitle"></h2>
+      <div class="starpill" id="gameTie"></div>
+    </div>
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <!-- ============ CERTIFICATE ============ -->
+  <section id="certView">
+    <div class="cert">
+      <div style="font-size:2rem;">🏆</div>
+      <h2>Junior Keeper Certificate</h2>
+      <p>This certificate is proudly presented to</p>
+      <div class="cname" id="certName">A Great Junior</div>
+      <p>for finishing all 10 OPS JUNIORS' activities —<br>
+      checking the chain from the beginning to the end,<br>
+      keeping keys safe, writing messages the world can read,<br>
+      planting coins, spotting great deals, and keeping your word.</p>
+      <p><b>OPS JUNIORS' BLOCKCHAIN · OPS JUNIORS' MINDSET</b></p>
+      <div class="cast">
+        <img src="assets/head_keeper.png" alt="The Keeper">
+        <img src="assets/head_maya.png" alt="Maya">
+        <img src="assets/head_jonah.png" alt="Jonah">
+        <img src="assets/head_priya.png" alt="Priya">
+      </div>
+      <p style="margin-bottom:0;">Signed, <b>The Keeper</b> · Author of the books: <b>Honorable Jay Ladon Dickey Sr. EL</b></p>
+    </div>
+    <div class="noprint" style="text-align:center; margin-top:14px;">
+      <input class="namein" id="certNameIn" type="text" maxlength="30" placeholder="Type your name here" aria-label="Your name for the certificate">
+      <div style="margin-top:12px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="bigbtn green" id="printCertBtn">🖨️ Print My Certificate</button>
+        <button class="chipbtn" id="certBackBtn" style="background:#22304a;color:#fff;">⬅ Back to Games</button>
+      </div>
+      <p style="font-size:.85rem;color:#5a6a86;">Your name stays right here on this device — nothing is sent anywhere.</p>
+    </div>
+  </section>
+
+  <!-- ============ CONNECTIONS ============ -->
+  <section id="connectionsView">
+    <div class="conncard">
+      <h2>Connections</h2>
+      <p>More places to read, watch, and play with the OPS Juniors:</p>
+      <div class="famlinks">
+        <a href="../childrens-book-app/index.html">📖 Read OPS JUNIORS' BLOCKCHAIN (Book App)</a>
+        <a href="../ops-juniors-mindset-app/index.html">📗 Read OPS JUNIORS' MINDSET (Book App)</a>
+      </div>
+      <p>🎬 The movies play on the <a href="https://www.youtube.com/@DominionNetworkOfficial">Dominion Network YouTube channel</a> — watch them there, then come back and play them here.</p>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="chipbtn" id="connectionsBackBtn" style="background:#22304a;color:#fff;">⬅ Back to Games</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOR PARENTS ============ -->
+  <section id="parentsView">
+    <div class="conncard">
+      <h2>For Parents &amp; Guardians</h2>
+      <p>This game has no ads, no buying, and no sign-ups for children, and nothing about your child is collected.</p>
+      <p>Program terms for OPS Juniors live in the <b>Dominion youth program agreement</b> — the agreement parents and guardians sign. That agreement is where the program's terms are kept; they are not in this children's game.</p>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="chipbtn" id="parentsBackBtn" style="background:#22304a;color:#fff;">⬅ Back to Games</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PLAY IT ON (CONSOLE / VR READINESS) ============ -->
+  <section id="playView">
+    <div class="conncard">
+      <h2>🎮 Play It On…</h2>
+      <div class="playtiles">
+        <div class="playtile" id="tilePlaystation">
+          <div class="picon">🎮</div>
+          <h3>PlayStation</h3>
+          <span class="soonbadge">COMING SOON</span>
+        </div>
+        <div class="playtile" id="tileXbox">
+          <div class="picon">🟢</div>
+          <h3>Xbox</h3>
+          <span class="soonbadge">COMING SOON</span>
+        </div>
+        <div class="playtile" id="tileVR">
+          <div class="picon">🥽</div>
+          <h3>VR Headset</h3>
+          <span class="soonbadge">COMING SOON</span>
+        </div>
+        <div class="playtile" id="tilePlayTogether">
+          <div class="picon">🌍</div>
+          <h3>Play Together</h3>
+          <span class="soonbadge">COMING SOON</span>
+        </div>
+        <button class="playtile" id="tileBuildMessage" type="button">
+          <div class="picon">✉️</div>
+          <h3>Build a Message</h3>
+        </button>
+      </div>
+
+      <h3>🥽 Check This Device for VR</h3>
+      <button class="chipbtn" id="vrBtn" style="background:#22304a;color:#fff;">🥽 Check This Device for VR</button>
+      <p id="vrStatus" aria-live="polite">Tap the button and we will check this device.</p>
+
+      <h3>🥽 Practice Looking Around</h3>
+      <p>A practice window — drag it with your finger or mouse (or use a controller) to look left and right.</p>
+      <div id="vrScene" aria-label="Practice look-around window — drag to look around">
+        <div id="vrWorld">
+          <span class="vrthing" style="left:6%;">🌳</span>
+          <span class="vrthing" style="left:20%;">🏠</span>
+          <span class="vrthing" style="left:36%;">🚂</span>
+          <span class="vrthing" style="left:52%;">🌉</span>
+          <span class="vrthing" style="left:68%;">🏰</span>
+          <span class="vrthing" style="left:84%;">🌳</span>
+          <span class="vrthing" style="left:96%;">⭐</span>
+        </div>
+      </div>
+      <h3>🎮 Play With a Controller — Works Today!</h3>
+      <p>Plug in or pair a game controller — an Xbox controller, a PlayStation controller, or another game pad — and you can play this whole game with it:</p>
+      <p>🕹️ <b>D-pad or left stick</b> — move the glowing ring &nbsp;·&nbsp; 🅰️ <b>A / Cross button</b> — choose &nbsp;·&nbsp; 🅱️ <b>B / Circle button</b> — go back</p>
+      <div><span class="padstatus" id="padStatus" aria-live="polite">No controller connected yet — that's okay! Touch, mouse, and keyboard work great too.</span></div>
+
+      <div style="text-align:center; margin-top:14px;">
+        <button class="chipbtn" id="playBackBtn" style="background:#22304a;color:#fff;">⬅ Back to Games</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COURSES ============ -->
+  <section id="coursesView">
+    <div class="conncard">
+      <h2>📚 Courses</h2>
+      <p>Courses from the OPS Juniors books, built like real training: enroll, read each module's lessons, then take the module test. The Tutorial module comes first. Your progress is saved on this device, so you can pick up where you left off.</p>
+      <div id="enrollCard"></div>
+      <div class="grid" id="courseGrid" style="margin-top:10px;"></div>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="chipbtn" id="coursesBackBtn" style="background:#22304a;color:#fff;">⬅ Back to Games</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ONE COURSE ============ -->
+  <section id="courseView">
+    <div class="conncard">
+      <h2 id="courseTitle"></h2>
+      <p id="courseBook" style="font-weight:700;color:#5a6a86;"></p>
+      <p id="courseProgress" style="font-weight:800;"></p>
+      <div id="lessonList"></div>
+      <div id="moduleTestArea" style="text-align:center; margin-top:12px;"></div>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="chipbtn" id="courseBackBtn" style="background:#22304a;color:#fff;">⬅ All Courses</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ONE LESSON ============ -->
+  <section id="lessonView">
+    <div class="conncard">
+      <h2 id="lessonTitle"></h2>
+      <p id="lessonTie" style="font-weight:700;color:#5a6a86;"></p>
+      <div class="lessonbody" id="lessonBody"></div>
+      <div id="lessonDoneArea" style="text-align:center; margin-top:12px;"></div>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="chipbtn" id="lessonBackBtn" style="background:#22304a;color:#fff;">⬅ Back to Course</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MODULE TEST ============ -->
+  <section id="testView">
+    <div class="conncard">
+      <h2 id="testTitle"></h2>
+      <p id="testMeta" style="font-weight:700;color:#5a6a86;"></p>
+      <div id="testBody"></div>
+      <div id="testNav" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <!-- ============ MY WALLET ============ -->
+  <section id="walletView">
+    <div class="conncard">
+      <h2>👛 My Wallet</h2>
+      <p>A real Bitcoin wallet that lives right here in the game. Remember the big rule: a wallet holds <b>keys, not coins</b>. Grown-ups set it up and hold the password — sending always needs a grown-up.</p>
+      <div id="walletBody"></div>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="chipbtn" id="walletBackBtn" style="background:#22304a;color:#fff;">⬅ Back to Games</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BUILD A MESSAGE ============ -->
+  <section id="messageView">
+    <div class="conncard">
+      <h2>✉️ Build a Message</h2>
+      <p>Write a short message and put it on the <b>Bitcoin blockchain</b>, where the whole world can read it — like the messages in the book. A grown-up and your wallet finish the job together.</p>
+      <label for="msgText" style="font-weight:800;">Your message (up to 80 letters' worth of space):</label>
+      <textarea id="msgText" rows="3" style="width:100%; font-family:inherit; font-size:1.05rem; padding:12px; border-radius:14px; border:2px solid #c3d2e6; margin-top:8px;" placeholder="Type your message here…"></textarea>
+      <p id="msgCount" style="font-weight:700; color:#5a6a86;">0 of 80 bytes</p>
+      <div class="pocket"><div class="plabel">Your message, written the blockchain way (OP_RETURN)</div>
+      <div class="pval" id="msgHex" style="font-size:.82rem; word-break:break-all; font-weight:600;">—</div></div>
+      <div id="msgFlow" style="margin-top:12px;"></div>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="chipbtn" id="messageBackBtn" style="background:#22304a;color:#fff;">⬅ Back to Games</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GODDESS ============ -->
+  <section id="goddessView">
+    <div class="conncard">
+      <h2>✨ Ask Goddess</h2>
+      <p>Goddess helps you find lessons and activities and answers questions about the game. Anything she can't answer goes on the Needs a Grown-up list.</p>
+      <div class="chips" id="goddessChips"></div>
+      <div id="goddessLog" style="margin-top:12px;"></div>
+      <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+        <input class="namein" id="goddessInput" type="text" maxlength="200" placeholder="Ask Goddess a question…" aria-label="Ask Goddess a question" style="flex:1; min-width:200px;">
+        <button class="bigbtn green" id="goddessAskBtn">Ask</button>
+      </div>
+      <div id="goddessAdminArea" style="margin-top:16px;"></div>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="chipbtn" id="goddessBackBtn" style="background:#22304a;color:#fff;">⬅ Back to Games</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEEDBACK (BETA) ============ -->
+  <section id="feedbackView">
+    <div class="conncard">
+      <h2>💬 Beta Feedback</h2>
+      <p>Trying the beta? Tell us what's working and what's not. Your notes are saved on this device for review — nothing is sent anywhere.</p>
+      <label for="fbKind" style="font-weight:800;">What kind of note?</label>
+      <div class="optrow" id="fbKindRow">
+        <button class="opt sel" data-k="working">👍 Working great</button>
+        <button class="opt" data-k="broken">🛠️ Something's not working</button>
+        <button class="opt" data-k="idea">💡 An idea</button>
+      </div>
+      <textarea id="fbText" rows="4" style="width:100%; font-family:inherit; font-size:1.02rem; padding:12px; border-radius:14px; border:2px solid #c3d2e6;" placeholder="Write your note here…"></textarea>
+      <div style="text-align:center; margin-top:10px;">
+        <button class="bigbtn green" id="fbSaveBtn">Save My Note</button>
+      </div>
+      <p id="fbMsg" class="feedback" style="text-align:center;"></p>
+      <h3>Notes saved on this device</h3>
+      <div id="fbList"></div>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="chipbtn" id="feedbackBackBtn" style="background:#22304a;color:#fff;">⬅ Back to Games</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSTALL ============ -->
+  <section id="installView">
+    <div class="installcard">
+      <h2>Install This Game</h2>
+      <p>You can put this game on your home screen so it opens like an app. Installing from the web works today; this game is not in the Apple App Store or Google Play.</p>
+      <h3>On iPhone or iPad</h3>
+      <ol>
+        <li>Open this page in Safari.</li>
+        <li>Tap the Share button.</li>
+        <li>Tap &ldquo;Add to Home Screen&rdquo;.</li>
+        <li>Tap Add — the game will appear on your home screen.</li>
+      </ol>
+      <h3>On Android</h3>
+      <ol>
+        <li>Open this page in Chrome.</li>
+        <li>Tap the Chrome menu (the three dots).</li>
+        <li>Tap &ldquo;Install app&rdquo; or &ldquo;Add to Home screen&rdquo;.</li>
+        <li>Follow the steps on the screen — the game will appear on your home screen.</li>
+      </ol>
+      <p>No ads. No buying. No sign-ups. Nothing about you is collected — stars live only while you play.</p>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="chipbtn" id="installBackBtn" style="background:#22304a;color:#fff;">⬅ Back to Games</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>No ads. No buying. No sign-ups. Nothing about you is collected — stars live only while you play.<br>
+  Created by OPS' Broker · Books by Honorable Jay Ladon Dickey Sr. EL</p>
+  <p>© 2026 Omni-Present Solutions, Inc. — All rights reserved <button class="footer-connections" id="connectionsLink" type="button">Connections</button> <button class="footer-connections" id="parentsLink" type="button">For Parents</button> <button class="footer-connections" id="feedbackLink" type="button">Beta Feedback</button></p>
+</footer>
+<button id="backTopBtn" type="button" aria-label="Back to top">⬆ Back to top</button>
+
+<!-- Goddess floating head: small, discreet, bottom-left; quiet until idle -->
+<div id="goddessBubble" role="status">Do you need any help from Goddess?</div>
+<button id="goddessHead" type="button" aria-label="Ask Goddess for help">✨</button>
+
+<!-- Parent Gate modal -->
+<div id="gateModal" style="display:none;">
+  <div class="gatecard">
+    <h3>🔒 Grown-ups Only</h3>
+    <p>This part is for a parent or guardian. Quick check — what is…</p>
+    <p id="gateQ" style="font-weight:900; font-size:1.3rem; text-align:center;"></p>
+    <input class="namein" id="gateAns" type="number" inputmode="numeric" placeholder="Your answer" aria-label="Parent gate answer">
+    <p id="gateMsg" class="feedback bad" style="text-align:center;"></p>
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <button class="bigbtn green" id="gateOkBtn">Open</button>
+      <button class="chipbtn" id="gateCancelBtn" style="background:#22304a;color:#fff;">Not Now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* OPS JUNIORS' Activity Game — Created by OPS' Broker.
+   In-session state only: no data collection, no storage, no network calls. */
+var CAST = {
+  keeper:{name:"The Keeper", img:"assets/head_keeper.png"},
+  maya:{name:"Maya", img:"assets/head_maya.png"},
+  jonah:{name:"Jonah", img:"assets/head_jonah.png"},
+  priya:{name:"Priya", img:"assets/head_priya.png"}
+};
+var state = { band:"young", stars:0, done:{}, sound:true, current:null };
+var $ = function(id){ return document.getElementById(id); };
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function el(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+
+/* --- tiny sound kit (WebAudio, only after a tap; mute in header) --- */
+var AC=null;
+function beep(freq, dur, type){
+  if(!state.sound) return;
+  try{
+    if(!AC) AC = new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended") AC.resume();
+    var o=AC.createOscillator(), g=AC.createGain();
+    o.type=type||"sine"; o.frequency.value=freq;
+    g.gain.setValueAtTime(0.12, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime+(dur||0.15));
+    o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+(dur||0.15));
+  }catch(e){ /* no audio support: play silently */ }
+}
+function sndGood(){ beep(660,0.12); setTimeout(function(){beep(880,0.18);},110); }
+function sndBad(){ beep(200,0.2,"square"); }
+function sndStar(){ [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){beep(f,0.16);}, i*95); }); }
+
+/* --- views --- */
+function show(view){
+  $("homeView").style.display = view==="home" ? "block":"none";
+  $("gameView").style.display = view==="game" ? "block":"none";
+  $("certView").style.display = view==="cert" ? "block":"none";
+  $("connectionsView").style.display = view==="connections" ? "block":"none";
+  $("installView").style.display = view==="install" ? "block":"none";
+  $("parentsView").style.display = view==="parents" ? "block":"none";
+  $("playView").style.display = view==="play" ? "block":"none";
+  $("coursesView").style.display = view==="courses" ? "block":"none";
+  $("courseView").style.display = view==="course" ? "block":"none";
+  $("lessonView").style.display = view==="lesson" ? "block":"none";
+  $("testView").style.display = view==="test" ? "block":"none";
+  $("walletView").style.display = view==="wallet" ? "block":"none";
+  $("messageView").style.display = view==="message" ? "block":"none";
+  $("goddessView").style.display = view==="goddess" ? "block":"none";
+  $("feedbackView").style.display = view==="feedback" ? "block":"none";
+  window.scrollTo(0,0);
+}
+function updateStars(){
+  $("starPill").textContent = "★ " + state.stars;
+  var n = Object.keys(state.done).length;
+  $("openCertBtn").disabled = n < ACTIVITIES.length;
+  $("certTeaser").textContent = n >= ACTIVITIES.length
+    ? "You finished every activity — your certificate is ready!"
+    : "Finish all " + ACTIVITIES.length + " activities to earn your certificate! (" + n + " of " + ACTIVITIES.length + " done)";
+  renderGrid();
+}
+function finishActivity(id, mistakes){
+  var stars = mistakes===0 ? 3 : (mistakes<=2 ? 2 : 1);
+  if(state.band==="young" && stars<2) stars=2;
+  if(!state.done[id]){ state.done[id]=stars; state.stars += stars; }
+  else if(stars>state.done[id]){ state.stars += (stars-state.done[id]); state.done[id]=stars; }
+  sndStar(); updateStars();
+  return stars;
+}
+function speakerHTML(who, text){
+  return '<div class="speaker"><img src="'+CAST[who].img+'" alt="'+CAST[who].name+'">'+
+    '<div class="bubble"><b>'+CAST[who].name+':</b> '+text+'</div></div>';
+}
+function winHTML(title, stars, tieLine){
+  return '<div style="text-align:center;padding:12px 0;">'+
+    '<div style="font-size:3rem;">'+"★".repeat(stars)+'</div>'+
+    '<h3 style="font-size:1.5rem;margin:6px 0;">'+title+'</h3>'+
+    '<p>'+tieLine+'</p>'+
+    '<button class="bigbtn green" onclick="goHome()">⬅ Back to All Games</button></div>';
+}
+function goHome(){ state.current=null; show("home"); updateStars(); }
+window.goHome = goHome;
+
+/* --- activity registry --- */
+var ACTIVITIES = [
+ {id:"build-chain", lane:"chain", icon:"🔗", title:"Build the Chain",
+  desc:"Tap the blocks in order and link the great chain, link by link.",
+  tie:"📖 Book Part 1 · 🎬 Movie 1: The Chain That Remembers", start:startBuildChain},
+ {id:"keeper-walk", lane:"chain", icon:"🔍", title:"The Keeper's Walk",
+  desc:"Walk the chain with the Keeper and check every single link.",
+  tie:"📖 Book Part 2 · 🎬 Movie 3: The Keeper's Walk", start:startKeeperWalk},
+ {id:"spot-change", lane:"chain", icon:"🕵️", title:"Spot the Changed Link",
+  desc:"Somebody changed a link in the night! Find the one that's different.",
+  tie:"📖 Book Part 2 · 🎬 Movie 4: Change One Link, Break Them All", start:startSpotChange},
+ {id:"keys-coins", lane:"chain", icon:"🔑", title:"Keys, Not Coins!",
+  desc:"A wallet holds keys, not coins. Sort what to share and what to keep secret.",
+  tie:"📖 Book Part 3 · 🎬 Movie 5: Keys, Not Coins", start:startKeysCoins},
+ {id:"iso-builder", lane:"chain", icon:"✉️", title:"Write It So the World Can Read It",
+  desc:"Fill the pockets of a real money message — the ISO 20022 way.",
+  tie:"📖 Book Part 4 · 🎬 Movie 8: Write It So the World Can Read It", start:startIsoBuilder},
+ {id:"token-designer", lane:"chain", icon:"🪙", title:"Token Designer",
+  desc:"Design your very own token and write its record, Junior-style.",
+  tie:"📖 Book Part 5 · 🎬 Movie 9: Bitcoin Had Smart Contracts First", start:startTokenDesigner},
+ {id:"deal-detective", lane:"mind", icon:"🍑", title:"Deal Detective",
+  desc:"Two offers, one great deal. Put on your detective eyes and spot it!",
+  tie:"📖 Mindset Book · 🎬 Movie 11: Spot the Great Deal", start:startDealDetective},
+ {id:"plant-coin", lane:"mind", icon:"🌱", title:"Plant a Coin",
+  desc:"Savings don't grow. Plant your coins in the garden and watch what happens.",
+  tie:"📖 Mindset Book · 🎬 Movies 10 & 14: Invest a Little · The Coin Seed", start:startPlantCoin},
+ {id:"needs-sort", lane:"mind", icon:"🧺", title:"Needs First Sort",
+  desc:"Needs come first, then wants. Sort the basket the champion way.",
+  tie:"📖 Mindset Book · 🎬 Movie 13: Needs First, Then Put It to Work", start:startNeedsSort},
+ {id:"champion-choices", lane:"mind", icon:"🏅", title:"Champion Choices",
+  desc:"Your word is your worth. Make the champion choice in every story.",
+  tie:"📖 Mindset Book · 🎬 Movies 12, 16, 17 & 18", start:startChampionChoices}
+];
+function renderGrid(){
+  ["chain","mind"].forEach(function(lane){
+    var grid = $(lane==="chain" ? "gridChain":"gridMind");
+    grid.innerHTML="";
+    ACTIVITIES.filter(function(a){return a.lane===lane;}).forEach(function(a){
+      var card = el("div","actcard"+(lane==="mind"?" mind":""));
+      card.innerHTML = "<h3>"+a.icon+" "+a.title+"</h3><div class='desc'>"+a.desc+"</div>"+
+        "<div class='tie'>"+a.tie+"</div>"+
+        "<div class='done'>"+(state.done[a.id] ? "✔ Done — "+"★".repeat(state.done[a.id]) : "")+"</div>";
+      var b = el("button","play", state.done[a.id] ? "Play Again" : "▶ Play");
+      b.addEventListener("click", function(){ openActivity(a); });
+      card.appendChild(b); grid.appendChild(card);
+    });
+  });
+}
+function openActivity(a){
+  state.current=a.id;
+  $("gameTitle").textContent = a.icon+" "+a.title;
+  $("gameTie").textContent = a.tie;
+  show("game");
+  a.start($("stage"));
+}
+
+/* ============ 1. BUILD THE CHAIN ============ */
+function startBuildChain(stage){
+  var mistakes=0, next=1, total=5;
+  var words=["","FIRST","SECOND","THIRD","FOURTH","FIFTH"];
+  stage.innerHTML = speakerHTML("keeper","A chain is built link by link, in order. Tap the blocks from FIRST to FIFTH and watch the chain grow strong!")+
+    '<div class="slotrow" id="bcSlots"></div><div class="chainrow" id="bcBlocks"></div><div class="feedback" id="bcFb"></div>';
+  var slots=$("bcSlots"), row=$("bcBlocks"), fb=$("bcFb");
+  for(var i=1;i<=total;i++){ var s=el("div","slot","?"); s.id="bcSlot"+i; slots.appendChild(s); }
+  var order = state.band==="young" ? [1,2,3,4,5] : shuffle([1,2,3,4,5]);
+  order.forEach(function(n){
+    var b=el("button","block pick");
+    b.innerHTML = "<span>"+n+"</span><span class='seal'>"+words[n]+" LINK</span>";
+    b.setAttribute("data-n", n);
+    b.addEventListener("click", function(){
+      if(n===next){
+        sndGood();
+        var slot=$("bcSlot"+n); slot.className="slot filled"; slot.innerHTML="<span>🔗</span><span>"+words[n]+"</span>";
+        b.disabled=true; b.classList.add("linked"); b.classList.remove("pick");
+        fb.className="feedback good"; fb.textContent = n<total ? "That's the "+words[n]+" link! Now find number "+(n+1)+"." : "";
+        next++;
+        if(next>total){
+          var st=finishActivity("build-chain", mistakes);
+          stage.innerHTML = speakerHTML("keeper","Link by link, from the beginning to the end — that's a chain nobody can fake!") +
+            winHTML("You Built the Chain!", st, "📖 Read Book Part 1 · 🎬 Watch Movie 1: The Chain That Remembers");
+        }
+      } else {
+        mistakes++; sndBad(); b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+        fb.className="feedback bad"; fb.textContent="Not yet! The chain needs link number "+next+" next. Check it from the beginning!";
+      }
+    });
+    row.appendChild(b);
+  });
+}
+
+/* ============ 2. THE KEEPER'S WALK ============ */
+function startKeeperWalk(stage){
+  var mistakes=0, step=0, total=6, fakeAt = state.band==="old" ? 4 : -1;
+  stage.innerHTML = speakerHTML("keeper","I don't own the chain — I CHECK it. Walk with me, link by link. Tap each stepping stone to check its link.")+
+    '<div class="stones" id="kwStones"></div><div class="chainrow" id="kwChain"></div><div class="feedback" id="kwFb"></div><div id="kwChoice"></div>';
+  var stones=$("kwStones"), chain=$("kwChain"), fb=$("kwFb");
+  for(var i=1;i<=total;i++){
+    var st=el("button","stone","Check "+i); st.id="kwStone"+i;
+    (function(n, btn){ btn.addEventListener("click", function(){ kwTap(n, btn); }); })(i, st);
+    stones.appendChild(st);
+    if(i<total) stones.appendChild(el("span","arrow","➜"));
+    var blk=el("div","block"); blk.id="kwBlk"+i; blk.innerHTML="<span>🔗</span><span class='seal'>LINK "+i+"</span>";
+    chain.appendChild(blk);
+  }
+  function kwTap(n, btn){
+    if(n!==step+1){ sndBad(); fb.className="feedback bad"; fb.textContent="One link at a time, in order — the Keeper never skips!"; mistakes++; return; }
+    if(n===fakeAt){
+      btn.classList.add("lit"); $("kwBlk"+n).classList.add("fake");
+      sndBad();
+      fb.className="feedback bad"; fb.textContent="Wait… this link's seal doesn't match! Its stamp is different from all the others. What should the Keeper do?";
+      var box=$("kwChoice"); box.className="choices";
+      var wrong=el("button","choice","Let it pass — it's probably fine.");
+      var right=el("button","choice","STOP! Catch the fake link — the chain must be checked!");
+      wrong.addEventListener("click", function(){ mistakes++; sndBad(); wrong.classList.add("wrong"); fb.textContent="Oh no — a fake link can break the whole chain. The Keeper always stops it!"; });
+      right.addEventListener("click", function(){
+        sndGood(); right.classList.add("right"); $("kwBlk"+n).classList.remove("fake"); $("kwBlk"+n).classList.add("linked");
+        fb.className="feedback good"; fb.textContent="You caught it! The fake link is out. Keep walking!";
+        box.innerHTML=""; step++; if(step>=total) kwWin(); else $("kwStone"+(step+1)).focus();
+      });
+      box.appendChild(wrong); box.appendChild(right);
+      return;
+    }
+    sndGood(); btn.classList.add("lit"); $("kwBlk"+n).classList.add("linked");
+    fb.className="feedback good"; fb.textContent="Link "+n+" checked and sealed. ✔";
+    step++; if(step>=total) kwWin();
+  }
+  function kwWin(){
+    var st=finishActivity("keeper-walk", mistakes);
+    stage.innerHTML = speakerHTML("keeper","Every link checked, from the first to the last. That's the Keeper's Walk — and now you can do it too!") +
+      winHTML("You Walked the Whole Chain!", st, "📖 Read Book Part 2 · 🎬 Watch Movie 3: The Keeper's Walk");
+  }
+}
+
+/* ============ 3. SPOT THE CHANGED LINK ============ */
+function startSpotChange(stage){
+  var rounds = state.band==="young" ? 2 : 3, round=0, mistakes=0;
+  var syms=["🍑","⭐","🌙","🍎","🔶","🦋"];
+  function playRound(){
+    round++;
+    var base=[], i, sym=syms[round % syms.length];
+    for(i=0;i<5;i++) base.push(sym);
+    var diffAt=Math.floor(Math.random()*5);
+    var diffSym = state.band==="young" ? "🍌" : (sym==="⭐" ? "🌟" : "⭐");
+    stage.innerHTML = speakerHTML("maya","Round "+round+" of "+rounds+": the top chain is the TRUE chain. Somebody changed ONE link in the bottom chain last night. Tap the changed link!")+
+      '<div class="chainrow" id="scTop"></div><div class="chainrow" id="scBot"></div><div class="feedback" id="scFb"></div>';
+    var top=$("scTop"), bot=$("scBot"), fb=$("scFb");
+    base.forEach(function(s){ var b=el("div","block"); b.innerHTML="<span>"+s+"</span><span class='seal'>TRUE</span>"; top.appendChild(b); });
+    base.forEach(function(s, idx){
+      var b=el("button","block pick"); b.innerHTML="<span>"+(idx===diffAt?diffSym:s)+"</span><span class='seal'>LINK "+(idx+1)+"</span>";
+      b.addEventListener("click", function(){
+        if(idx===diffAt){
+          sndGood(); b.classList.add("fake");
+          fb.className="feedback good"; fb.textContent="You found it! Change one link — and the whole chain can tell. 🔍";
+          setTimeout(function(){ if(round<rounds) playRound(); else {
+            var st=finishActivity("spot-change", mistakes);
+            stage.innerHTML = speakerHTML("maya","Nothing sneaks past you! A changed link breaks the pattern, and the whole world can check it.") +
+              winHTML("You Spotted Every Change!", st, "📖 Read Book Part 2 · 🎬 Watch Movie 4: Change One Link, Break Them All");
+          } }, 1300);
+        } else {
+          mistakes++; sndBad(); b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+          fb.className="feedback bad"; fb.textContent="That link matches the true chain. Look again, link by link!";
+        }
+      });
+      bot.appendChild(b);
+    });
+  }
+  playRound();
+}
+
+/* ============ generic one-at-a-time sorter (activities 4 & 9) ============ */
+function runSorter(stage, cfg){
+  var items = shuffle(cfg.items), idx=0, mistakes=0;
+  function render(){
+    if(idx>=items.length){
+      var st=finishActivity(cfg.id, mistakes);
+      stage.innerHTML = speakerHTML(cfg.winWho, cfg.winText) + winHTML(cfg.winTitle, st, cfg.winTie);
+      return;
+    }
+    var it=items[idx];
+    stage.innerHTML = speakerHTML(cfg.who, cfg.intro)+
+      '<div class="itemcard">'+it.label+'</div>'+
+      '<div class="bins"><button class="bin '+cfg.binA.cls+'" id="sbA">'+cfg.binA.label+'</button>'+
+      '<button class="bin '+cfg.binB.cls+'" id="sbB">'+cfg.binB.label+'</button></div>'+
+      '<div class="feedback" id="sbFb"></div>'+
+      '<p style="text-align:center;font-weight:800;color:#5a6a86;">Card '+(idx+1)+' of '+items.length+'</p>';
+    function pick(bin){
+      var fb=$("sbFb");
+      if(it.bin===bin){ sndGood(); fb.className="feedback good"; fb.textContent=cfg.goodText(it); setTimeout(render, 900); idx++; }
+      else { mistakes++; sndBad(); fb.className="feedback bad"; fb.textContent=cfg.badText(it); }
+    }
+    $("sbA").addEventListener("click", function(){ pick("A"); });
+    $("sbB").addEventListener("click", function(){ pick("B"); });
+  }
+  render();
+}
+
+/* ============ 4. KEYS, NOT COINS ============ */
+function startKeysCoins(stage){
+  runSorter(stage, {
+    id:"keys-coins", who:"jonah",
+    intro:"My wallet doesn't hold coins — it holds KEYS! For each card, choose: can I SHARE it with the world, or must I KEEP IT SECRET?",
+    binA:{cls:"share", label:"🌍 SHARE it"}, binB:{cls:"secret", label:"🤫 KEEP IT SECRET"},
+    items:[
+      {label:"My wallet ADDRESS (for receiving)", bin:"A"},
+      {label:"The address I give a friend so they can send me a coin", bin:"A"},
+      {label:"A photo of the peach I sold", bin:"A"},
+      {label:"My SECRET WORDS (seed words)", bin:"B"},
+      {label:"My secret KEY", bin:"B"},
+      {label:"My wallet PASSWORD", bin:"B"},
+      {label:"The secret words written on my paper", bin:"B"},
+      {label:"My home address to a stranger online", bin:"B"}
+    ],
+    goodText:function(it){ return it.bin==="A" ? "Right! Addresses are for sharing — that's how coins find you." : "Right! Secrets stay secret. Never share them with anyone, ever."; },
+    badText:function(it){ return it.bin==="A" ? "Careful! That one is safe to share — it's just an address." : "WHOA! That one is a SECRET. Whoever holds the secret words holds the coins!"; },
+    winWho:"jonah", winText:"Share the address. Guard the secret words. Say it with me: keys, not coins!",
+    winTitle:"You Know the Key Rule!", winTie:"📖 Read Book Part 3 · 🎬 Watch Movie 5: Keys, Not Coins"
+  });
+}
+
+/* ============ 5. ISO 20022 MESSAGE BUILDER ============ */
+function startIsoBuilder(stage){
+  var mistakes=0;
+  var pockets = state.band==="young" ? [
+    {key:"dbtr", label:"Debtor — who sends", correct:"Maya", chips:["Maya","The Moon","A Peach"]},
+    {key:"cdtr", label:"Creditor — who receives", correct:"Jonah", chips:["Jonah","Nobody","The Chain"]},
+    {key:"amt", label:"Amount and Currency", correct:"10 Coins", chips:["10 Coins","Ten Hugs","A Song"]}
+  ] : [
+    {key:"dbtr", label:"Debtor — who sends", correct:"Maya", chips:["Maya","The Moon","A Peach"]},
+    {key:"cdtr", label:"Creditor — who receives", correct:"Jonah", chips:["Jonah","Nobody","The Chain"]},
+    {key:"amt", label:"Amount and Currency", correct:"10 Coins (BTC)", chips:["10 Coins (BTC)","Ten Hugs","A Song"]},
+    {key:"uetr", label:"End-to-End ID — the message's name tag", correct:"PEACH-2026-001", chips:["PEACH-2026-001","???","No tag needed"]}
+  ];
+  var filled={};
+  stage.innerHTML = speakerHTML("priya","All over the world, money messages are written ONE shared way — ISO 20022 — so everybody can read them. Fill every pocket of Maya's message to Jonah!")+
+    '<div class="pockets" id="isoPockets"></div><div class="feedback" id="isoFb" style="text-align:center;"></div><div id="isoStones"></div>';
+  var box=$("isoPockets"), fb=$("isoFb");
+  pockets.forEach(function(p){
+    var wrap=el("div","pocket"); wrap.id="isoPk_"+p.key;
+    wrap.innerHTML='<div class="plabel">'+p.label+'</div><div class="pval" id="isoVal_'+p.key+'">— tap the right chip —</div>';
+    var chips=el("div","chips");
+    shuffle(p.chips).forEach(function(c){
+      var ch=el("button","chip",c);
+      ch.addEventListener("click", function(){
+        if(c===p.correct){
+          sndGood(); filled[p.key]=true;
+          $("isoVal_"+p.key).textContent=c; wrap.classList.add("filled");
+          chips.querySelectorAll(".chip").forEach(function(x){ x.disabled=true; });
+          ch.classList.add("sel");
+          fb.className="feedback good"; fb.textContent="Pocket filled! The "+p.label.split(" —")[0]+" is written so the whole world can read it.";
+          if(Object.keys(filled).length===pockets.length) isoJourney();
+        } else {
+          mistakes++; sndBad(); ch.classList.remove("shake"); void ch.offsetWidth; ch.classList.add("shake");
+          fb.className="feedback bad"; fb.textContent="That chip doesn't belong in this pocket. Read the pocket's label again!";
+        }
+      });
+      chips.appendChild(ch);
+    });
+    wrap.appendChild(chips); box.appendChild(wrap);
+  });
+  function isoJourney(){
+    var stones=$("isoStones");
+    stones.innerHTML='<p style="text-align:center;font-weight:900;">Now watch the message travel — and the End-to-End ID rides along, never changing!</p>'+
+      '<div class="stones"><span class="stone" id="st1">pain.001<br>Maya writes it</span><span class="arrow">➜</span>'+
+      '<span class="stone" id="st2">pacs.008<br>Banks carry it</span><span class="arrow">➜</span>'+
+      '<span class="stone" id="st3">camt.053<br>Jonah reads it</span></div>'+
+      '<p style="text-align:center;" id="isoDone"></p>';
+    ["st1","st2","st3"].forEach(function(id,i){ setTimeout(function(){ $(id).classList.add("lit"); beep(520+i*140,0.15); }, 500*(i+1)); });
+    setTimeout(function(){
+      var st=finishActivity("iso-builder", mistakes);
+      $("isoDone").innerHTML='<button class="bigbtn green" id="isoWinBtn">Finish ✔</button>';
+      $("isoWinBtn").addEventListener("click", function(){
+        stage.innerHTML = speakerHTML("priya","Debtor, Creditor, Amount, End-to-End ID — you wrote a message the whole world can read!") +
+          winHTML("You're an ISO 20022 Writer!", st, "📖 Read Book Part 4 · 🎬 Watch Movie 8: Write It So the World Can Read It");
+      });
+    }, 1900);
+  }
+}
+
+/* ============ 6. TOKEN DESIGNER ============ */
+function startTokenDesigner(stage){
+  var pick={color:"#e4572e", colorName:"Sunset Orange", supply:"1,000", symbol:"⭐"};
+  var colors=[["#e4572e","Sunset Orange"],["#2e7d5b","Chain Green"],["#3a86c8","River Blue"],["#b8860b","Champion Gold"],["#8a4b9e","Royal Purple"]];
+  var supplies=["100","1,000","10,000"];
+  var symbols=["⭐","🔗","🍑","🪙","🦋"];
+  stage.innerHTML = speakerHTML("maya","In the book, Juniors design their OWN token! Pick a name, a crayon color, how many there will ever be, and a symbol. Then write its record!")+
+    '<div style="max-width:560px;margin:0 auto;">'+
+    '<label style="font-weight:900;">1) Name your token:</label><br><input class="namein" id="tkName" maxlength="20" placeholder="e.g. PeachStar" style="margin:6px 0 12px;">'+
+    '<div style="font-weight:900;">2) Pick a crayon color:</div><div class="crayons" id="tkColors"></div>'+
+    '<div style="font-weight:900;">3) How many will there EVER be?</div><div class="optrow" id="tkSupply"></div>'+
+    '<div style="font-weight:900;">4) Pick a symbol:</div><div class="optrow" id="tkSymbols"></div>'+
+    '<div style="text-align:center;"><button class="bigbtn" id="tkMake">✍️ Write My Token Record</button></div>'+
+    '<div class="feedback" id="tkFb" style="text-align:center;"></div><div id="tkCard"></div></div>';
+  var cbox=$("tkColors");
+  colors.forEach(function(c){
+    var b=el("button","crayon"); b.style.background=c[0]; b.title=c[1]; b.textContent="🖍️";
+    if(c[0]===pick.color) b.classList.add("sel");
+    b.addEventListener("click", function(){ pick.color=c[0]; pick.colorName=c[1]; cbox.querySelectorAll(".crayon").forEach(function(x){x.classList.remove("sel");}); b.classList.add("sel"); beep(600,0.08); });
+    cbox.appendChild(b);
+  });
+  var sbox=$("tkSupply");
+  supplies.forEach(function(s){
+    var b=el("button","opt", s+" tokens"); if(s===pick.supply) b.classList.add("sel");
+    b.addEventListener("click", function(){ pick.supply=s; sbox.querySelectorAll(".opt").forEach(function(x){x.classList.remove("sel");}); b.classList.add("sel"); beep(600,0.08); });
+    sbox.appendChild(b);
+  });
+  var ybox=$("tkSymbols");
+  symbols.forEach(function(s){
+    var b=el("button","opt", s); if(s===pick.symbol) b.classList.add("sel");
+    b.addEventListener("click", function(){ pick.symbol=s; ybox.querySelectorAll(".opt").forEach(function(x){x.classList.remove("sel");}); b.classList.add("sel"); beep(600,0.08); });
+    ybox.appendChild(b);
+  });
+  $("tkMake").addEventListener("click", function(){
+    var name=($("tkName").value||"").trim() || "JuniorCoin";
+    var fb=$("tkFb"); fb.className="feedback good"; fb.textContent="Record written! This is your design — real tokens are made later by a grown-up, from a parent's wallet.";
+    $("tkCard").innerHTML='<div class="tokencard" style="background:'+pick.color+'">'+
+      '<div class="tsym">'+pick.symbol+'</div><div class="tname">'+name.replace(/</g,"&lt;")+'</div>'+
+      '<table><tr><td>Token Name</td><td>'+name.replace(/</g,"&lt;")+'</td></tr>'+
+      '<tr><td>Symbol</td><td>'+pick.symbol+'</td></tr>'+
+      '<tr><td>Total Supply</td><td>'+pick.supply+' — and never more</td></tr>'+
+      '<tr><td>Color</td><td>'+pick.colorName+'</td></tr>'+
+      '<tr><td>Designer</td><td>A Junior (with a parent\'s help)</td></tr>'+
+      '<tr><td>Record Style</td><td>ISO 20022 labels, like Part Four</td></tr></table></div>'+
+      '<div style="text-align:center;"><button class="bigbtn green" id="tkDone">✔ My Token Is Designed</button></div>';
+    sndGood();
+    $("tkDone").addEventListener("click", function(){
+      var st=finishActivity("token-designer", 0);
+      stage.innerHTML = speakerHTML("maya","A name, a supply that never grows, and a record anybody can read — that's a token designed the Junior way!") +
+        winHTML("You're a Token Maker!", st, "📖 Read Book Part 5 · 🎬 Watch Movie 9: Bitcoin Had Smart Contracts First");
+    });
+  });
+}
+
+/* ============ 7. DEAL DETECTIVE ============ */
+function startDealDetective(stage){
+  var young = state.band==="young";
+  var rounds = young ? [
+    {a:"3 peaches · 6 coins", b:"3 peaches · 9 coins", win:"A", why:"Same peaches — fewer coins wins!"},
+    {a:"2 pencils · 5 coins", b:"2 pencils · 3 coins", win:"B", why:"Same pencils — the 3-coin deal is the great one!"},
+    {a:"4 stickers · 8 coins", b:"4 stickers · 4 coins", win:"B", why:"Same stickers, half the coins. Great deal spotted!"},
+    {a:"1 book · 7 coins", b:"1 book · 5 coins", win:"B", why:"Same book — always check the coin count!"}
+  ] : [
+    {a:"3 peaches · 6 coins", b:"3 peaches · 9 coins", win:"A", why:"Same peaches: 2 coins each beats 3 coins each."},
+    {a:"2 pencils · 4 coins", b:"4 pencils · 6 coins", win:"B", why:"Per pencil: 2 coins vs 1½ coins. More pencils, better price!"},
+    {a:"5 marbles · 10 coins", b:"3 marbles · 9 coins", win:"A", why:"Per marble: 2 coins beats 3 coins. Count what EACH one costs!"},
+    {a:"2 books · 14 coins", b:"3 books · 18 coins", win:"B", why:"Per book: 7 coins vs 6 coins. The bigger pack wins this time!"},
+    {a:"4 peaches · 10 coins", b:"2 peaches · 4 coins", win:"B", why:"Per peach: 2½ coins vs 2 coins. Small pack wins — always do the math!"}
+  ];
+  var idx=0, mistakes=0;
+  function render(){
+    if(idx>=rounds.length){
+      var st=finishActivity("deal-detective", mistakes);
+      stage.innerHTML = speakerHTML("priya","Eyes open, math on — you can spot a great deal anywhere now, Detective!") +
+        winHTML("Case Closed, Deal Detective!", st, "📖 Read the Mindset Book · 🎬 Watch Movie 11: Spot the Great Deal");
+      return;
+    }
+    var r=rounds[idx];
+    stage.innerHTML = speakerHTML("priya","Case "+(idx+1)+" of "+rounds.length+": two shops, two offers. Tap the GREAT deal!")+
+      '<div class="dealpair"><button class="deal" id="ddA">🛒<br>'+r.a+'</button><button class="deal" id="ddB">🛒<br>'+r.b+'</button></div>'+
+      '<div class="feedback" id="ddFb" style="text-align:center;"></div>';
+    function pick(w){
+      var fb=$("ddFb");
+      if(w===r.win){ sndGood(); fb.className="feedback good"; fb.textContent="✔ Great deal! "+r.why; idx++; setTimeout(render, 1400); }
+      else { mistakes++; sndBad(); fb.className="feedback bad"; fb.textContent="Hmm, look closer, Detective — count what EACH item costs."; }
+    }
+    $("ddA").addEventListener("click", function(){ pick("A"); });
+    $("ddB").addEventListener("click", function(){ pick("B"); });
+  }
+  render();
+}
+
+/* ============ 8. PLANT A COIN ============ */
+function startPlantCoin(stage){
+  var coins=6, planted=0, rounds=0, grown=0;
+  stage.innerHTML = speakerHTML("jonah","Here are 6 coins. Coins in the piggy bank just SIT there — savings don't grow! Tap coins to PLANT them in the garden, then let the seasons pass.")+
+    '<div class="coinbank" id="pcBank"></div>'+
+    '<div class="garden"><div class="pot"><b>🐷 Piggy Bank (saving)</b><div class="plants" id="pcPiggy">🪙</div><div id="pcPiggyN">1 coin, sitting still</div></div>'+
+    '<div class="pot"><b>🌱 Garden (investing)</b><div class="plants" id="pcPlants">🟫🟫🟫</div><div id="pcPlantN">Nothing planted yet</div></div></div>'+
+    '<div style="text-align:center;"><button class="bigbtn" id="pcSun" disabled>☀️ Let a Season Pass</button></div>'+
+    '<div class="feedback" id="pcFb" style="text-align:center;"></div>';
+  var bank=$("pcBank"), fb=$("pcFb"), coinBtns=[];
+  for(var i=0;i<coins;i++){
+    var c=el("button","coin","₿"); c.title="Tap to plant this coin";
+    (function(btn){ btn.addEventListener("click", function(){
+      if(btn.classList.contains("spent")) return;
+      btn.classList.add("spent"); planted++; beep(700,0.1);
+      $("pcPlants").textContent="🌱".repeat(planted);
+      $("pcPlantN").textContent=planted+" coin"+(planted>1?"s":"")+" planted";
+      $("pcSun").disabled=false;
+      fb.className="feedback good"; fb.textContent="Planted! Now let the seasons pass and watch.";
+    }); })(c);
+    bank.appendChild(c); coinBtns.push(c);
+  }
+  $("pcSun").addEventListener("click", function(){
+    rounds++; grown = planted * rounds;
+    sndGood();
+    $("pcPlants").textContent = rounds>=3 ? "🌻".repeat(planted)+" "+"🍑".repeat(Math.min(grown,12)) : "🌿".repeat(planted);
+    $("pcPlantN").textContent = planted+" planted → now worth "+(planted+grown)+" coins of fruit!";
+    fb.className="feedback good";
+    fb.textContent = rounds<3 ? "Season "+rounds+": the garden GREW by "+planted+" — the piggy bank? Still just 1 coin, sitting still." :
+      "Three seasons! The garden turned "+planted+" coins into "+(planted+grown)+". The piggy bank still has 1. Savings don't grow — planted coins can!";
+    if(rounds>=3){
+      $("pcSun").disabled=true;
+      var st=finishActivity("plant-coin", 0);
+      setTimeout(function(){
+        stage.innerHTML = speakerHTML("jonah","Invest a little, wait, and let it grow — that's the Coin Seed secret!") +
+          winHTML("Your Coins Grew!", st, "📖 Read the Mindset Book · 🎬 Watch Movies 10 & 14: Invest a Little, Grow a Lot · The Coin Seed");
+      }, 1600);
+    }
+  });
+}
+
+/* ============ 9. NEEDS FIRST SORT ============ */
+function startNeedsSort(stage){
+  runSorter(stage, {
+    id:"needs-sort", who:"maya",
+    intro:"Champions put NEEDS first, then wants. For each card: is it a NEED — something we must have — or a WANT — something fun for later?",
+    binA:{cls:"need", label:"✅ NEED"}, binB:{cls:"want", label:"🎈 WANT"},
+    items:[
+      {label:"🍞 Bread for lunch", bin:"A"},
+      {label:"💧 Water to drink", bin:"A"},
+      {label:"👟 Shoes that fit", bin:"A"},
+      {label:"🧥 A warm coat", bin:"A"},
+      {label:"🥛 Milk", bin:"A"},
+      {label:"🚗 A toy race car", bin:"B"},
+      {label:"🍬 A bag of candy", bin:"B"},
+      {label:"🎮 A new video game", bin:"B"},
+      {label:"🧸 A fifth teddy bear", bin:"B"},
+      {label:"🍦 Ice cream sundae", bin:"B"}
+    ],
+    goodText:function(it){ return it.bin==="A" ? "Right — needs keep us strong, warm and fed. Needs first!" : "Right — wants are fun, but they wait until needs are covered."; },
+    badText:function(it){ return it.bin==="A" ? "Hmm — that's a need! We can't skip the things that keep us healthy." : "That one's a want — fun for later, after the needs are handled."; },
+    winWho:"maya", winText:"Needs first, then put what's left to work. That's the champion order!",
+    winTitle:"You Sorted Like a Champion!", winTie:"📖 Read the Mindset Book · 🎬 Watch Movie 13: Needs First, Then Put It to Work"
+  });
+}
+
+/* ============ 10. CHAMPION CHOICES ============ */
+function startChampionChoices(stage){
+  var scenes=[
+    {who:"maya", story:"Maya promised Jonah she would bring him a peach after lunch. Lunchtime comes… and the last peach looks SO tasty.", q:"What does Maya do?",
+     choices:["Keeps her promise and brings Jonah the peach.","Eats it and hopes Jonah forgets."], right:0,
+     why:"Your word is your worth! A champion keeps a promise, even when it's hard."},
+    {who:"jonah", story:"Jonah wants a new kite. His neighbor offers him 5 coins to help sweep the yard on Saturday.", q:"What does Jonah do?",
+     choices:["Says 'I'll buy it with coins I found online for free!'","Earns it first — sweeps the yard, then buys the kite."], right:1,
+     why:"Earn it first! Work you can point to is worth more than wishes."},
+    {who:"priya", story:"Priya has a big spelling test on Friday. Tonight she could watch shows… or practice her words for 15 minutes first.", q:"What does Priya do?",
+     choices:["Practices first — investing in herself — then relaxes.","Skips practice. Tests are for luck!"], right:0,
+     why:"Invest in yourself first! Skills you build can never be taken away."},
+    {who:"keeper", story:"A Junior says: 'I'll start saving my coins next month. Or next year. Sometime.' The Keeper smiles and says…", q:"What does the Keeper say?",
+     choices:["'Start now, not later — even one coin today beats ten coins someday.'","'Waiting is wise. Never begin.'"], right:0,
+     why:"Start now, not later! Small beginnings, started today, grow into big things."},
+    {who:"maya", story:"Maya accidentally breaks her friend's pencil. Nobody saw it happen.", q:"What does Maya do?",
+     choices:["Says nothing — nobody saw!","Tells her friend the truth and says sorry."], right:1,
+     why:"Credibility is built in the moments nobody sees. Champions tell the truth."}
+  ];
+  var idx=0, mistakes=0;
+  function render(){
+    if(idx>=scenes.length){
+      var st=finishActivity("champion-choices", mistakes);
+      stage.innerHTML = speakerHTML("keeper","A champion's word, work, and habits — that's real wealth. You chose like a champion!") +
+        winHTML("You're a True Champion!", st, "📖 Read the Mindset Book · 🎬 Watch Movies 12, 16, 17 & 18");
+      return;
+    }
+    var s=scenes[idx];
+    stage.innerHTML = speakerHTML(s.who, s.story)+
+      '<p style="text-align:center;font-weight:900;font-size:1.1rem;">'+s.q+'</p>'+
+      '<div class="choices" id="ccChoices"></div><div class="feedback" id="ccFb" style="text-align:center;"></div>'+
+      '<p style="text-align:center;font-weight:800;color:#5a6a86;">Story '+(idx+1)+' of '+scenes.length+'</p>';
+    var box=$("ccChoices"), fb=$("ccFb");
+    s.choices.forEach(function(c, ci){
+      var b=el("button","choice", c);
+      b.addEventListener("click", function(){
+        if(ci===s.right){ sndGood(); b.classList.add("right"); fb.className="feedback good"; fb.textContent="🏅 "+s.why; idx++; setTimeout(render, 1700); }
+        else { mistakes++; sndBad(); b.classList.add("wrong"); fb.className="feedback bad"; fb.textContent="That's not the champion way. Think about your word, your work, your worth — try again!"; }
+      });
+      box.appendChild(b);
+    });
+  }
+  render();
+}
+
+/* ============ WALLET CRYPTO CORE (from the FinSwap Wallet, the family's open-source base) ============ */
+const WORDLIST_STR = "abandon ability able about above absent absorb abstract absurd abuse access accident account accuse achieve acid acoustic acquire across act action actor actress actual adapt add addict address adjust admit adult advance advice aerobic affair afford afraid again age agent agree ahead aim air airport aisle alarm album alcohol alert alien all alley allow almost alone alpha already also alter always amateur amazing among amount amused analyst anchor ancient anger angle angry animal ankle announce annual another answer antenna antique anxiety any apart apology appear apple approve april arch arctic area arena argue arm armed armor army around arrange arrest arrive arrow art artefact artist artwork ask aspect assault asset assist assume asthma athlete atom attack attend attitude attract auction audit august aunt author auto autumn average avocado avoid awake aware away awesome awful awkward axis baby bachelor bacon badge bag balance balcony ball bamboo banana banner bar barely bargain barrel base basic basket battle beach bean beauty because become beef before begin behave behind believe below belt bench benefit best betray better between beyond bicycle bid bike bind biology bird birth bitter black blade blame blanket blast bleak bless blind blood blossom blouse blue blur blush board boat body boil bomb bone bonus book boost border boring borrow boss bottom bounce box boy bracket brain brand brass brave bread breeze brick bridge brief bright bring brisk broccoli broken bronze broom brother brown brush bubble buddy budget buffalo build bulb bulk bullet bundle bunker burden burger burst bus business busy butter buyer buzz cabbage cabin cable cactus cage cake call calm camera camp can canal cancel candy cannon canoe canvas canyon capable capital captain car carbon card cargo carpet carry cart case cash casino castle casual cat catalog catch category cattle caught cause caution cave ceiling celery cement census century cereal certain chair chalk champion change chaos chapter charge chase chat cheap check cheese chef cherry chest chicken chief child chimney choice choose chronic chuckle chunk churn cigar cinnamon circle citizen city civil claim clap clarify claw clay clean clerk clever click client cliff climb clinic clip clock clog close cloth cloud clown club clump cluster clutch coach coast coconut code coffee coil coin collect color column combine come comfort comic common company concert conduct confirm congress connect consider control convince cook cool copper copy coral core corn correct cost cotton couch country couple course cousin cover coyote crack cradle craft cram crane crash crater crawl crazy cream credit creek crew cricket crime crisp critic crop cross crouch crowd crucial cruel cruise crumble crunch crush cry crystal cube culture cup cupboard curious current curtain curve cushion custom cute cycle dad damage damp dance danger daring dash daughter dawn day deal debate debris decade december decide decline decorate decrease deer defense define defy degree delay deliver demand demise denial dentist deny depart depend deposit depth deputy derive describe desert design desk despair destroy detail detect develop device devote diagram dial diamond diary dice diesel diet differ digital dignity dilemma dinner dinosaur direct dirt disagree discover disease dish dismiss disorder display distance divert divide divorce dizzy doctor document dog doll dolphin domain donate donkey donor door dose double dove draft dragon drama drastic draw dream dress drift drill drink drip drive drop drum dry duck dumb dune during dust dutch duty dwarf dynamic eager eagle early earn earth easily east easy echo ecology economy edge edit educate effort egg eight either elbow elder electric elegant element elephant elevator elite else embark embody embrace emerge emotion employ empower empty enable enact end endless endorse enemy energy enforce engage engine enhance enjoy enlist enough enrich enroll ensure enter entire entry envelope episode equal equip era erase erode erosion error erupt escape essay essence estate eternal ethics evidence evil evoke evolve exact example excess exchange excite exclude excuse execute exercise exhaust exhibit exile exist exit exotic expand expect expire explain expose express extend extra eye eyebrow fabric face faculty fade faint faith fall false fame family famous fan fancy fantasy farm fashion fat fatal father fatigue fault favorite feature february federal fee feed feel female fence festival fetch fever few fiber fiction field figure file film filter final find fine finger finish fire firm first fiscal fish fit fitness fix flag flame flash flat flavor flee flight flip float flock floor flower fluid flush fly foam focus fog foil fold follow food foot force forest forget fork fortune forum forward fossil foster found fox fragile frame frequent fresh friend fringe frog front frost frown frozen fruit fuel fun funny furnace fury future gadget gain galaxy gallery game gap garage garbage garden garlic garment gas gasp gate gather gauge gaze general genius genre gentle genuine gesture ghost giant gift giggle ginger giraffe girl give glad glance glare glass glide glimpse globe gloom glory glove glow glue goat goddess gold good goose gorilla gospel gossip govern gown grab grace grain grant grape grass gravity great green grid grief grit grocery group grow grunt guard guess guide guilt guitar gun gym habit hair half hammer hamster hand happy harbor hard harsh harvest hat have hawk hazard head health heart heavy hedgehog height hello helmet help hen hero hidden high hill hint hip hire history hobby hockey hold hole holiday hollow home honey hood hope horn horror horse hospital host hotel hour hover hub huge human humble humor hundred hungry hunt hurdle hurry hurt husband hybrid ice icon idea identify idle ignore ill illegal illness image imitate immense immune impact impose improve impulse inch include income increase index indicate indoor industry infant inflict inform inhale inherit initial inject injury inmate inner innocent input inquiry insane insect inside inspire install intact interest into invest invite involve iron island isolate issue item ivory jacket jaguar jar jazz jealous jeans jelly jewel job join joke journey joy judge juice jump jungle junior junk just kangaroo keen keep ketchup key kick kid kidney kind kingdom kiss kit kitchen kite kitten kiwi knee knife knock know lab label labor ladder lady lake lamp language laptop large later latin laugh laundry lava law lawn lawsuit layer lazy leader leaf learn leave lecture left leg legal legend leisure lemon lend length lens leopard lesson letter level liar liberty library license life lift light like limb limit link lion liquid list little live lizard load loan lobster local lock logic lonely long loop lottery loud lounge love loyal lucky luggage lumber lunar lunch luxury lyrics machine mad magic magnet maid mail main major make mammal man manage mandate mango mansion manual maple marble march margin marine market marriage mask mass master match material math matrix matter maximum maze meadow mean measure meat mechanic medal media melody melt member memory mention menu mercy merge merit merry mesh message metal method middle midnight milk million mimic mind minimum minor minute miracle mirror misery miss mistake mix mixed mixture mobile model modify mom moment monitor monkey monster month moon moral more morning mosquito mother motion motor mountain mouse move movie much muffin mule multiply muscle museum mushroom music must mutual myself mystery myth naive name napkin narrow nasty nation nature near neck need negative neglect neither nephew nerve nest net network neutral never news next nice night noble noise nominee noodle normal north nose notable note nothing notice novel now nuclear number nurse nut oak obey object oblige obscure observe obtain obvious occur ocean october odor off offer office often oil okay old olive olympic omit once one onion online only open opera opinion oppose option orange orbit orchard order ordinary organ orient original orphan ostrich other outdoor outer output outside oval oven over own owner oxygen oyster ozone pact paddle page pair palace palm panda panel panic panther paper parade parent park parrot party pass patch path patient patrol pattern pause pave payment peace peanut pear peasant pelican pen penalty pencil people pepper perfect permit person pet phone photo phrase physical piano picnic picture piece pig pigeon pill pilot pink pioneer pipe pistol pitch pizza place planet plastic plate play please pledge pluck plug plunge poem poet point polar pole police pond pony pool popular portion position possible post potato pottery poverty powder power practice praise predict prefer prepare present pretty prevent price pride primary print priority prison private prize problem process produce profit program project promote proof property prosper protect proud provide public pudding pull pulp pulse pumpkin punch pupil puppy purchase purity purpose purse push put puzzle pyramid quality quantum quarter question quick quit quiz quote rabbit raccoon race rack radar radio rail rain raise rally ramp ranch random range rapid rare rate rather raven raw razor ready real reason rebel rebuild recall receive recipe record recycle reduce reflect reform refuse region regret regular reject relax release relief rely remain remember remind remove render renew rent reopen repair repeat replace report require rescue resemble resist resource response result retire retreat return reunion reveal review reward rhythm rib ribbon rice rich ride ridge rifle right rigid ring riot ripple risk ritual rival river road roast robot robust rocket romance roof rookie room rose rotate rough round route royal rubber rude rug rule run runway rural sad saddle sadness safe sail salad salmon salon salt salute same sample sand satisfy satoshi sauce sausage save say scale scan scare scatter scene scheme school science scissors scorpion scout scrap screen script scrub sea search season seat second secret section security seed seek segment select sell seminar senior sense sentence series service session settle setup seven shadow shaft shallow share shed shell sheriff shield shift shine ship shiver shock shoe shoot shop short shoulder shove shrimp shrug shuffle shy sibling sick side siege sight sign silent silk silly silver similar simple since sing siren sister situate six size skate sketch ski skill skin skirt skull slab slam sleep slender slice slide slight slim slogan slot slow slush small smart smile smoke smooth snack snake snap sniff snow soap soccer social sock soda soft solar soldier solid solution solve someone song soon sorry sort soul sound soup source south space spare spatial spawn speak special speed spell spend sphere spice spider spike spin spirit split spoil sponsor spoon sport spot spray spread spring spy square squeeze squirrel stable stadium staff stage stairs stamp stand start state stay steak steel stem step stereo stick still sting stock stomach stone stool story stove strategy street strike strong struggle student stuff stumble style subject submit subway success such sudden suffer sugar suggest suit summer sun sunny sunset super supply supreme sure surface surge surprise surround survey suspect sustain swallow swamp swap swarm swear sweet swift swim swing switch sword symbol symptom syrup system table tackle tag tail talent talk tank tape target task taste tattoo taxi teach team tell ten tenant tennis tent term test text thank that theme then theory there they thing this thought three thrive throw thumb thunder ticket tide tiger tilt timber time tiny tip tired tissue title toast tobacco today toddler toe together toilet token tomato tomorrow tone tongue tonight tool tooth top topic topple torch tornado tortoise toss total tourist toward tower town toy track trade traffic tragic train transfer trap trash travel tray treat tree trend trial tribe trick trigger trim trip trophy trouble truck true truly trumpet trust truth try tube tuition tumble tuna tunnel turkey turn turtle twelve twenty twice twin twist two type typical ugly umbrella unable unaware uncle uncover under undo unfair unfold unhappy uniform unique unit universe unknown unlock until unusual unveil update upgrade uphold upon upper upset urban urge usage use used useful useless usual utility vacant vacuum vague valid valley valve van vanish vapor various vast vault vehicle velvet vendor venture venue verb verify version very vessel veteran viable vibrant vicious victory video view village vintage violin virtual virus visa visit visual vital vivid vocal voice void volcano volume vote voyage wage wagon wait walk wall walnut want warfare warm warrior wash wasp waste water wave way wealth weapon wear weasel weather web wedding weekend weird welcome west wet whale what wheat wheel when where whip whisper wide width wife wild will win window wine wing wink winner winter wire wisdom wise wish witness wolf woman wonder wood wool word work world worry worth wrap wreck wrestle wrist write wrong yard year yellow you young youth zebra zero zone zoo";
+const FSW = (() => {
+// ---------- byte helpers ----------
+const te = new TextEncoder();
+function hexToBytes(h){const a=new Uint8Array(h.length/2);for(let i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a;}
+function bytesToHex(a){return Array.from(a).map(b=>b.toString(16).padStart(2,"0")).join("");}
+function concat(...arrs){let n=0;for(const a of arrs)n+=a.length;const o=new Uint8Array(n);let p=0;for(const a of arrs){o.set(a,p);p+=a.length;}return o;}
+function u32be(n){return new Uint8Array([(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255]);}
+function u64le(n){const a=new Uint8Array(8);let x=BigInt(n);for(let i=0;i<8;i++){a[i]=Number(x&255n);x>>=8n;}return a;}
+function u32le(n){return new Uint8Array([n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]);}
+function varint(n){if(n<253)return new Uint8Array([n]);if(n<65536)return concat(new Uint8Array([253]),new Uint8Array([n&255,(n>>>8)&255]));return concat(new Uint8Array([254]),u32le(n));}
+// ---------- SHA-256 ----------
+const K256=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function sha256(msg){
+  const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const l=msg.length, bl=l*8, total=Math.ceil((l+9)/64)*64, m=new Uint8Array(total);
+  m.set(msg); m[l]=0x80; const dv=new DataView(m.buffer); dv.setUint32(total-4,bl>>>0); dv.setUint32(total-8,Math.floor(bl/4294967296));
+  const w=new Uint32Array(64);
+  const rr=(x,n)=>((x>>>n)|(x<<(32-n)))>>>0;
+  for(let off=0;off<total;off+=64){
+    for(let i=0;i<16;i++)w[i]=dv.getUint32(off+i*4);
+    for(let i=16;i<64;i++){const s0=(rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3))>>>0;const s1=(rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10))>>>0;w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;}
+    let[a,b,c,d,e,f,g,h]=H;
+    for(let i=0;i<64;i++){const S1=(rr(e,6)^rr(e,11)^rr(e,25))>>>0;const ch=((e&f)^(~e&g))>>>0;const t1=(h+S1+ch+K256[i]+w[i])>>>0;const S0=(rr(a,2)^rr(a,13)^rr(a,22))>>>0;const mj=((a&b)^(a&c)^(b&c))>>>0;const t2=(S0+mj)>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}
+    H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
+  }
+  const out=new Uint8Array(32);const od=new DataView(out.buffer);for(let i=0;i<8;i++)od.setUint32(i*4,H[i]);return out;
+}
+const sha256d = b => sha256(sha256(b));
+// ---------- SHA-512 / HMAC / PBKDF2 via WebCrypto (platform-verified) ----------
+async function sha512(msg){return new Uint8Array(await crypto.subtle.digest("SHA-512",msg));}
+async function hmac512(key,msg){const k=await crypto.subtle.importKey("raw",key,{name:"HMAC",hash:"SHA-512"},false,["sign"]);return new Uint8Array(await crypto.subtle.sign("HMAC",k,msg));}
+async function pbkdf2_512(pw,salt,iter,dklen){const km=await crypto.subtle.importKey("raw",pw,"PBKDF2",false,["deriveBits"]);const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:iter,hash:"SHA-512"},km,dklen*8);return new Uint8Array(bits);}
+// ---------- RIPEMD-160 ----------
+function ripemd160(msg){
+  const RL=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,7,4,13,1,10,6,15,3,12,0,9,5,2,14,11,8,3,10,14,4,9,15,8,1,2,7,0,6,13,11,5,12,1,9,11,10,0,8,12,4,13,3,7,15,14,5,6,2,4,0,5,9,7,12,2,10,14,1,3,8,11,6,15,13];
+  const RR=[5,14,7,0,9,2,11,4,13,6,15,8,1,10,3,12,6,11,3,7,0,13,5,10,14,15,8,12,4,9,1,2,15,5,1,3,7,14,6,9,11,8,12,2,10,0,4,13,8,6,4,1,3,11,15,0,5,12,2,13,9,7,10,14,12,15,10,4,1,5,8,7,6,2,13,14,0,3,9,11];
+  const SL=[11,14,15,12,5,8,7,9,11,13,14,15,6,7,9,8,7,6,8,13,11,9,7,15,7,12,15,9,11,7,13,12,11,13,6,7,14,9,13,15,14,8,13,6,5,12,7,5,11,12,14,15,14,15,9,8,9,14,5,6,8,6,5,12,9,15,5,11,6,8,13,12,5,12,13,14,11,8,5,6];
+  const SR=[8,9,9,11,13,15,15,5,7,7,8,11,14,14,12,6,9,13,15,7,12,8,9,11,7,7,12,7,6,15,13,11,9,7,15,11,8,6,6,14,12,13,5,14,13,13,7,5,15,5,8,11,14,14,6,14,6,9,12,9,12,5,15,8,8,5,12,9,12,5,14,6,8,13,6,5,15,13,11,11];
+  const KL=[0x00000000,0x5a827999,0x6ed9eba1,0x8f1bbcdc,0xa953fd4e], KR=[0x50a28be6,0x5c4dd124,0x6d703ef3,0x7a6d76e9,0x00000000];
+  const l=msg.length, total=Math.ceil((l+9)/64)*64, m=new Uint8Array(total);
+  m.set(msg); m[l]=0x80; const dv=new DataView(m.buffer); dv.setUint32(total-8,(l*8)>>>0,true); dv.setUint32(total-4,Math.floor(l/536870912),true);
+  let h0=0x67452301,h1=0xefcdab89,h2=0x98badcfe,h3=0x10325476,h4=0xc3d2e1f0;
+  const rol=(x,n)=>((x<<n)|(x>>>(32-n)))>>>0;
+  function f(j,x,y,z){if(j<16)return (x^y^z)>>>0;if(j<32)return ((x&y)|(~x&z))>>>0;if(j<48)return ((x|~y)^z)>>>0;if(j<64)return ((x&z)|(y&~z))>>>0;return (x^(y|~z))>>>0;}
+  for(let off=0;off<total;off+=64){
+    const X=[];for(let i=0;i<16;i++)X[i]=dv.getUint32(off+i*4,true);
+    let al=h0,bl=h1,cl=h2,dl=h3,el=h4, ar=h0,br=h1,cr=h2,dr=h3,er=h4;
+    for(let j=0;j<80;j++){
+      let t=(rol((al+f(j,bl,cl,dl)+X[RL[j]]+KL[(j/16)|0])>>>0,SL[j])+el)>>>0; al=el;el=dl;dl=rol(cl,10);cl=bl;bl=t;
+      t=(rol((ar+f(79-j,br,cr,dr)+X[RR[j]]+KR[(j/16)|0])>>>0,SR[j])+er)>>>0; ar=er;er=dr;dr=rol(cr,10);cr=br;br=t;
+    }
+    const t=(h1+cl+dr)>>>0; h1=(h2+dl+er)>>>0; h2=(h3+el+ar)>>>0; h3=(h4+al+br)>>>0; h4=(h0+bl+cr)>>>0; h0=t;
+  }
+  const out=new Uint8Array(20);const od=new DataView(out.buffer);
+  [h0,h1,h2,h3,h4].forEach((v,i)=>od.setUint32(i*4,v,true)); return out;
+}
+const hash160 = b => ripemd160(sha256(b));
+// ---------- base58 / base58check ----------
+const B58A="123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+function b58encode(a){let zeros=0;while(zeros<a.length&&a[zeros]===0)zeros++;let n=0n;for(const b of a)n=n*256n+BigInt(b);let s="";while(n>0n){s=B58A[Number(n%58n)]+s;n/=58n;}return "1".repeat(zeros)+s;}
+function b58decode(s){let n=0n;for(const c of s){const i=B58A.indexOf(c);if(i<0)throw new Error("bad base58");n=n*58n+BigInt(i);}let hex=n.toString(16);if(hex.length%2)hex="0"+hex;let body=n===0n?new Uint8Array(0):hexToBytes(hex);let zeros=0;while(zeros<s.length&&s[zeros]==="1")zeros++;return concat(new Uint8Array(zeros),body);}
+function b58check(payload){return b58encode(concat(payload,sha256d(payload).slice(0,4)));}
+function b58checkDecode(s){const raw=b58decode(s);const body=raw.slice(0,-4),chk=raw.slice(-4);if(bytesToHex(sha256d(body).slice(0,4))!==bytesToHex(chk))throw new Error("bad checksum");return body;}
+// ---------- bech32 (BIP173) ----------
+const B32A="qpzry9x8gf2tvdw0s3jn54khce6mua7l";
+function b32pm(x){let c=1;for(const v of x){const b=c>>25;c=((c&0x1ffffff)<<5)^v;if(b&1)c^=0x3b6a57b2;if(b&2)c^=0x26508e6d;if(b&4)c^=0x1ea119fa;if(b&8)c^=0x3d4233dd;if(b&16)c^=0x2a1462b3;}return c;}
+function hrpExpand(h){const o=[];for(const c of h)o.push(c.charCodeAt(0)>>5);o.push(0);for(const c of h)o.push(c.charCodeAt(0)&31);return o;}
+function convertBits(data,from,to,pad){let acc=0,bits=0;const out=[];const maxv=(1<<to)-1;for(const v of data){acc=(acc<<from)|v;bits+=from;while(bits>=to){bits-=to;out.push((acc>>bits)&maxv);}}if(pad&&bits>0)out.push((acc<<(to-bits))&maxv);return out;}
+function bech32Encode(hrp,data){const pm=b32pm(hrpExpand(hrp).concat(data).concat([0,0,0,0,0,0]))^1;const chk=[];for(let i=0;i<6;i++)chk.push((pm>>(5*(5-i)))&31);return hrp+"1"+data.concat(chk).map(i=>B32A[i]).join("");}
+function segwitAddress(pubkeyHash,hrp){return bech32Encode(hrp,[0].concat(convertBits(pubkeyHash,8,5,true)));}
+// ---------- secp256k1 ----------
+const P=(1n<<256n)-0x1000003d1n, N=0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141n;
+const GX=0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798n, GY=0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8n;
+const mod=(a,m)=>((a%m)+m)%m;
+function inv(a,m){let lm=1n,hm=0n,low=mod(a,m),high=m;while(low>1n){const r=high/low;[lm,hm]=[hm-lm*r,lm];[low,high]=[high-low*r,low];}return mod(lm,m);}
+function ptAdd(p,q){if(!p)return q;if(!q)return p;const[x1,y1]=p,[x2,y2]=q;let lam;if(x1===x2){if(mod(y1+y2,P)===0n)return null;lam=mod(3n*x1*x1*inv(2n*y1,P),P);}else lam=mod((y2-y1)*inv(x2-x1,P),P);const x3=mod(lam*lam-x1-x2,P);return[x3,mod(lam*(x1-x3)-y1,P)];}
+function ptMul(k,pt){let r=null,b=pt||[GX,GY];k=mod(k,N);while(k>0n){if(k&1n)r=ptAdd(r,b);b=ptAdd(b,b);k>>=1n;}return r;}
+function pubkeyFromPriv(privBytes,compressed=true){let k=0n;for(const b of privBytes)k=k*256n+BigInt(b);const[x,y]=ptMul(k);const xb=hexToBytes(x.toString(16).padStart(64,"0"));if(!compressed)return concat(new Uint8Array([4]),xb,hexToBytes(y.toString(16).padStart(64,"0")));return concat(new Uint8Array([y%2n===0n?2:3]),xb);}
+// ---------- BIP39 ----------
+const WORDS = WORDLIST_STR.split(" ");
+function entropyToMnemonic(ent){const csLen=ent.length*8/32;const hash=sha256(ent);let bits="";for(const b of ent)bits+=b.toString(2).padStart(8,"0");for(let i=0;i<csLen;i++)bits+=((hash[i>>3]>>(7-(i&7)))&1);const words=[];for(let i=0;i<bits.length;i+=11)words.push(WORDS[parseInt(bits.substr(i,11),2)]);return words.join(" ");}
+function mnemonicValid(mn){const words=mn.trim().toLowerCase().split(/\s+/);if(![12,15,18,21,24].includes(words.length))return false;let bits="";for(const w of words){const idx=WORDS.indexOf(w);if(idx<0)return false;bits+=idx.toString(2).padStart(11,"0");}const csLen=bits.length/33;const entBits=bits.slice(0,bits.length-csLen);const ent=new Uint8Array(entBits.length/8);for(let i=0;i<ent.length;i++)ent[i]=parseInt(entBits.substr(i*8,8),2);const hash=sha256(ent);let cs="";for(let i=0;i<csLen;i++)cs+=((hash[i>>3]>>(7-(i&7)))&1);return cs===bits.slice(bits.length-csLen);}
+async function mnemonicToSeed(mn,pass){return pbkdf2_512(te.encode(mn.trim().toLowerCase().split(/\s+/).join(" ").normalize("NFKD")),te.encode(("mnemonic"+(pass||"")).normalize("NFKD")),2048,64);}
+// ---------- BIP32 ----------
+async function masterFromSeed(seed){const I=await hmac512(te.encode("Bitcoin seed"),seed);return{key:I.slice(0,32),chain:I.slice(32),depth:0,child:0,parentFp:0};}
+async function ckdPriv(node,index){const hard=index>=0x80000000;let data;if(hard)data=concat(new Uint8Array([0]),node.key,u32be(index));else data=concat(pubkeyFromPriv(node.key),u32be(index));const I=await hmac512(node.chain,data);let k=0n;for(const b of I.slice(0,32))k=k*256n+BigInt(b);let pk=0n;for(const b of node.key)pk=pk*256n+BigInt(b);k=mod(k+pk,N);const kb=hexToBytes(k.toString(16).padStart(64,"0"));return{key:kb,chain:I.slice(32),depth:node.depth+1,child:index,parentFp:0};}
+async function derivePath(seed,path){let node=await masterFromSeed(seed);for(const part of path.replace("m/","").split("/")){if(!part)continue;const hard=part.endsWith("'");const idx=parseInt(part)+(hard?0x80000000:0);node=await ckdPriv(node,idx);}return node;}
+// ---------- addresses ----------
+function p2pkhAddress(pub){return b58check(concat(new Uint8Array([0x00]),hash160(pub)));}
+function p2wpkhAddress(pub){return segwitAddress(hash160(pub),"bc");}
+// ---------- ECDSA sign (RFC6979) ----------
+function signECDSA(privBytes,hashBytes){
+  let d=0n;for(const b of privBytes)d=d*256n+BigInt(b);
+  let z=0n;for(const b of hashBytes)z=z*256n+BigInt(b);
+  const bx=concat(privBytes,hashBytes);
+  let v=new Uint8Array(32).fill(1),k=new Uint8Array(32).fill(0);
+  k=hmac256(k,concat(v,new Uint8Array([0]),bx)); v=hmac256(k,v);
+  k=hmac256(k,concat(v,new Uint8Array([1]),bx)); v=hmac256(k,v);
+  while(true){
+    v=hmac256(k,v); let kk=0n;for(const b of v)kk=kk*256n+BigInt(b);
+    if(kk>=1n&&kk<N){const R=ptMul(kk);const r=mod(R[0],N);if(r!==0n){let s=mod(inv(kk,N)*(z+r*d),N);if(s!==0n){if(s>N/2n)s=N-s;return{r,s};}}}
+    k=hmac256(k,concat(v,new Uint8Array([0]))); v=hmac256(k,v);
+  }
+}
+function derSig(r,s){function enc(x){let h=x.toString(16);if(h.length%2)h="0"+h;let b=hexToBytes(h);if(b[0]&0x80)b=concat(new Uint8Array([0]),b);return concat(new Uint8Array([2,b.length]),b);}const body=concat(enc(r),enc(s));return concat(new Uint8Array([0x30,body.length]),body);}
+// ---------- tx building ----------
+function parseTx(hex){const raw=hexToBytes(hex);let p=0;const rd=n=>{const o=raw.slice(p,p+n);p+=n;return o;};const rdv=()=>{const b=raw[p++];if(b<253)return b;if(b===253){const v=raw[p]|(raw[p+1]<<8);p+=2;return v;}if(b===254){const v=new DataView(raw.buffer,p,4).getUint32(0,true);p+=4;return v;}throw new Error("varint too large");};
+  const version=rd(4);let segwit=false;if(raw[p]===0&&raw[p+1]!==0){segwit=true;p+=2;}
+  const nin=rdv();const inputs=[];for(let i=0;i<nin;i++){const txid=rd(32).slice().reverse();const vout=new DataView(raw.buffer,p,4).getUint32(0,true);p+=4;const sl=rdv();const script=rd(sl);const seq=rd(4);inputs.push({txid,vout,script,seq,witness:[]});}
+  const nout=rdv();const outputs=[];for(let i=0;i<nout;i++){const val=rd(8);const sl=rdv();const script=rd(sl);outputs.push({value:val,script});}
+  if(segwit){for(const inp of inputs){const nw=rdv();for(let j=0;j<nw;j++){const l=rdv();inp.witness.push(rd(l));}}}
+  const locktime=rd(4);return{version,segwit,inputs,outputs,locktime};}
+function sighashLegacy(tx,inputIdx,scriptCode,hashType){
+  const parts=[tx.version,varint(tx.inputs.length)];
+  tx.inputs.forEach((inp,i)=>{parts.push(inp.txid.slice().reverse());parts.push(u32le(new DataView(inp.vout.buffer?inp.vout:u32le(inp.vout)).getUint32?inp.vout:inp.vout));});
+  // simpler: rebuild below in serializeForSighash
+  return serializeForSighash(tx,inputIdx,scriptCode,hashType);
+}
+function serializeForSighash(tx,inputIdx,scriptCode,hashType){
+  const parts=[tx.version,varint(tx.inputs.length)];
+  tx.inputs.forEach((inp,i)=>{const rev=inp.txid.slice().reverse();const vo=new Uint8Array(4);new DataView(vo.buffer).setUint32(0,inp.vout,true);const sc=i===inputIdx?scriptCode:new Uint8Array(0);parts.push(rev,vo,varint(sc.length),sc,inp.seq);});
+  parts.push(varint(tx.outputs.length));
+  tx.outputs.forEach(o=>{parts.push(o.value,varint(o.script.length),o.script);});
+  parts.push(tx.locktime,u32le(hashType));
+  return sha256d(concat(...parts));
+}
+function sighashWitnessV0(tx,inputIdx,scriptCode,amount,hashType){
+  let hashPrevouts=0,hashSeq=0,hashOutputs=0;
+  const po=[],sq=[],ou=[];
+  tx.inputs.forEach(inp=>{po.push(inp.txid.slice().reverse());const vo=new Uint8Array(4);new DataView(vo.buffer).setUint32(0,inp.vout,true);po.push(vo);sq.push(inp.seq);});
+  tx.outputs.forEach(o=>{ou.push(o.value,varint(o.script.length),o.script);});
+  hashPrevouts=sha256d(concat(...po));hashSeq=sha256d(concat(...sq));hashOutputs=sha256d(concat(...ou));
+  const inp=tx.inputs[inputIdx];const vo=new Uint8Array(4);new DataView(vo.buffer).setUint32(0,inp.vout,true);
+  const pre=concat(tx.version,hashPrevouts,hashSeq,inp.txid.slice().reverse(),vo,varint(scriptCode.length),scriptCode,u64le(amount),inp.seq,hashOutputs,tx.locktime,u32le(hashType));
+  return sha256d(pre);
+}
+function serializeTx(tx){
+  const parts=[tx.version];const hasWit=tx.inputs.some(i=>i.witness&&i.witness.length);
+  if(hasWit)parts.push(new Uint8Array([0,1]));
+  parts.push(varint(tx.inputs.length));
+  tx.inputs.forEach(inp=>{const vo=new Uint8Array(4);new DataView(vo.buffer).setUint32(0,inp.vout,true);parts.push(inp.txid.slice().reverse(),vo,varint(inp.script.length),inp.script,inp.seq);});
+  parts.push(varint(tx.outputs.length));
+  tx.outputs.forEach(o=>{parts.push(o.value,varint(o.script.length),o.script);});
+  if(hasWit){tx.inputs.forEach(inp=>{parts.push(varint(inp.witness.length));inp.witness.forEach(w=>parts.push(varint(w.length),w));});}
+  parts.push(tx.locktime);return bytesToHex(concat(...parts));
+}
+function scriptP2PKH(addr){const body=b58checkDecode(addr);if(body[0]!==0||body.length!==21)throw new Error("not a P2PKH address");return concat(new Uint8Array([0x76,0xa9,0x14]),body.slice(1),new Uint8Array([0x88,0xac]));}
+function scriptP2WPKH(addr){if(!addr.startsWith("bc1q"))throw new Error("not a bech32 address");const body=b58checkDecodeSafe(addr);return body;}
+function b58checkDecodeSafe(){throw new Error("internal");}
+function addressToScript(addr){
+  if(addr.startsWith("bc1q")){
+    // decode bech32 manually
+    const pos=addr.lastIndexOf("1");const dataPart=addr.slice(pos+1);const vals=[];for(const c of dataPart){const i=B32A.indexOf(c);if(i<0)throw new Error("bad bech32");vals.push(i);}const dv=vals.slice(0,-6);const witver=dv[0];const prog=new Uint8Array(convertBits(dv.slice(1),5,8,false));return concat(new Uint8Array([witver===0?0:0x50+witver,prog.length]),prog);
+  }
+  const body=b58checkDecode(addr);
+  if(body[0]===0x00&&body.length===21)return concat(new Uint8Array([0x76,0xa9,0x14]),body.slice(1),new Uint8Array([0x88,0xac]));
+  if(body[0]===0x05&&body.length===21)return concat(new Uint8Array([0xa9,0x14]),body.slice(1),new Uint8Array([0x87]));
+  throw new Error("unsupported address type");
+}
+function signInput(tx,idx,priv,pub,scriptCode,amount,isWitness){
+  const SIGHASH_ALL=1;let hash;
+  if(isWitness){hash=sighashWitnessV0(tx,idx,scriptCode,amount,SIGHASH_ALL);}else{hash=serializeForSighash(tx,idx,scriptCode,SIGHASH_ALL);}
+  const{r,s}=signECDSA(priv,hash);const sig=concat(derSig(r,s),new Uint8Array([SIGHASH_ALL]));
+  if(isWitness){tx.inputs[idx].witness=[sig,pub];tx.inputs[idx].script=new Uint8Array(0);}
+  else{tx.inputs[idx].script=concat(varint(sig.length),sig,varint(pub.length),pub);}
+  return tx;
+}
+return {sha256,sha512,ripemd160,hash160,bytesToHex,hexToBytes,b58check,b58decode,b58checkDecode,p2pkhAddress,p2wpkhAddress,entropyToMnemonic,mnemonicValid,mnemonicToSeed,derivePath,pubkeyFromPriv,addressToScript,parseTx,serializeTx,signInput,concat,varint,u64le,WORDS};
+})();
+if (typeof module!=="undefined") module.exports = FSW;
+
+/* QRGen — compact QR encoder (byte mode, ECC level M, versions 1-6).
+   Structure follows Nayuki's QR-Code-generator design (MIT License).
+   Created by OPS' Broker. */
+const QRGen=(()=>{
+const EXP=new Uint8Array(512),LOG=new Uint8Array(256);
+(()=>{let x=1;for(let i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&0x100)x^=0x11d;}for(let i=255;i<512;i++)EXP[i]=EXP[i-255];})();
+const gfMul=(x,y)=>(x&&y)?EXP[LOG[x]+LOG[y]]:0;
+function rsGenerator(deg){
+  let poly=[1]; // highest-degree first
+  for(let i=0;i<deg;i++){
+    const np=new Array(poly.length+1).fill(0);
+    for(let j=0;j<poly.length;j++){ np[j]^=poly[j]; np[j+1]^=gfMul(poly[j],EXP[i]); }
+    poly=np;
+  }
+  return poly; // length deg+1, leading 1
+}
+function rsRemainder(data,gen){
+  const deg=gen.length-1, res=new Uint8Array(deg);
+  for(const b of data){
+    const factor=b^res[0];
+    res.copyWithin(0,1); res[deg-1]=0;
+    for(let j=0;j<deg;j++) res[j]^=gfMul(gen[j+1],factor);
+  }
+  return res;
+}
+const DATA_CW=[16,28,44,64,86,108];       // ECC M data codewords, v1..v6
+const ECC_BLK=[10,16,26,18,24,16];
+const NUM_BLK=[1,1,1,2,2,4];
+const ALIGN=[[ ],[6,18],[6,22],[6,26],[6,30],[6,34]];
+function encode(text){
+  const bytes=Array.from(new TextEncoder().encode(text));
+  let ver=-1;
+  for(let v=0;v<6;v++){ if(4+8+bytes.length*8<=DATA_CW[v]*8){ver=v;break;} }
+  if(ver<0) throw new Error("text too long for QR v6");
+  // assemble data bitstream
+  const bits=[];
+  const push=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>>i)&1);};
+  push(0x4,4); push(bytes.length,8); bytes.forEach(b=>push(b,8));
+  const cap=DATA_CW[ver]*8;
+  push(0,Math.min(4,cap-bits.length));
+  while(bits.length%8)bits.push(0);
+  const data=[];
+  for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b);}
+  for(let pad=0xEC;data.length<DATA_CW[ver];pad^=0xEC^0x11) data.push(pad);
+  // blocks + ecc + interleave
+  const nb=NUM_BLK[ver], eccLen=ECC_BLK[ver], gen=rsGenerator(eccLen);
+  const perBlock=DATA_CW[ver]/nb, blocks=[], eccs=[];
+  for(let i=0;i<nb;i++){const blk=data.slice(i*perBlock,(i+1)*perBlock);blocks.push(blk);eccs.push(Array.from(rsRemainder(blk,gen)));}
+  const final=[];
+  for(let i=0;i<perBlock;i++)for(let b=0;b<nb;b++)final.push(blocks[b][i]);
+  for(let i=0;i<eccLen;i++)for(let b=0;b<nb;b++)final.push(eccs[b][i]);
+  return drawMatrix(ver,final);
+}
+function drawMatrix(verIdx,dataCw){
+  const ver=verIdx+1, size=ver*4+17;
+  const m=[], fn=[];
+  for(let y=0;y<size;y++){m.push(new Array(size).fill(0));fn.push(new Array(size).fill(false));}
+  const setF=(x,y,v)=>{if(0<=x&&x<size&&0<=y&&y<size){m[y][x]=v;fn[y][x]=true;}};
+  // timing
+  for(let i=0;i<size;i++){ setF(i,6,i%2===0?1:0); setF(6,i,i%2===0?1:0); }
+  // finders + separators
+  function finder(cx,cy){
+    for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+      const xx=cx+dx, yy=cy+dy, d=Math.max(Math.abs(dx),Math.abs(dy));
+      setF(xx,yy,(d!==2&&d!==4)?1:0);
+    }
+  }
+  finder(3,3); finder(size-4,3); finder(3,size-4);
+  // alignment
+  const pos=ALIGN[verIdx];
+  for(const a of pos)for(const b of pos){
+    if((a===6&&b===6)||(a===6&&b===size-7)||(a===size-7&&b===6)) continue;
+    for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+      const d=Math.max(Math.abs(dx),Math.abs(dy));
+      setF(b+dx,a+dy,d!==1?1:0);
+    }
+  }
+  // reserve format + dark module
+  for(let i=0;i<9;i++){ if(!fn[8][i])setF(i,8,0); if(!fn[i][8])setF(8,i,0); }
+  for(let i=0;i<8;i++) setF(size-1-i,8,0);
+  for(let i=0;i<7;i++) setF(8,size-1-i,0);
+  setF(8,size-8,0); // dark module cell
+  setF(8,size-4*1-1+0,1); // placeholder corrected below
+  m[size-4*ver-1+ (ver? 0:0)][8]=0; // reset
+  setF(8,size-7,1); // dark module at (8, 4*ver+9) in (x,y) => y = size-1- (size-1-(4ver+9))... set directly:
+  fn[size-(4*ver+9)][8]=true; m[size-(4*ver+9)][8]=1;
+  // data placement (mask applied later per-candidate)
+  const dataBits=[];
+  dataCw.forEach(b=>{for(let i=7;i>=0;i--)dataBits.push((b>>>i)&1);});
+  let rem=[0,7,7,7,7,7][verIdx]; for(let i=0;i<rem;i++)dataBits.push(0);
+  function place(mask){
+    const mm=m.map(row=>row.slice());
+    let i=0, dir=-1;
+    for(let right=size-1;right>=1;right-=2){
+      if(right===6)right=5;
+      for(let vert=0;vert<size;vert++){
+        const y=dir<0?size-1-vert:vert;
+        for(let j=0;j<2;j++){
+          const x=right-j;
+          if(!fn[y][x]){
+            let bit=i<dataBits.length?dataBits[i++]:0;
+            let inv=false;
+            switch(mask){
+              case 0:inv=(x+y)%2===0;break; case 1:inv=y%2===0;break;
+              case 2:inv=x%3===0;break; case 3:inv=(x+y)%3===0;break;
+              case 4:inv=(Math.floor(x/3)+Math.floor(y/2))%2===0;break;
+              case 5:inv=(x*y)%2+(x*y)%3===0;break;
+              case 6:inv=((x*y)%2+(x*y)%3)%2===0;break;
+              case 7:inv=((x+y)%2+(x*y)%3)%2===0;break;
+            }
+            if(inv)bit^=1;
+            mm[y][x]=bit;
+          }
+        }
+      }
+      dir=-dir;
+    }
+    // format bits
+    const fdata=(0b00<<3)|mask; let rem2=fdata;
+    for(let k=0;k<10;k++)rem2=(rem2<<1)^(((rem2>>>9)&1)*0x537);
+    const fbits=((fdata<<10)|rem2)^0x5412;
+    const getBit=(n,i)=>(n>>>i)&1;
+    for(let k=0;k<=5;k++)mm[k][8]=getBit(fbits,k);
+    mm[7][8]=getBit(fbits,6); mm[8][8]=getBit(fbits,7); mm[8][7]=getBit(fbits,8);
+    for(let k=9;k<15;k++)mm[8][14-k]=getBit(fbits,k);
+    for(let k=0;k<8;k++)mm[8][size-1-k]=getBit(fbits,k);
+    for(let k=8;k<15;k++)mm[size-15+k][8]=getBit(fbits,k);
+    mm[size-8][8]=1; // dark module
+    return mm;
+  }
+  function penalty(mm){
+    let score=0;
+    // rule 1
+    for(let pass=0;pass<2;pass++){
+      for(let a=0;a<size;a++){
+        let run=1;
+        for(let b=1;b<size;b++){
+          const cur=pass?mm[b][a]:mm[a][b], prev=pass?mm[b-1][a]:mm[a][b-1];
+          if(cur===prev)run++; else { if(run>=5)score+=3+(run-5); run=1; }
+        }
+        if(run>=5)score+=3+(run-5);
+      }
+    }
+    // rule 2
+    for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++)
+      if(mm[y][x]===mm[y][x+1]&&mm[y][x]===mm[y+1][x]&&mm[y][x]===mm[y+1][x+1])score+=3;
+    // rule 3
+    const pat=[1,0,1,1,1,0,1];
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+      let ok=true; for(let k=0;k<7;k++){ if(x+k>=size||mm[y][x+k]!==pat[k]){ok=false;break;} }
+      if(ok){
+        let light=false;
+        if(x>=4&&[0,1,2,3].every(k=>mm[y][x-1-k]===0))light=true;
+        if(x+11<=size&&[0,1,2,3].every(k=>mm[y][x+7+k]===0))light=true;
+        if(light)score+=40;
+      }
+      ok=true; for(let k=0;k<7;k++){ if(y+k>=size||mm[y+k][x]!==pat[k]){ok=false;break;} }
+      if(ok){
+        let light=false;
+        if(y>=4&&[0,1,2,3].every(k=>mm[y-1-k][x]===0))light=true;
+        if(y+11<=size&&[0,1,2,3].every(k=>mm[y+7+k][x]===0))light=true;
+        if(light)score+=40;
+      }
+    }
+    // rule 4
+    let dark=0; mm.forEach(r=>r.forEach(v=>dark+=v));
+    const total=size*size, k=Math.ceil(Math.abs(dark*20-total*10)/total)-1;
+    score+=Math.max(0,k)*10;
+    return score;
+  }
+  let best=null,bestScore=Infinity;
+  for(let mask=0;mask<8;mask++){ const cand=place(mask); const s=penalty(cand); if(s<bestScore){bestScore=s;best=cand;} }
+  return { size, get:(x,y)=>best[y][x] };
+}
+return { encode };
+})();
+
+/* ============ init ============ */
+$("homeBtn").addEventListener("click", goHome);
+$("backBtn").addEventListener("click", goHome);
+$("soundBtn").addEventListener("click", function(){
+  state.sound=!state.sound;
+  this.setAttribute("aria-pressed", state.sound ? "true":"false");
+  this.textContent = state.sound ? "🔊 Sound" : "🔇 Muted";
+  if(state.sound) beep(700,0.1);
+});
+function setBand(b){
+  state.band=b;
+  $("bandYoung").setAttribute("aria-pressed", b==="young" ? "true":"false");
+  $("bandOld").setAttribute("aria-pressed", b==="old" ? "true":"false");
+}
+$("bandYoung").addEventListener("click", function(){ setBand("young"); });
+$("bandOld").addEventListener("click", function(){ setBand("old"); });
+$("openCertBtn").addEventListener("click", function(){ show("cert"); });
+$("certBackBtn").addEventListener("click", goHome);
+$("certNameIn").addEventListener("input", function(){
+  $("certName").textContent = this.value.trim() || "A Great Junior";
+});
+$("printCertBtn").addEventListener("click", function(){ window.print(); });
+$("connectionsLink").addEventListener("click", function(){ show("connections"); });
+$("parentsLink").addEventListener("click", function(){ show("parents"); });
+$("parentsBackBtn").addEventListener("click", goHome);
+$("connectionsBackBtn").addEventListener("click", goHome);
+$("installBtn").addEventListener("click", function(){ show("install"); });
+$("installBackBtn").addEventListener("click", goHome);
+$("openPlayBtn").addEventListener("click", function(){ show("play"); checkXR(); refreshPadStatus(); });
+$("playBackBtn").addEventListener("click", goHome);
+$("openCoursesBtn").addEventListener("click", function(){ renderCourses(); show("courses"); });
+$("coursesBackBtn").addEventListener("click", goHome);
+$("courseBackBtn").addEventListener("click", function(){ renderCourses(); show("courses"); });
+$("lessonBackBtn").addEventListener("click", function(){ if(currentCourse) openCourse(currentCourse.id); });
+
+/* ============ COURSES — MODULES & TESTS ============
+   Structured like real training: enroll → read the module's lessons →
+   take the module test (multiple choice and true/false only) → see your
+   result and check your work. The Tutorial module comes first; its test
+   must be passed (80%) before the subject modules open. Lessons and test
+   material come from the OPS JUNIORS' BLOCKCHAIN and MINDSET books.
+   Progress is saved on this device only (localStorage); nothing is sent
+   anywhere. Stars stay session-only. */
+var MODULES = [
+ { id:"tutorial", icon:"🧭", title:"Tutorial — How to Use This App", book:"Start here! This module teaches the app itself.",
+   lessons:[
+    { id:"tut-1", title:"Finding Your Way Around", who:"keeper",
+      paras:[
+        "Welcome, Junior! The home screen is your map. It shows all 10 activities in two lanes: the Blockchain lane and the Mindset lane.",
+        "At the top of the screen you can always see your stars, the Sound button (tap it to turn sound on or off), and the Home button, which takes you back to the home screen from anywhere.",
+        "Every button opens its own page. Inside an activity, the All Games button takes you back. If a page gets long, a Back to Top button appears to carry you up again."
+      ]},
+    { id:"tut-2", title:"Playing and Submitting Your Work", who:"maya",
+      paras:[
+        "To play, tap the Play button on any activity card. Playing IS your work here — every tap is you doing the lesson.",
+        "When you finish an activity, your work is handed in right away: stars appear at the top, and the card gets a Done mark with your stars on it.",
+        "Courses work the same way. Open a lesson, read it, then tap the Finished button at the bottom to hand it in. When every lesson in a module is handed in, take the module test: answer every question, then tap Finish Test to hand in your test."
+      ]},
+    { id:"tut-3", title:"Checking Your Work", who:"priya",
+      paras:[
+        "You can check your work any time. The star pill at the top shows every star you have earned, and each activity card shows its Done mark.",
+        "On a module page, you can see how many lessons you have finished and your best test score.",
+        "After a test, the result page shows your score — and for every question you missed, it shows the right answer, so you can learn from it and try again. Finish all 10 activities and your Junior Keeper Certificate opens!"
+      ]},
+    { id:"tut-4", title:"My Wallet and Build a Message", who:"jonah",
+      paras:[
+        "This game has a real wallet called My Wallet. Remember the big rule from the Blockchain book: a wallet holds KEYS, not coins. Your wallet ADDRESS is for sharing — it is how coins and messages find you.",
+        "Your wallet's recovery words are a SECRET. Never share them with anyone, ever — whoever holds the words holds the wallet. A grown-up sets the wallet password through the Parent Gate and keeps the backup words safe with you.",
+        "With Build a Message, you can write a short message and put it on the Bitcoin blockchain for the whole world to read — the way Priya's messages work in the book. Sending coins and putting a message on the chain always need a grown-up and the wallet password. An empty wallet can receive coins and messages, and writing the message costs a small network fee paid in Bitcoin when it is sent."
+      ]}
+   ],
+   test:[
+    {q:"Where do you find all 10 activities?", c:["On the home screen","Inside the certificate","On the Install page"], r:0},
+    {q:"The home screen shows activities in two lanes: Blockchain and Mindset.", c:["True","False"], r:0},
+    {q:"What does the star pill at the top show?", c:["The time","Every star you have earned","Your age band"], r:1},
+    {q:"What does the Home button do?", c:["Deletes your stars","Takes you back to the home screen from anywhere","Turns the sound off"], r:1},
+    {q:"Every button in this app opens its own page.", c:["True","False"], r:0},
+    {q:"How do you start an activity?", c:["Tap the Play button on its card","Shake the phone","Wait for it to start by itself"], r:0},
+    {q:"When you finish an activity, your work is handed in right away.", c:["True","False"], r:0},
+    {q:"What appears on an activity card after you finish it?", c:["A Done mark with your stars","A locked door","Nothing changes"], r:0},
+    {q:"How do you hand in a course lesson?", c:["Email it","Tap the Finished button at the bottom of the lesson","Close the app"], r:1},
+    {q:"When can you take a module test?", c:["Before reading anything","After handing in every lesson in the module","Never"], r:1},
+    {q:"A module test has only multiple choice and true/false questions.", c:["True","False"], r:0},
+    {q:"How do you hand in a test?", c:["Tap Finish Test after answering every question","Turn off the sound","Press the Home button"], r:0},
+    {q:"What does the test result page show for a question you missed?", c:["Nothing","The right answer, so you can learn from it","A smaller star"], r:1},
+    {q:"You can retake a test to earn a better score.", c:["True","False"], r:0},
+    {q:"Where is your course progress saved?", c:["On this device","On the moon","It is never saved"], r:0},
+    {q:"What opens when you finish all 10 activities?", c:["The Junior Keeper Certificate","A secret store","The Parent Gate"], r:0},
+    {q:"What does the Sound button do?", c:["Changes your age band","Turns sound on or off","Prints the certificate"], r:1},
+    {q:"The two age bands are Little Juniors (ages 4–7) and Big Juniors (ages 8–13).", c:["True","False"], r:0},
+    {q:"What is a wallet, in this game's big rule?", c:["A box that holds coins","A holder of keys","A piggy bank"], r:1},
+    {q:"Your wallet address is safe to share.", c:["True","False"], r:0},
+    {q:"Who should see your wallet's recovery words?", c:["Friends who ask","Nobody, ever","Everyone online"], r:1},
+    {q:"Who sets the wallet password?", c:["A grown-up, through the Parent Gate","The Keeper","Any visitor"], r:0},
+    {q:"Sending coins or putting a message on the chain needs a grown-up and the wallet password.", c:["True","False"], r:0},
+    {q:"Can an empty wallet receive coins?", c:["Yes","No"], r:0},
+    {q:"What does Build a Message put on the Bitcoin blockchain?", c:["A short message the whole world can read","A photograph","A secret word"], r:0}
+   ]},
+ { id:"chain-course", icon:"🔗", title:"The Chain Course", book:"From the book OPS JUNIORS' BLOCKCHAIN",
+   lessons:[
+    { id:"chain-1", title:"The Chain That Remembers", tie:"📖 Book Part 1 · 🎬 Movie 1", who:"keeper",
+      paras:[
+        "A chain is built link by link, in order — first link, second link, third link, all the way to the end.",
+        "Every link holds hands with the one before it. That is why a chain is strong: no link stands alone, and no link can pretend it was always there.",
+        "The blockchain is a chain that remembers. Once a link is added the right way, it stays — and anybody can check it from the very beginning."
+      ]},
+    { id:"chain-2", title:"Check the Chain — The Keeper's Walk", tie:"📖 Book Part 2 · 🎬 Movies 3 & 4", who:"keeper",
+      paras:[
+        "The Keeper doesn't own the chain — the Keeper CHECKS it. Checking means walking the chain link by link, from the first to the last, never skipping.",
+        "If somebody changes even one link, the whole chain can tell — the changed link no longer matches, and every link after it breaks the pattern.",
+        "When a link's seal doesn't match the others, the Keeper stops. A fake link never gets to pass."
+      ]},
+    { id:"chain-3", title:"Keys, Not Coins!", tie:"📖 Book Part 3 · 🎬 Movie 5", who:"jonah",
+      paras:[
+        "Here is the big secret of wallets: a wallet doesn't hold coins — it holds KEYS!",
+        "Your wallet ADDRESS is for sharing. It is how coins find you, like the address on an envelope. You can show it to the whole world.",
+        "Your SECRET WORDS are the opposite — they are never shared with anyone, ever. Whoever holds the secret words holds the coins, so guard them like treasure."
+      ]},
+    { id:"chain-4", title:"Write It So the World Can Read It", tie:"📖 Book Part 4 · 🎬 Movie 8", who:"priya",
+      paras:[
+        "All over the world, money messages are written ONE shared way — it is called ISO 20022 — so everybody, everywhere, can read them the same way.",
+        "A message has pockets, and every pocket has a job: the Debtor is who sends, the Creditor is who receives, the Amount is how much, and the End-to-End ID is the message's own name tag, from start to finish.",
+        "When every pocket is filled the right way, the whole world can read your message — no guessing!"
+      ]},
+    { id:"chain-5", title:"Design a Token", tie:"📖 Book Part 5 · 🎬 Movie 9", who:"maya",
+      paras:[
+        "A token is something you design: it gets a name, a symbol, and a supply — the number that will ever exist.",
+        "In the Junior way, the supply never grows. If the record says there will be 100, there will be 100 — not 101 when nobody is looking.",
+        "And the token's record is written so anybody can read it and check it. A name, a supply that never grows, and a record anybody can read — that's a token designed the Junior way."
+      ]}
+   ],
+   test:[
+    {q:"How is a chain built?", c:["All at once, in any order","Link by link, in order","Starting from the end"], r:1},
+    {q:"Every link holds hands with the one before it.", c:["True","False"], r:0},
+    {q:"Why is the chain strong?", c:["One link does all the work","Every link is connected to the one before it","It is made of gold"], r:1},
+    {q:"The blockchain is a chain that…", c:["Forgets","Remembers","Sleeps"], r:1},
+    {q:"Once a link is added the right way, anybody can check the chain from the very beginning.", c:["True","False"], r:0},
+    {q:"What does the Keeper do?", c:["Owns the chain","Checks the chain","Hides the chain"], r:1},
+    {q:"How does the Keeper check the chain?", c:["Link by link, first to last, never skipping","Only the last link","By guessing"], r:0},
+    {q:"What happens if somebody changes one link?", c:["Nothing — nobody can tell","The whole chain can tell","The chain gets longer"], r:1},
+    {q:"Change one link, and the links after it keep the pattern perfectly.", c:["True","False"], r:1},
+    {q:"A link's seal doesn't match the others. What does the Keeper do?", c:["Lets it pass","Stops and catches the fake link","Adds more links"], r:1},
+    {q:"What does a wallet really hold?", c:["Coins","Keys","Peaches"], r:1},
+    {q:"Your wallet address is like the address on an envelope — it is how coins find you.", c:["True","False"], r:0},
+    {q:"Which of these can you share with the whole world?", c:["Your secret words","Your wallet password","Your wallet address"], r:2},
+    {q:"Whoever holds the secret words holds the coins.", c:["True","False"], r:0},
+    {q:"Who should you share your secret words with?", c:["Nobody, ever","Best friends only","Anyone who asks"], r:0},
+    {q:"Your wallet password is safe to share with a stranger online.", c:["True","False"], r:1},
+    {q:"Why are money messages written one shared way, ISO 20022?", c:["So everybody in the world can read them the same way","So only one bank can read them","So they look fancy"], r:0},
+    {q:"In a message, the Debtor is the one who receives.", c:["True","False"], r:1},
+    {q:"In a message, who is the Creditor?", c:["The one who sends","The one who receives","The one who checks"], r:1},
+    {q:"What is the End-to-End ID?", c:["The message's own name tag, from start to finish","The amount of the message","The last link of the chain"], r:0},
+    {q:"Every pocket of a message has a job.", c:["True","False"], r:0},
+    {q:"What does a token's supply mean?", c:["How many were lost","How many will ever exist","How many were sold"], r:1},
+    {q:"In the Junior way, a token's supply can quietly grow later.", c:["True","False"], r:1},
+    {q:"A token's record is written so anybody can read it and check it.", c:["True","False"], r:0},
+    {q:"Which three things make a token the Junior way?", c:["A name, a supply that never grows, a record anybody can read","A secret name, endless supply, a hidden record","A color, a song, a dance"], r:0}
+   ]},
+ { id:"mind-course", icon:"🌟", title:"The Champion Course", book:"From the book OPS JUNIORS' MINDSET",
+   lessons:[
+    { id:"mind-1", title:"Plant a Coin", tie:"📖 Mindset Book · 🎬 Movies 10 & 14", who:"jonah",
+      paras:[
+        "Coins in a piggy bank just SIT there — savings don't grow!",
+        "But plant a coin in the garden, let the seasons pass, and it can grow into more than you planted. That is the Coin Seed secret: invest a little, wait, and let it grow.",
+        "Growing takes time and care. Champions plant early and let the seasons do their work."
+      ]},
+    { id:"mind-2", title:"Spot the Great Deal", tie:"📖 Mindset Book · 🎬 Movie 11", who:"priya",
+      paras:[
+        "A Deal Detective never grabs the first offer. A Deal Detective compares!",
+        "Eyes open, math on: look at what each offer really gives you, and what it really costs. The same peach for fewer coins is the great deal.",
+        "Two offers, one great deal — you can spot it anywhere once your detective eyes are on."
+      ]},
+    { id:"mind-3", title:"Needs First", tie:"📖 Mindset Book · 🎬 Movie 13", who:"keeper",
+      paras:[
+        "Champions put NEEDS first, then wants. A need is something we must have — food, a home, school things. A want is something fun for later.",
+        "Needs first is not about saying no to fun. It is about the ORDER: cover the needs, and then what's left can go to wants — or be put to work!",
+        "Needs first, then put what's left to work. That's the champion order."
+      ]},
+    { id:"mind-4", title:"Your Word Is Your Worth", tie:"📖 Mindset Book · 🎬 Movies 12, 16, 17 & 18", who:"maya",
+      paras:[
+        "A champion keeps a promise, even when it's hard — your word is your worth.",
+        "Champions earn it first: work you can point to is worth more than wishes. And they invest in themselves — skills you build can never be taken away.",
+        "Start now, not later: even one coin today beats ten coins someday. And tell the truth in the moments nobody sees — that is how credibility is built."
+      ]}
+   ],
+   test:[
+    {q:"What happens to coins that just sit in a piggy bank?", c:["They grow by themselves","Nothing — savings don't grow","They turn into peaches"], r:1},
+    {q:"What is the Coin Seed secret?", c:["Spend it all today","Invest a little, wait, and let it grow","Hide coins under a rock"], r:1},
+    {q:"Planted coins can grow as the seasons pass.", c:["True","False"], r:0},
+    {q:"Growing your coins takes…", c:["No time at all","Time and care","Luck only"], r:1},
+    {q:"What does a Deal Detective do first?", c:["Grabs the first offer","Compares the offers","Closes their eyes"], r:1},
+    {q:"Eyes open, math on — a Deal Detective checks what an offer really gives and really costs.", c:["True","False"], r:0},
+    {q:"Which is the great deal?", c:["The same peach for more coins","The same peach for fewer coins","No peach at all"], r:1},
+    {q:"Two offers, one great deal — you can spot it anywhere.", c:["True","False"], r:0},
+    {q:"What comes first for a champion?", c:["Wants","Needs","Dessert"], r:1},
+    {q:"Which of these is a NEED?", c:["Food for dinner","A new game skin","A third kite"], r:0},
+    {q:"A want is something we must have to live.", c:["True","False"], r:1},
+    {q:"After the needs are covered, what's left can go to wants — or be put to work.", c:["True","False"], r:0},
+    {q:"What is the champion order?", c:["Wants first, needs if anything is left","Needs first, then put what's left to work","Spend everything today"], r:1},
+    {q:"Maya promised to bring Jonah the last peach, and it looks SO tasty. What does a champion do?", c:["Eats it and hopes he forgets","Keeps her promise"], r:1},
+    {q:"Your word is your worth.", c:["True","False"], r:0},
+    {q:"Jonah wants a kite, and a neighbor offers coins for sweeping the yard. What does a champion do?", c:["Earns it first — sweeps, then buys","Waits for a free kite to fall from the sky"], r:0},
+    {q:"Work you can point to is worth more than wishes.", c:["True","False"], r:0},
+    {q:"Priya has a spelling test Friday. What does a champion do tonight?", c:["Skips practice — tests are for luck","Practices first, then relaxes"], r:1},
+    {q:"Skills you build can be taken away from you.", c:["True","False"], r:1},
+    {q:"Investing in yourself means…", c:["Building your skills","Buying the most toys","Sleeping all day"], r:0},
+    {q:"When is the champion time to start?", c:["Someday","Next year","Now — even one coin today"], r:2},
+    {q:"Even one coin today beats ten coins someday.", c:["True","False"], r:0},
+    {q:"Nobody saw you break your friend's pencil. What does a champion do?", c:["Says nothing","Tells the truth and says sorry"], r:1},
+    {q:"Credibility is built in the moments nobody sees.", c:["True","False"], r:0},
+    {q:"A champion keeps a promise only when it is easy.", c:["True","False"], r:1}
+   ]}
+];
+var COURSE_KEY = "opsjuniors.courses.v1";
+var progress = { enrolled:false, name:"", lessons:{}, tests:{} };
+try{ var savedP = JSON.parse(localStorage.getItem(COURSE_KEY) || "null"); if(savedP && typeof savedP==="object"){ progress.enrolled=!!savedP.enrolled; progress.name=savedP.name||""; progress.lessons=savedP.lessons||{}; progress.tests=savedP.tests||{}; } }catch(e){}
+function saveProgress(){ try{ localStorage.setItem(COURSE_KEY, JSON.stringify(progress)); }catch(e){ /* storage unavailable: progress lasts this visit */ } }
+var currentCourse = null, currentLesson = null;
+function moduleUnlocked(m){
+  if(m.id==="tutorial") return true;
+  var t = progress.tests["tutorial"];
+  return !!(t && t.passed);
+}
+function lessonsDone(m){ var n=0; m.lessons.forEach(function(l){ if(progress.lessons[l.id]) n++; }); return n; }
+function renderCourses(){
+  var ec = $("enrollCard");
+  if(progress.enrolled){
+    ec.innerHTML = "<p style='font-weight:800;'>✔ Enrolled"+(progress.name ? " — "+progress.name.replace(/</g,"") : "")+". Your progress is saved on this device.</p>";
+  }else{
+    ec.innerHTML = "<p><b>Step 1: Enroll.</b> Type your name (or leave it blank) and tap Enroll. Enrolling and progress live on this device only.</p>"+
+      "<input class='namein' id='enrollName' type='text' maxlength='30' placeholder='Your name' aria-label='Your name for enrolling'> "+
+      "<button class='bigbtn green' id='enrollBtn'>Enroll</button>";
+    $("enrollBtn").addEventListener("click", function(){
+      progress.enrolled = true;
+      progress.name = $("enrollName").value.trim();
+      saveProgress(); sndGood(); renderCourses();
+    });
+  }
+  var grid = $("courseGrid"); grid.innerHTML = "";
+  MODULES.forEach(function(m){
+    var n = lessonsDone(m), t = progress.tests[m.id], unlocked = moduleUnlocked(m);
+    var card = el("div","actcard"+(m.id==="mind-course"?" mind":""));
+    card.innerHTML = "<h3>"+m.icon+" "+m.title+"</h3><div class='desc'>"+m.book+"</div>"+
+      "<div class='tie'>"+m.lessons.length+" lessons · Test: "+m.test.length+" questions</div>"+
+      "<div class='done'>"+(!unlocked ? "🔒 Pass the Tutorial test to open this module" :
+        (t && t.passed ? "✔ Test passed — best score "+t.best+"%" : (n>0 ? n+" of "+m.lessons.length+" lessons handed in" : "")))+"</div>";
+    var b = el("button","play", !unlocked ? "Locked" : (n>0 ? "Keep Going" : "▶ Open Module"));
+    b.disabled = !unlocked;
+    b.addEventListener("click", function(){ openCourse(m.id); });
+    card.appendChild(b); grid.appendChild(card);
+  });
+}
+function openCourse(id){
+  var m = MODULES.filter(function(x){ return x.id===id; })[0]; if(!m || !moduleUnlocked(m)) return;
+  currentCourse = m;
+  $("courseTitle").textContent = m.icon+" "+m.title;
+  $("courseBook").textContent = m.book;
+  var n = lessonsDone(m), t = progress.tests[m.id];
+  $("courseProgress").textContent = "Lessons handed in: "+n+" of "+m.lessons.length +
+    (t ? " · Best test score: "+t.best+"%"+(t.passed ? " ✔ Passed" : "") : " · Test not taken yet");
+  var list = $("lessonList"); list.innerHTML = "";
+  m.lessons.forEach(function(l, i){
+    var b = el("button","lessonrow");
+    b.innerHTML = "<span>"+(i+1)+". "+l.title+"</span>" + (progress.lessons[l.id] ? "<span class='ldone'>✔ Handed in</span>" : "");
+    b.addEventListener("click", function(){ openLesson(m.id, l.id); });
+    list.appendChild(b);
+  });
+  var ta = $("moduleTestArea"); ta.innerHTML = "";
+  if(n >= m.lessons.length){
+    var tb = el("button","bigbtn green","📝 Take the Test ("+m.test.length+" questions)");
+    tb.addEventListener("click", function(){ startTest(m); });
+    ta.appendChild(tb);
+    if(!progress.enrolled){
+      var note = el("p","","Enroll on the Courses page first — the test needs your enrollment.");
+      note.style.cssText = "font-weight:700;color:#b45309;"; ta.appendChild(note); tb.disabled = true;
+    }
+  }else{
+    var left = el("p","","Hand in every lesson to open the test. ("+n+" of "+m.lessons.length+" handed in)");
+    left.style.cssText = "font-weight:700;color:#5a6a86; text-align:center;"; ta.appendChild(left);
+  }
+  show("course");
+}
+function openLesson(moduleId, lessonId){
+  var m = MODULES.filter(function(x){ return x.id===moduleId; })[0]; if(!m) return;
+  var l = m.lessons.filter(function(x){ return x.id===lessonId; })[0]; if(!l) return;
+  currentCourse = m; currentLesson = l;
+  $("lessonTitle").textContent = l.title;
+  $("lessonTie").textContent = (l.tie ? l.tie+" · " : "") + "Lesson " + (m.lessons.indexOf(l)+1) + " of " + m.lessons.length + " · " + m.title;
+  var body = $("lessonBody"); body.innerHTML = "";
+  var sp = el("div"); sp.innerHTML = speakerHTML(l.who, l.paras[0]); body.appendChild(sp);
+  l.paras.slice(1).forEach(function(p){ body.appendChild(el("p","",p)); });
+  var da = $("lessonDoneArea"); da.innerHTML = "";
+  if(progress.lessons[l.id]){
+    da.innerHTML = "<p style='text-align:center;font-weight:800;color:#0b7a55;'>✔ You already handed in this lesson.</p>";
+  }
+  var db = el("button","bigbtn green", progress.lessons[l.id] ? "✔ Handed In — Back to Module" : "✔ I Finished This Lesson — Hand It In");
+  db.addEventListener("click", function(){
+    progress.lessons[l.id] = true; saveProgress(); sndGood(); openCourse(m.id);
+  });
+  da.appendChild(db);
+  show("lesson");
+}
+/* --- module test engine: one question at a time, answers kept, Finish hands it in --- */
+var testRun = null;
+function startTest(m){
+  testRun = { module:m, idx:0, answers:new Array(m.test.length).fill(-1) };
+  renderTestQ(); show("test");
+}
+function renderTestQ(){
+  var m = testRun.module, i = testRun.idx, q = m.test[i];
+  $("testTitle").textContent = "📝 "+m.title+" — Test";
+  $("testMeta").textContent = "Question "+(i+1)+" of "+m.test.length+" · Multiple choice & true/false only";
+  var body = $("testBody"); body.innerHTML = "";
+  var qp = el("p","",q.q); qp.style.cssText = "text-align:center;font-weight:900;font-size:1.12rem;"; body.appendChild(qp);
+  var choices = el("div","choices"); body.appendChild(choices);
+  q.c.forEach(function(text, ci){
+    var b = el("button","choice"+(testRun.answers[i]===ci?" sel":""), text);
+    b.addEventListener("click", function(){
+      testRun.answers[i] = ci;
+      Array.prototype.forEach.call(choices.children, function(x){ x.classList.remove("sel"); });
+      b.classList.add("sel"); sndGood();
+    });
+    choices.appendChild(b);
+  });
+  var nav = $("testNav"); nav.innerHTML = "";
+  if(i > 0){ var pv = el("button","chipbtn","⬅ Back"); pv.style.cssText="background:#22304a;color:#fff;"; pv.addEventListener("click", function(){ testRun.idx--; renderTestQ(); }); nav.appendChild(pv); }
+  if(i < m.test.length-1){
+    var nx = el("button","chipbtn","Next ➡"); nx.addEventListener("click", function(){ testRun.idx++; renderTestQ(); }); nav.appendChild(nx);
+  }else{
+    var fin = el("button","bigbtn green","✔ Finish Test — Hand It In");
+    fin.addEventListener("click", finishTest); nav.appendChild(fin);
+  }
+  var un = testRun.answers.filter(function(a){ return a<0; }).length;
+  $("testMeta").textContent += un ? " · "+un+" still to answer" : " · All answered";
+}
+function finishTest(){
+  var m = testRun.module;
+  var un = testRun.answers.filter(function(a){ return a<0; }).length;
+  if(un > 0){
+    $("testMeta").textContent = "You still have "+un+" question"+(un>1?"s":"")+" to answer — a test is handed in complete!";
+    testRun.idx = testRun.answers.indexOf(-1); renderTestQ();
+    $("testMeta").textContent += " — start here.";
+    return;
+  }
+  var score = 0, missed = [];
+  m.test.forEach(function(q, i){ if(testRun.answers[i]===q.r) score++; else missed.push(i); });
+  var pct = Math.round(score / m.test.length * 100);
+  var passed = pct >= 80;
+  var prev = progress.tests[m.id];
+  progress.tests[m.id] = { best: Math.max(pct, prev ? prev.best : 0), passed: passed || !!(prev && prev.passed), attempts: (prev ? prev.attempts : 0) + 1 };
+  saveProgress();
+  if(passed) sndStar(); else sndBad();
+  var body = $("testBody"); body.innerHTML = "";
+  var head = el("div");
+  head.innerHTML = "<div style='text-align:center;padding:8px 0;'><div style='font-size:2.6rem;'>"+(passed?"🏆":"📚")+"</div>"+
+    "<h3 style='font-size:1.4rem;margin:6px 0;'>"+(passed?"Test Passed!":"Keep Practicing!")+"</h3>"+
+    "<p style='font-weight:800;font-size:1.1rem;'>Your score: "+score+" of "+m.test.length+" — "+pct+"%"+(passed?"":" (80% passes)")+"</p>"+
+    "<p>Your result is recorded on this device. "+(passed?"This module is complete!":"Read the lessons again and retake the test when you're ready.")+"</p></div>";
+  body.appendChild(head);
+  if(missed.length){
+    body.appendChild(el("h3","","Check Your Work — the questions to learn from:"));
+    missed.forEach(function(i){
+      var q = m.test[i];
+      var d = el("div","pocket");
+      d.innerHTML = "<div class='plabel'>Question "+(i+1)+"</div><div class='pval' style='font-size:1rem;'>"+q.q.replace(/</g,"")+"</div>"+
+        "<p style='margin:4px 0;'>You answered: <b>"+q.c[testRun.answers[i]].replace(/</g,"")+"</b><br>Right answer: <b>"+q.c[q.r].replace(/</g,"")+"</b></p>";
+      body.appendChild(d);
+    });
+  }else{
+    body.appendChild(el("p","","Perfect — every answer right!"));
+  }
+  var nav = $("testNav"); nav.innerHTML = "";
+  var rt = el("button","chipbtn","↻ Retake Test"); rt.addEventListener("click", function(){ startTest(m); }); nav.appendChild(rt);
+  var bk = el("button","bigbtn green","⬅ Back to Module"); bk.addEventListener("click", function(){ openCourse(m.id); }); nav.appendChild(bk);
+  window.scrollTo(0,0);
+}
+
+
+/* ============ PARENT GATE ============
+   A quick grown-up check (a multiplication only a grown-up breezes through).
+   It guards: wallet creation, backup words, sending, and message broadcast. */
+var gateResolve = null, gateA = 0, gateB = 0;
+function parentGate(){
+  return new Promise(function(resolve){
+    gateResolve = resolve;
+    gateA = 6 + Math.floor(Math.random()*4);   /* 6..9 */
+    gateB = 6 + Math.floor(Math.random()*4);   /* 6..9 */
+    $("gateQ").textContent = gateA + " × " + gateB + " = ?";
+    $("gateAns").value = ""; $("gateMsg").textContent = "";
+    $("gateModal").style.display = "flex";
+    setTimeout(function(){ $("gateAns").focus(); }, 50);
+  });
+}
+function closeGate(ok){
+  $("gateModal").style.display = "none";
+  if(gateResolve){ var r = gateResolve; gateResolve = null; r(ok); }
+}
+$("gateOkBtn").addEventListener("click", function(){
+  var v = parseInt($("gateAns").value, 10);
+  if(v === gateA * gateB) closeGate(true);
+  else $("gateMsg").textContent = "That's not it — this part needs a grown-up. Try again, or tap Not Now.";
+});
+$("gateCancelBtn").addEventListener("click", function(){ closeGate(false); });
+
+/* ============ MY WALLET ============
+   A real Bitcoin/Counterparty-style wallet on the family's FinSwap Wallet
+   standard: BIP39 phrase, BIP84/BIP44 addresses, and an AES-GCM vault
+   (PBKDF2-SHA-256, 250,000 rounds) — the phrase exists ONLY inside the
+   encrypted vault on this device. The game never sends the phrase or any
+   key anywhere. Network calls (mempool.space, read + broadcast) are listed
+   in CONSOLE-VR-READINESS.md. */
+var WKEY = "opsjuniors.wallet.v1";
+var WCHECK = "OJW-VAULT-OK";
+var WITER = 250000;
+var wKey = null, wSalt = null, wDerived = null, wLockTimer = null;
+function wb64enc(bytes){ var s=""; for(var i=0;i<bytes.length;i++) s+=String.fromCharCode(bytes[i]); return btoa(s); }
+function wb64dec(s){ var bin=atob(s); var a=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
+async function wDeriveKey(pw, salt){
+  var km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2", salt:salt, iterations:WITER, hash:"SHA-256"}, km, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
+}
+async function wEnc(key, text){
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  var ct = await crypto.subtle.encrypt({name:"AES-GCM", iv:iv}, key, new TextEncoder().encode(text));
+  return { iv: wb64enc(iv), data: wb64enc(new Uint8Array(ct)) };
+}
+async function wDec(key, rec){
+  var pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:wb64dec(rec.iv)}, key, wb64dec(rec.data));
+  return new TextDecoder().decode(pt);
+}
+function wReadVault(){ try{ var v = JSON.parse(localStorage.getItem(WKEY)); if(v && v.data && v.salt && v.check) return v; }catch(e){} return null; }
+function walletExists(){ return !!wReadVault(); }
+async function wWriteVault(mnemonic){
+  var check = await wEnc(wKey, WCHECK);
+  var body = await wEnc(wKey, JSON.stringify({ mnemonic: mnemonic }));
+  localStorage.setItem(WKEY, JSON.stringify({ v:1, kdf:"PBKDF2-SHA-256", iter:WITER, salt:wb64enc(wSalt), check:check, iv:body.iv, data:body.data }));
+}
+async function wDeriveFromMnemonic(mn){
+  var seed = await FSW.mnemonicToSeed(mn, "");
+  var n84 = await FSW.derivePath(seed, "m/84'/0'/0'/0/0");
+  var n44 = await FSW.derivePath(seed, "m/44'/0'/0'/0/0");
+  var pubSeg = FSW.pubkeyFromPriv(n84.key), pubLeg = FSW.pubkeyFromPriv(n44.key);
+  return { segwit: FSW.p2wpkhAddress(pubSeg), legacy: FSW.p2pkhAddress(pubLeg), pubSeg: pubSeg, pubLeg: pubLeg, privSeg: n84.key, privLeg: n44.key };
+}
+async function wUnlockWith(pw){
+  var v = wReadVault(); if(!v || !pw) return false;
+  try{
+    var key = await wDeriveKey(pw, wb64dec(v.salt));
+    if((await wDec(key, v.check)) !== WCHECK) return false;
+    var body = JSON.parse(await wDec(key, v));
+    if(!body || !body.mnemonic) return false;
+    wKey = key; wSalt = wb64dec(v.salt);
+    wDerived = await wDeriveFromMnemonic(body.mnemonic);
+    wArmAutolock();
+    return true;
+  }catch(e){ return false; }
+}
+async function wVerifyPassword(pw){
+  var v = wReadVault(); if(!v || !pw) return false;
+  try{ var key = await wDeriveKey(pw, wb64dec(v.salt)); return (await wDec(key, v.check)) === WCHECK; }catch(e){ return false; }
+}
+function wArmAutolock(){
+  if(wLockTimer) clearTimeout(wLockTimer);
+  wLockTimer = setTimeout(function(){ lockWallet(); }, 5*60*1000);
+}
+function lockWallet(){
+  wKey = null; wDerived = null;
+  if(wLockTimer) clearTimeout(wLockTimer);
+  if($("walletView").style.display === "block") renderWallet();
+}
+function drawWalletQR(text){
+  var cv = $("wQr"); if(!cv) return;
+  var ctx = cv.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0,0,cv.width,cv.height);
+  try{
+    var qr = QRGen.encode(text);
+    var n = qr.size, quiet = 4, cell = Math.floor(cv.width/(n+quiet*2)), off = Math.floor((cv.width-cell*(n+quiet*2))/2);
+    ctx.fillStyle = "#131711";
+    for(var y=0;y<n;y++) for(var x=0;x<n;x++) if(qr.get(x,y)) ctx.fillRect(off+(x+quiet)*cell, off+(y+quiet)*cell, cell, cell);
+  }catch(e){ ctx.fillStyle = "#131711"; ctx.font = "13px monospace"; ctx.fillText("QR unavailable — use the address", 10, 110); }
+}
+async function wFetchBalance(){
+  var line = $("wBalance"); if(!line || !wDerived) return;
+  line.textContent = "Checking the balance on the blockchain…";
+  try{
+    var total = 0;
+    for(const addr of [wDerived.segwit, wDerived.legacy]){
+      var info = await (await fetch("https://mempool.space/api/address/"+addr)).json();
+      total += (info.chain_stats.funded_txo_sum - info.chain_stats.spent_txo_sum) + (info.mempool_stats.funded_txo_sum - info.mempool_stats.spent_txo_sum);
+    }
+    line.textContent = "Balance: " + (total/1e8).toFixed(8) + " BTC";
+  }catch(e){
+    line.textContent = "Couldn't check the balance — this device may be offline. Your address still works for receiving.";
+  }
+}
+function renderWallet(){
+  var b = $("walletBody"); b.innerHTML = "";
+  if(!walletExists()){
+    b.innerHTML = "<p>No wallet on this device yet. A grown-up creates it: the grown-up picks the wallet password and keeps the backup words safe with you.</p>";
+    var cb = el("button","bigbtn green","🔒 Create My Wallet — Grown-ups Only");
+    cb.addEventListener("click", async function(){
+      if(!(await parentGate())) return;
+      renderWalletSetup();
+    });
+    b.appendChild(cb);
+    return;
+  }
+  if(!wDerived){
+    b.innerHTML = "<p>🔒 The wallet is locked. A grown-up unlocks it with the wallet password.</p>"+
+      "<input class='namein' id='wPw' type='password' placeholder='Wallet password' aria-label='Wallet password'> "+
+      "<button class='bigbtn green' id='wUnlockBtn'>Unlock</button><p id='wLockMsg' class='feedback bad'></p>";
+    $("wUnlockBtn").addEventListener("click", async function(){
+      $("wLockMsg").textContent = "Unlocking…";
+      if(await wUnlockWith($("wPw").value)){ sndGood(); renderWallet(); }
+      else $("wLockMsg").textContent = "That password doesn't open this wallet. A grown-up can try again.";
+    });
+    return;
+  }
+  var d = wDerived;
+  var html = "<p style='font-weight:800; color:#0b7a55;'>🔓 Wallet open — it locks itself after 5 quiet minutes.</p>"+
+    "<h3>Receive</h3><p>Share this address — it's how coins and messages find you:</p>"+
+    "<div class='addr' id='wAddrSeg'>"+d.segwit+"</div>"+
+    "<div style='text-align:center; margin:12px 0;'><canvas id='wQr' width='220' height='220' style='border-radius:12px; background:#fff;'></canvas></div>"+
+    "<p style='font-size:.9rem;'>Classic address (for Counterparty, like the FinSwap Wallet):</p><div class='addr'>"+d.legacy+"</div>"+
+    "<p id='wBalance' style='font-weight:800; margin-top:12px;'>Balance: —</p>"+
+    "<div style='display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:8px;'>"+
+    "<button class='chipbtn' id='wBalBtn'>↻ Check Balance</button>"+
+    "<button class='chipbtn' id='wBackupBtn'>📝 Backup Words (Grown-ups)</button>"+
+    "<button class='chipbtn' id='wSendBtn'>➡ Send Bitcoin (Grown-ups)</button>"+
+    "<button class='chipbtn' id='wLockBtn' style='background:#22304a;color:#fff;'>🔒 Lock Wallet</button></div>"+
+    "<div id='wSub' style='margin-top:14px;'></div>";
+  b.innerHTML = html;
+  drawWalletQR("bitcoin:"+d.segwit);
+  wFetchBalance();
+  $("wBalBtn").addEventListener("click", wFetchBalance);
+  $("wLockBtn").addEventListener("click", lockWallet);
+  $("wBackupBtn").addEventListener("click", renderBackup);
+  $("wSendBtn").addEventListener("click", renderSend);
+}
+function renderWalletSetup(){
+  var b = $("walletBody"); b.innerHTML = "";
+  b.innerHTML = "<h3>Grown-up: Set the Wallet Password</h3>"+
+    "<p>This password locks the wallet's backup words inside an encrypted vault on this device. There is no reset — keep the backup words written down somewhere safe.</p>"+
+    "<input class='namein' id='wNewPw' type='password' placeholder='New wallet password (8+ characters)' aria-label='New wallet password'><br><br>"+
+    "<input class='namein' id='wNewPw2' type='password' placeholder='Type it again' aria-label='Repeat wallet password'>"+
+    "<p id='wSetupMsg' class='feedback bad'></p>"+
+    "<button class='bigbtn green' id='wCreateBtn'>Create the Wallet</button>";
+  $("wCreateBtn").addEventListener("click", async function(){
+    var pw = $("wNewPw").value, pw2 = $("wNewPw2").value;
+    if(pw.length < 8){ $("wSetupMsg").textContent = "Please use at least 8 characters."; return; }
+    if(pw !== pw2){ $("wSetupMsg").textContent = "The two passwords don't match — try again."; return; }
+    $("wSetupMsg").textContent = "Creating…";
+    try{
+      var ent = crypto.getRandomValues(new Uint8Array(16));
+      var mn = FSW.entropyToMnemonic(ent);
+      wSalt = crypto.getRandomValues(new Uint8Array(16));
+      wKey = await wDeriveKey(pw, wSalt);
+      await wWriteVault(mn);
+      wDerived = await wDeriveFromMnemonic(mn);
+      wArmAutolock(); sndStar(); renderWallet();
+    }catch(e){ $("wSetupMsg").textContent = "The wallet couldn't be created on this device ("+e.message+")."; }
+  });
+}
+async function renderBackup(){
+  if(!(await parentGate())) return;
+  var sub = $("wSub");
+  sub.innerHTML = "<h3>Backup Words</h3><p>First, the wallet password again — the words only appear for the password holder:</p>"+
+    "<input class='namein' id='wBakPw' type='password' placeholder='Wallet password' aria-label='Wallet password again'> "+
+    "<button class='chipbtn' id='wBakGo'>Show the Words</button><p id='wBakMsg' class='feedback bad'></p><div id='wBakWords'></div>";
+  $("wBakGo").addEventListener("click", async function(){
+    var pw = $("wBakPw").value;
+    if(!(await wVerifyPassword(pw))){ $("wBakMsg").textContent = "That password doesn't open this wallet."; return; }
+    try{
+      var key = await wDeriveKey(pw, wSalt);
+      var body = JSON.parse(await wDec(key, wReadVault()));
+      $("wBakWords").innerHTML = "<p style='font-weight:800; color:#b45309;'>Write these 12 words down and keep them safe. Never share them with anyone — whoever holds these words holds the wallet.</p>"+
+        "<div class='wordgrid'>"+body.mnemonic.split(" ").map(function(w,i){ return "<span>"+(i+1)+". "+w+"</span>"; }).join("")+"</div>";
+    }catch(e){ $("wBakMsg").textContent = "The words couldn't be shown ("+e.message+")."; }
+  });
+}
+/* Shared transaction builder (sends + OP_RETURN messages), FinSwap pattern:
+   reads UTXOs + the live fee from mempool.space, signs on-device, broadcasts. */
+async function wBuildAndBroadcast(extraOutputs, targetSat, out){
+  var d = wDerived;
+  var feeRates = await (await fetch("https://mempool.space/api/v1/fees/recommended")).json();
+  var rate = feeRates.halfHourFee || feeRates.fastestFee || 10;
+  var utxos = [];
+  for(const pair of [[d.segwit,"w"],[d.legacy,"l"]]){
+    var u = await (await fetch("https://mempool.space/api/address/"+pair[0]+"/utxo")).json();
+    u.forEach(function(x){ utxos.push({ txid:x.txid, vout:x.vout, value:x.value, kind:pair[1] }); });
+  }
+  utxos.sort(function(a,b){ return b.value - a.value; });
+  var extraBytes = extraOutputs.reduce(function(n,o){ return n + o.script.length + 9; }, 0);
+  var picked = [], sum = 0, estFee = 0;
+  for(const u of utxos){
+    picked.push(u); sum += u.value;
+    estFee = Math.ceil((picked.length*68 + (extraOutputs.length+1)*31 + 10 + extraBytes)*rate) + picked.filter(function(p){ return p.kind==="l"; }).length*80*rate;
+    if(sum >= targetSat + estFee) break;
+  }
+  if(!picked.length || sum < targetSat + estFee){
+    throw new Error("This wallet needs a small amount of Bitcoin to pay the network fee — it has "+(sum/1e8)+" BTC available, and this needs about "+((targetSat+estFee)/1e8)+" BTC including the fee. Nothing was sent.");
+  }
+  var change = sum - targetSat - estFee;
+  var tx = { version:new Uint8Array([2,0,0,0]), segwit: picked.some(function(p){ return p.kind==="w"; }),
+    inputs: picked.map(function(p){ return { txid: FSW.hexToBytes(p.txid), vout:p.vout, script:new Uint8Array(0), seq:new Uint8Array([0xff,0xff,0xff,0xff]), witness:[] }; }),
+    outputs: extraOutputs.slice(), locktime:new Uint8Array(4) };
+  if(change >= 546) tx.outputs.push({ value: FSW.u64le(change), script: FSW.addressToScript(d.segwit) });
+  picked.forEach(function(p, i){
+    if(p.kind === "w"){ var h160 = FSW.hash160(d.pubSeg); var scriptCode = new Uint8Array([0x76,0xa9,0x14].concat(Array.from(h160),[0x88,0xac])); FSW.signInput(tx, i, d.privSeg, d.pubSeg, scriptCode, p.value, true); }
+    else { FSW.signInput(tx, i, d.privLeg, d.pubLeg, FSW.addressToScript(d.legacy), p.value, false); }
+  });
+  var raw = FSW.serializeTx(tx);
+  var resp = await fetch("https://mempool.space/api/tx", { method:"POST", body: raw });
+  var text = await resp.text();
+  if(!resp.ok) throw new Error("The network did not accept the broadcast: "+text);
+  return { txid: text, fee: estFee, rate: rate };
+}
+async function renderSend(){
+  if(!(await parentGate())) return;
+  var sub = $("wSub");
+  sub.innerHTML = "<h3>Send Bitcoin — Grown-ups</h3>"+
+    "<input class='namein' id='wSendTo' type='text' placeholder='Send to address' aria-label='Send to address' style='width:min(460px,95%);'><br><br>"+
+    "<input class='namein' id='wSendAmt' type='number' step='0.00000001' min='0' placeholder='Amount in BTC' aria-label='Amount in BTC'><br><br>"+
+    "<input class='namein' id='wSendPw' type='password' placeholder='Wallet password' aria-label='Wallet password'>"+
+    "<p id='wSendMsg' class='feedback'></p>"+
+    "<button class='bigbtn' id='wSendGo'>Review & Send</button><div id='wSendOut'></div>";
+  $("wSendGo").addEventListener("click", async function(){
+    var out = $("wSendOut"), msg = $("wSendMsg");
+    var to = $("wSendTo").value.trim(), amt = parseFloat($("wSendAmt").value);
+    if(!to || !(amt > 0)){ msg.className="feedback bad"; msg.textContent = "Add a real address and an amount first."; return; }
+    if(!(await wVerifyPassword($("wSendPw").value))){ msg.className="feedback bad"; msg.textContent = "That password doesn't open this wallet — nothing was sent."; return; }
+    msg.className="feedback"; msg.textContent = "Preparing — reading unspent coins and the live network fee…";
+    try{
+      var res = await wBuildAndBroadcast([{ value: FSW.u64le(Math.round(amt*1e8)), script: FSW.addressToScript(to) }], Math.round(amt*1e8), out);
+      out.innerHTML = "<p class='feedback good'>Sent! Transaction ID: <span style='word-break:break-all;'>"+res.txid+"</span><br>Network fee paid: ~"+(res.fee/1e8)+" BTC. Watch it on <a href='https://mempool.space/tx/"+res.txid+"' target='_blank' rel='noopener'>mempool.space</a>.</p>";
+      wFetchBalance();
+    }catch(e){ out.innerHTML = "<p class='feedback bad'>"+e.message+"</p>"; }
+  });
+}
+window.OPS_WALLET = { exists: walletExists, key: WKEY };
+
+/* ============ BUILD A MESSAGE (OP_RETURN) ============ */
+function msgBytes(){ return new TextEncoder().encode($("msgText").value); }
+function opReturnScript(payload){
+  var push = payload.length < 76 ? new Uint8Array([payload.length]) : (payload.length <= 255 ? new Uint8Array([0x4c, payload.length]) : new Uint8Array([0x4d, payload.length & 255, payload.length >> 8]));
+  return FSW.concat(new Uint8Array([0x6a]), push, payload);
+}
+function renderMessage(){
+  var payload = msgBytes();
+  var script = payload.length ? opReturnScript(payload) : null;
+  $("msgCount").textContent = payload.length + " of 80 bytes" + (payload.length > 80 ? " — too long! Shorten your message." : "");
+  $("msgHex").textContent = script ? FSW.bytesToHex(script) : "—";
+  var flow = $("msgFlow"); flow.innerHTML = "";
+  var btn = el("button","bigbtn green","Review & Put It on the Chain");
+  btn.disabled = !payload.length || payload.length > 80;
+  btn.addEventListener("click", msgReview);
+  flow.appendChild(btn);
+}
+async function msgReview(){
+  var flow = $("msgFlow");
+  if(!walletExists()){
+    flow.innerHTML = "<p style='font-weight:700;'>First, a grown-up needs to create <b>My Wallet</b> — the wallet is what signs your message and puts it on the chain.</p>";
+    var wb = el("button","bigbtn","👛 Go to My Wallet");
+    wb.addEventListener("click", function(){ renderWallet(); show("wallet"); });
+    flow.appendChild(wb); return;
+  }
+  if(!(await parentGate())){ flow.innerHTML = "<p class='feedback bad'>A grown-up needs to open the gate for this step.</p>"; return; }
+  flow.innerHTML = "<p style='font-weight:800;'>Grown-up: the wallet password, please.</p>"+
+    "<input class='namein' id='msgPw' type='password' placeholder='Wallet password' aria-label='Wallet password'> "+
+    "<button class='chipbtn' id='msgPwGo'>Continue</button><p id='msgPwMsg' class='feedback bad'></p><div id='msgReviewBox'></div>";
+  $("msgPwGo").addEventListener("click", async function(){
+    var pw = $("msgPw").value;
+    if(!wDerived){ if(!(await wUnlockWith(pw))){ $("msgPwMsg").textContent = "That password doesn't open this wallet."; return; } renderWallet(); }
+    else if(!(await wVerifyPassword(pw))){ $("msgPwMsg").textContent = "That password doesn't open this wallet."; return; }
+    var box = $("msgReviewBox");
+    box.innerHTML = "<p>Preparing — reading the wallet and the live network fee…</p>";
+    try{
+      var payload = msgBytes();
+      var script = opReturnScript(payload);
+      var feeRates = await (await fetch("https://mempool.space/api/v1/fees/recommended")).json();
+      var rate = feeRates.halfHourFee || feeRates.fastestFee || 10;
+      var total = 0;
+      for(const addr of [wDerived.segwit, wDerived.legacy]){
+        var u = await (await fetch("https://mempool.space/api/address/"+addr+"/utxo")).json();
+        u.forEach(function(x){ total += x.value; });
+      }
+      var estFee = Math.ceil((68 + 2*31 + 10 + script.length + 9)*rate);
+      if(total < estFee){
+        box.innerHTML = "<p class='feedback bad'>This wallet needs a small amount of Bitcoin to pay the network fee for writing a message — it has "+(total/1e8)+" BTC, and the fee right now is about "+(estFee/1e8)+" BTC. Send a little Bitcoin to My Wallet first, then try again. Nothing was sent.</p>";
+        return;
+      }
+      box.innerHTML = "<div class='pocket'><div class='plabel'>Review — this message goes on the Bitcoin blockchain for the whole world to read</div>"+
+        "<div class='pval'>“"+$("msgText").value.replace(/</g,"")+"”</div>"+
+        "<p style='margin:4px 0;'>Network fee: about "+(estFee/1e8)+" BTC at "+rate+" sat/vB · Wallet balance: "+(total/1e8)+" BTC</p></div>"+
+        "<div style='text-align:center; margin-top:10px;'><button class='bigbtn' id='msgSendBtn'>✍️ Sign & Put It on the Chain</button></div><div id='msgResult'></div>";
+      $("msgSendBtn").addEventListener("click", async function(){
+        var res = $("msgResult");
+        res.innerHTML = "<p>Signing on this device and broadcasting…</p>";
+        try{
+          var r = await wBuildAndBroadcast([{ value: FSW.u64le(0), script: script }], 0, res);
+          res.innerHTML = "<p class='feedback good'>It's on the chain! Transaction ID: <span style='word-break:break-all;'>"+r.txid+"</span><br>Read it on <a href='https://mempool.space/tx/"+r.txid+"' target='_blank' rel='noopener'>mempool.space</a> — it may take a little while to get its first confirmation.</p>";
+        }catch(e){ res.innerHTML = "<p class='feedback bad'>"+e.message+"</p>"; }
+      });
+    }catch(e){ box.innerHTML = "<p class='feedback bad'>Couldn't prepare the message ("+e.message+"). Nothing was sent.</p>"; }
+  });
+}
+$("msgText").addEventListener("input", renderMessage);
+$("openWalletBtn").addEventListener("click", function(){ renderWallet(); show("wallet"); });
+$("walletBackBtn").addEventListener("click", goHome);
+$("messageBackBtn").addEventListener("click", goHome);
+$("tileBuildMessage").addEventListener("click", function(){ renderMessage(); show("message"); });
+window.OPS_MESSAGE = { opReturnHex: function(t){ return FSW.bytesToHex(opReturnScript(new TextEncoder().encode(t))); } };
+
+/* ============ GODDESS SEAT ============
+   A small floating head, quiet by default. She answers only from the public
+   layer of this game and the OPS Juniors books' own teachings. She never
+   moves money, never touches the wallet, and never sends anything anywhere —
+   questions she can't answer are saved on this device as Needs a Grown-up. */
+var GODDESS_BANK = [
+ { k:["activity","activities","games","play"], a:"There are 10 activities in two lanes: the Blockchain lane (Build the Chain, the Keeper's Walk, Spot the Changed Link, Keys Not Coins, and Write It So the World Can Read It, plus Token Designer) and the Mindset lane (Deal Detective, Plant a Coin, Needs First Sort, and Champion Choices). Tap Play on any card to start!" },
+ { k:["course","lesson","module"], a:"Courses live behind the Courses button. Enroll first, then read each module's lessons and tap the Finished button to hand them in. The Tutorial module comes first — pass its test and the Chain Course and Champion Course open." },
+ { k:["test","quiz","score","pass"], a:"Every module test has 25 questions — multiple choice and true/false only, no essays. You need 80% to pass, and the result page shows the right answer for anything you missed, so you can check your work and try again." },
+ { k:["certificate"], a:"Finish all 10 activities and your Junior Keeper Certificate opens on the home screen. You can type your name on it and print it!" },
+ { k:["star"], a:"You earn stars by finishing activities — a perfect run earns 3 stars. Your stars live at the top of the screen while you play." },
+ { k:["wallet","address"], a:"My Wallet is a real Bitcoin wallet inside the game. A wallet holds keys, not coins! Your address is for sharing — it's how coins find you. A grown-up sets the wallet up and holds the password." },
+ { k:["secret","recovery","seed","password"], a:"The recovery words are a SECRET — never share them with anyone, ever. Whoever holds the words holds the wallet. Passwords and sending are grown-up jobs, through the Parent Gate." },
+ { k:["message","blockchain"], a:"Build a Message lets you write a short message and put it on the Bitcoin blockchain for the whole world to read — that's the Build a Message button on the Play It On page. A grown-up and the wallet password finish the job." },
+ { k:["playstation","xbox","vr","headset","play together"], a:"PlayStation, Xbox, VR Headset, and Play Together are on the Play It On page — they say Coming Soon. You can play with a real game controller today, though!" },
+ { k:["controller","gamepad"], a:"Plug in or pair a game controller — Xbox, PlayStation, or another game pad. The D-pad or stick moves the glowing ring, A/Cross chooses, and B/Circle goes back. The Play It On page shows whether your controller is connected." },
+ { k:["install","home screen","phone"], a:"The Install button at the top shows how to put this game on a home screen, on iPhone and on Android." },
+ { k:["keeper","maya","jonah","priya","who"], a:"The cast is the Keeper, Maya, Jonah, and Priya — from the OPS Juniors books and movies. The Keeper checks the chain; Maya, Jonah, and Priya learn and teach right alongside you." },
+ { k:["book","movie","watch","read"], a:"Every activity names the book part and movie it comes from. The Connections page links the two book apps, and the movies play on the Dominion Network YouTube channel." },
+ { k:["parent","grown-up","grown up","mom","dad"], a:"Grown-up questions are special — they go on the Needs a Grown-up list on this page, saved on this device for a parent or administrator to see. The For Parents page is in the footer, too." },
+ { k:["hello","hi","hey"], a:"Hello, Junior! Ask me about the activities, the courses, the tests, your stars, the certificate, or My Wallet." },
+ { k:["thank"], a:"You're welcome, Junior. Keep checking the chain!" }
+];
+var goddessNeeds = [];
+try{ goddessNeeds = JSON.parse(localStorage.getItem("opsjuniors.goddess.v1") || "[]") || []; }catch(e){ goddessNeeds = []; }
+function goddessLog(cls, text){
+  var d = el("div","gmsg "+cls, text); $("goddessLog").appendChild(d); d.scrollIntoView({block:"nearest"});
+}
+function goddessAnswer(qRaw){
+  var q = (qRaw||"").trim(); if(!q) return;
+  goddessLog("q", q);
+  var low = q.toLowerCase();
+  var hit = null;
+  for(var i=0;i<GODDESS_BANK.length;i++){
+    var e = GODDESS_BANK[i];
+    for(var j=0;j<e.k.length;j++){ if(low.indexOf(e.k[j]) !== -1){ hit = e; break; } }
+    if(hit) break;
+  }
+  if(hit){ goddessLog("a", hit.a); sndGood(); }
+  else{
+    goddessNeeds.push({ q: q, when: new Date().toISOString() });
+    try{ localStorage.setItem("opsjuniors.goddess.v1", JSON.stringify(goddessNeeds)); }catch(e){}
+    goddessLog("a", "That's a great question — and it's one for a grown-up. I've put it on the Needs a Grown-up list, saved on this device. A parent or administrator will see it there.");
+    sndBad();
+  }
+  $("goddessInput").value = "";
+}
+$("goddessAskBtn").addEventListener("click", function(){ goddessAnswer($("goddessInput").value); });
+$("goddessInput").addEventListener("keydown", function(e){ if(e.key === "Enter") goddessAnswer(this.value); });
+(function(){
+  var chips = $("goddessChips");
+  ["What activities can I play?","How do the courses work?","How do I earn my certificate?","What is My Wallet?","Can I play with a controller?"].forEach(function(q){
+    var b = el("button","chip", q);
+    b.addEventListener("click", function(){ goddessAnswer(q); });
+    chips.appendChild(b);
+  });
+  var aa = $("goddessAdminArea");
+  var ab = el("button","chipbtn","🔒 Grown-ups: Needs a Grown-up List");
+  ab.style.cssText = "background:#22304a;color:#fff;";
+  ab.addEventListener("click", async function(){
+    if(!(await parentGate())) return;
+    var box = el("div");
+    box.innerHTML = "<h3>Needs a Grown-up</h3>" + (goddessNeeds.length ?
+      goddessNeeds.map(function(n){ return "<div class='pocket' style='margin-bottom:8px;'><div class='pval' style='font-size:1rem;'>"+n.q.replace(/</g,"")+"</div><p style='margin:2px 0; font-size:.85rem;'>"+new Date(n.when).toLocaleString()+"</p></div>"; }).join("") :
+      "<p>Nothing waiting. Questions Goddess can't answer will appear here.</p>") +
+      "<p style='font-size:.88rem;'>Goddess never sends anything anywhere — these wait on this device for a grown-up.</p>";
+    aa.innerHTML = ""; aa.appendChild(box);
+  });
+  aa.appendChild(ab);
+})();
+$("goddessHead").addEventListener("click", function(){ goddessDismiss(); show("goddess"); });
+$("goddessBackBtn").addEventListener("click", goHome);
+/* idle watch: quiet head; one gentle bubble per idle stretch, with cooldown */
+var GODDESS_IDLE_MS = 75000, GODDESS_COOLDOWN_MS = 180000;
+var goddessIdleTimer = null, goddessLastPop = 0, goddessPoppedThisStretch = false;
+function goddessDismiss(){
+  $("goddessBubble").classList.remove("show");
+  $("goddessHead").classList.remove("pulse");
+}
+function goddessArmIdle(){
+  if(goddessIdleTimer) clearTimeout(goddessIdleTimer);
+  goddessIdleTimer = setTimeout(function(){
+    if(goddessPoppedThisStretch) return;
+    if(Date.now() - goddessLastPop < GODDESS_COOLDOWN_MS) return;
+    if($("goddessView").style.display === "block") return;
+    goddessPoppedThisStretch = true; goddessLastPop = Date.now();
+    $("goddessBubble").classList.add("show");
+    $("goddessHead").classList.add("pulse");
+  }, GODDESS_IDLE_MS);
+}
+function goddessActivity(){
+  var wasPopped = goddessPoppedThisStretch;
+  goddessDismiss();
+  if(wasPopped) goddessPoppedThisStretch = false;
+  goddessArmIdle();
+}
+["pointerdown","keydown","touchstart","wheel"].forEach(function(ev){
+  window.addEventListener(ev, goddessActivity, { passive:true });
+});
+goddessArmIdle();
+window.OPS_GODDESS = {
+  idleMs: GODDESS_IDLE_MS,
+  popNow: function(){ goddessPoppedThisStretch = false; goddessLastPop = 0; if(goddessIdleTimer) clearTimeout(goddessIdleTimer); goddessIdleTimer = setTimeout(function(){ goddessPoppedThisStretch = true; goddessLastPop = Date.now(); $("goddessBubble").classList.add("show"); $("goddessHead").classList.add("pulse"); }, 10); },
+  needs: function(){ return goddessNeeds; }
+};
+
+/* ============ BETA FEEDBACK (saved on this device only) ============ */
+var fbKind = "working";
+var fbNotes = [];
+try{ fbNotes = JSON.parse(localStorage.getItem("opsjuniors.feedback.v1") || "[]") || []; }catch(e){ fbNotes = []; }
+Array.prototype.forEach.call($("fbKindRow").children, function(b){
+  b.addEventListener("click", function(){
+    fbKind = b.getAttribute("data-k");
+    Array.prototype.forEach.call($("fbKindRow").children, function(x){ x.classList.remove("sel"); });
+    b.classList.add("sel");
+  });
+});
+function renderFeedback(){
+  var list = $("fbList"); list.innerHTML = "";
+  if(!fbNotes.length){ list.innerHTML = "<p>No notes yet — yours could be the first!</p>"; return; }
+  fbNotes.slice().reverse().forEach(function(n){
+    var d = el("div","pocket");
+    d.style.marginBottom = "8px";
+    d.innerHTML = "<div class='plabel'>"+({working:"👍 Working great", broken:"🛠️ Something's not working", idea:"💡 An idea"})[n.kind]+" · "+new Date(n.when).toLocaleString()+"</div><div class='pval' style='font-size:1rem;'>"+n.text.replace(/</g,"")+"</div>";
+    list.appendChild(d);
+  });
+}
+$("fbSaveBtn").addEventListener("click", function(){
+  var t = $("fbText").value.trim();
+  if(!t){ $("fbMsg").className = "feedback bad"; $("fbMsg").textContent = "Write a little note first!"; return; }
+  fbNotes.push({ kind: fbKind, text: t, when: new Date().toISOString() });
+  try{ localStorage.setItem("opsjuniors.feedback.v1", JSON.stringify(fbNotes)); }catch(e){}
+  $("fbText").value = "";
+  $("fbMsg").className = "feedback good"; $("fbMsg").textContent = "Saved on this device — thank you, tester!";
+  sndGood(); renderFeedback();
+});
+$("feedbackLink").addEventListener("click", function(){ renderFeedback(); show("feedback"); });
+$("feedbackBackBtn").addEventListener("click", goHome);
+renderFeedback(); renderMessage();
+
+/* ============ CONSOLE / VR READINESS ============
+   Preparation only — PlayStation, Xbox, and VR services are NOT connected.
+   What is real today: (1) standard-mapping gamepad play, (2) WebXR capability
+   detection, (3) a drag look-around fallback that exercises the VR scene slot.
+   See CONSOLE-VR-READINESS.md for the switch-on steps. */
+var READINESS = {
+  gamepadAPI: ("getGamepads" in navigator),
+  xrInNavigator: ("xr" in navigator),
+  xrImmersiveVR: null,   /* null = not checked yet; true/false after checkXR() */
+  lookAround: true
+};
+window.OPS_READINESS = READINESS;
+
+/* --- WebXR capability detection (never fakes a session) --- */
+function checkXR(){
+  var st = $("vrStatus"), btn = $("vrBtn");
+  if(!READINESS.xrInNavigator || !navigator.xr || typeof navigator.xr.isSessionSupported !== "function"){
+    READINESS.xrImmersiveVR = false;
+    st.textContent = "This device can't do VR. The regular game works great here!";
+    btn.textContent = "🥽 VR: Not Available on This Device";
+    return Promise.resolve(false);
+  }
+  return navigator.xr.isSessionSupported("immersive-vr").then(function(ok){
+    READINESS.xrImmersiveVR = !!ok;
+    if(ok){
+      st.textContent = "This device can do VR!";
+      btn.textContent = "🥽 Enter VR — Coming Soon";
+    }else{
+      st.textContent = "This device can't do immersive VR. The regular game works great here!";
+      btn.textContent = "🥽 VR: Not Available on This Device";
+    }
+    return !!ok;
+  }).catch(function(){
+    READINESS.xrImmersiveVR = false;
+    st.textContent = "We couldn't check VR on this device. The regular game works great here!";
+    btn.textContent = "🥽 VR: Couldn't Check This Device";
+    return false;
+  });
+}
+$("vrBtn").addEventListener("click", function(){ checkXR(); });
+
+/* --- look-around fallback (touch / mouse drag; also controller-drivable) --- */
+var lookState = { x:0, max:0 };
+function applyLook(){
+  var scene = $("vrScene"), world = $("vrWorld");
+  lookState.max = Math.max(0, world.scrollWidth - scene.clientWidth);
+  if(lookState.x > 0) lookState.x = 0;
+  if(lookState.x < -lookState.max) lookState.x = -lookState.max;
+  world.style.transform = "translateX(" + lookState.x + "px)";
+}
+(function(){
+  var scene = $("vrScene"), dragging=false, startX=0, startLook=0;
+  scene.addEventListener("pointerdown", function(e){ dragging=true; startX=e.clientX; startLook=lookState.x; scene.setPointerCapture(e.pointerId); });
+  scene.addEventListener("pointermove", function(e){ if(!dragging) return; lookState.x = startLook + (e.clientX - startX); applyLook(); });
+  scene.addEventListener("pointerup", function(){ dragging=false; });
+  scene.addEventListener("pointercancel", function(){ dragging=false; });
+  window.addEventListener("resize", applyLook);
+})();
+
+/* --- gamepad: standard mapping (Xbox / PlayStation / other pads) ---
+   D-pad (12-15) or left stick (axes 0/1) moves a glowing focus ring through
+   the on-screen buttons; A/Cross (0) chooses; B/Circle (1) goes back home.
+   Every activity is made of real buttons, so a paired controller can play
+   the whole game. Focus order follows the page, top to bottom. */
+var pad = { index:null, id:"", focusEl:null, prev:{}, axisReady:true, raf:0 };
+function padFocusables(){
+  return Array.prototype.filter.call(
+    document.querySelectorAll("button, a[href], input"),
+    function(elm){ return !elm.disabled && elm.offsetParent !== null; }
+  );
+}
+function padSetFocus(elm){
+  if(pad.focusEl) pad.focusEl.classList.remove("gpfocus");
+  pad.focusEl = elm || null;
+  if(pad.focusEl){
+    pad.focusEl.classList.add("gpfocus");
+    pad.focusEl.scrollIntoView({block:"nearest"});
+  }
+}
+function padMove(dir){
+  var list = padFocusables();
+  if(!list.length) return;
+  var i = list.indexOf(pad.focusEl);
+  if(i === -1) i = dir > 0 ? -1 : 0;
+  i = (i + dir + list.length) % list.length;
+  padSetFocus(list[i]);
+  beep(520, 0.05);
+}
+function padActivate(){
+  if(pad.focusEl){ pad.focusEl.click(); }
+  else { var list = padFocusables(); if(list.length) padSetFocus(list[0]); }
+}
+function refreshPadStatus(){
+  var st = $("padStatus");
+  if(pad.index !== null){
+    st.textContent = "🎮 Controller connected: " + (pad.id || "Gamepad") + " — use the D-pad or stick to move, A/Cross to choose, B/Circle to go back. Have fun!";
+    st.classList.add("on");
+  }else{
+    st.textContent = "No controller connected yet — that's okay! Touch, mouse, and keyboard work great too.";
+    st.classList.remove("on");
+  }
+}
+function padPoll(){
+  var gps = navigator.getGamepads ? navigator.getGamepads() : [];
+  var gp = (pad.index !== null && gps[pad.index]) || null;
+  if(!gp){ pad.raf = requestAnimationFrame(padPoll); return; }
+  var btn = function(i){ return !!(gp.buttons[i] && gp.buttons[i].pressed); };
+  var edge = function(name, down){ var was = !!pad.prev[name]; pad.prev[name] = down; return down && !was; };
+  var ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
+  var dir = 0;
+  if(edge("up", btn(12)) || edge("left", btn(14))) dir = -1;
+  if(edge("down", btn(13)) || edge("right", btn(15))) dir = 1;
+  if(pad.axisReady && (Math.abs(ax) > 0.6 || Math.abs(ay) > 0.6)){ dir = (ax + ay) > 0 ? 1 : -1; pad.axisReady = false; }
+  if(Math.abs(ax) < 0.3 && Math.abs(ay) < 0.3) pad.axisReady = true;
+  if(dir) padMove(dir);
+  if(edge("a", btn(0))) padActivate();
+  if(edge("b", btn(1))){ if($("playView").style.display === "block" || $("gameView").style.display === "block") goHome(); }
+  /* while the look-around window is focused, left/right pans the valley */
+  if(pad.focusEl && pad.focusEl.id === "vrBtn" && $("playView").style.display === "block"){
+    if(btn(14)) { lookState.x += 8; applyLook(); }
+    if(btn(15)) { lookState.x -= 8; applyLook(); }
+  }
+  pad.raf = requestAnimationFrame(padPoll);
+}
+window.addEventListener("gamepadconnected", function(e){
+  pad.index = e.gamepad.index; pad.id = e.gamepad.id || "";
+  refreshPadStatus();
+  cancelAnimationFrame(pad.raf); padPoll();
+});
+window.addEventListener("gamepaddisconnected", function(e){
+  if(e.gamepad.index === pad.index){ pad.index = null; pad.id = ""; padSetFocus(null); }
+  refreshPadStatus();
+});
+
+/* --- cross-device adaptation: feature detection + auto quality scaling ---
+   Low-power devices (few cores / little memory / data-saver) get the light
+   effects treatment automatically; everything else keeps full effects.
+   Nothing is excluded — every feature degrades gracefully instead. */
+(function(){
+  var lowEnd = false;
+  try{
+    if(navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) lowEnd = true;
+    if(navigator.deviceMemory && navigator.deviceMemory <= 2) lowEnd = true;
+    if(navigator.connection && navigator.connection.saveData) lowEnd = true;
+  }catch(e){ /* detection unsupported: keep full effects */ }
+  if(lowEnd) document.body.classList.add("litefx");
+  READINESS.lowEndMode = lowEnd;
+  READINESS.touch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
+})();
+window.addEventListener("scroll", function(){
+  $("backTopBtn").classList.toggle("show", window.scrollY > 300);
+});
+$("backTopBtn").addEventListener("click", function(){ window.scrollTo(0,0); });
+renderGrid(); updateStars(); show("home");
+</script>
+</body>
+</html>
