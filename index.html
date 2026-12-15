@@ -309,6 +309,7 @@ body.litefx header.top{backdrop-filter:none; -webkit-backdrop-filter:none;}
   .cast figure{width:80px;} .cast img{width:80px; height:80px;}
   .stage{padding:16px;}
 }
+.playtile[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -328,10 +329,10 @@ body.litefx header.top{backdrop-filter:none; -webkit-backdrop-filter:none;}
       <h1>Play the Books. Play the Movies. 🎬📚</h1>
       <p>Welcome, Junior! The Keeper, Maya, Jonah and Priya turned their books and movies into games you can <b>do</b>. Build the chain, catch the fake link, plant a coin, hunt the great deal — and earn your stars!</p>
       <div class="cast">
-        <figure><img src="assets/head_keeper.png" alt="The Keeper"><figcaption>The Keeper</figcaption></figure>
-        <figure><img src="assets/head_maya.png" alt="Maya"><figcaption>Maya</figcaption></figure>
-        <figure><img src="assets/head_jonah.png" alt="Jonah"><figcaption>Jonah</figcaption></figure>
-        <figure><img src="assets/head_priya.png" alt="Priya"><figcaption>Priya</figcaption></figure>
+        <figure><img src="assets/head_keeper.png" alt="The Keeper" onerror="this.style.visibility='hidden'"><figcaption>The Keeper</figcaption></figure>
+        <figure><img src="assets/head_maya.png" alt="Maya" onerror="this.style.visibility='hidden'"><figcaption>Maya</figcaption></figure>
+        <figure><img src="assets/head_jonah.png" alt="Jonah" onerror="this.style.visibility='hidden'"><figcaption>Jonah</figcaption></figure>
+        <figure><img src="assets/head_priya.png" alt="Priya" onerror="this.style.visibility='hidden'"><figcaption>Priya</figcaption></figure>
       </div>
       <div class="bandrow" role="group" aria-label="Choose your age band">
         <span class="lbl">I am:</span>
@@ -395,10 +396,10 @@ body.litefx header.top{backdrop-filter:none; -webkit-backdrop-filter:none;}
       planting coins, spotting great deals, and keeping your word.</p>
       <p><b>OPS JUNIORS' BLOCKCHAIN · OPS JUNIORS' MINDSET</b></p>
       <div class="cast">
-        <img src="assets/head_keeper.png" alt="The Keeper">
-        <img src="assets/head_maya.png" alt="Maya">
-        <img src="assets/head_jonah.png" alt="Jonah">
-        <img src="assets/head_priya.png" alt="Priya">
+        <img src="assets/head_keeper.png" alt="The Keeper" onerror="this.style.visibility='hidden'">
+        <img src="assets/head_maya.png" alt="Maya" onerror="this.style.visibility='hidden'">
+        <img src="assets/head_jonah.png" alt="Jonah" onerror="this.style.visibility='hidden'">
+        <img src="assets/head_priya.png" alt="Priya" onerror="this.style.visibility='hidden'">
       </div>
       <p style="margin-bottom:0;">Signed, <b>The Keeper</b> · Author of the books: <b>Honorable Jay Ladon Dickey Sr. EL</b></p>
     </div>
@@ -418,8 +419,8 @@ body.litefx header.top{backdrop-filter:none; -webkit-backdrop-filter:none;}
       <h2>Connections</h2>
       <p>More places to read, watch, and play with the OPS Juniors:</p>
       <div class="famlinks">
-        <a href="../childrens-book-app/index.html">📖 Read OPS JUNIORS' BLOCKCHAIN (Book App)</a>
-        <a href="../ops-juniors-mindset-app/index.html">📗 Read OPS JUNIORS' MINDSET (Book App)</a>
+        <span class="famname">📖 Read OPS JUNIORS' BLOCKCHAIN (Book App)</span>
+        <span class="famname">📗 Read OPS JUNIORS' MINDSET (Book App)</span>
       </div>
       <p>🎬 The movies play on the <a href="https://www.youtube.com/@DominionNetworkOfficial">Dominion Network YouTube channel</a> — watch them there, then come back and play them here.</p>
       <div style="text-align:center; margin-top:14px;">
@@ -445,22 +446,22 @@ body.litefx header.top{backdrop-filter:none; -webkit-backdrop-filter:none;}
     <div class="conncard">
       <h2>🎮 Play It On…</h2>
       <div class="playtiles">
-        <div class="playtile" id="tilePlaystation">
+        <div class="playtile" id="tilePlaystation" hidden>
           <div class="picon">🎮</div>
           <h3>PlayStation</h3>
           <span class="soonbadge">COMING SOON</span>
         </div>
-        <div class="playtile" id="tileXbox">
+        <div class="playtile" id="tileXbox" hidden>
           <div class="picon">🟢</div>
           <h3>Xbox</h3>
           <span class="soonbadge">COMING SOON</span>
         </div>
-        <div class="playtile" id="tileVR">
+        <div class="playtile" id="tileVR" hidden>
           <div class="picon">🥽</div>
           <h3>VR Headset</h3>
           <span class="soonbadge">COMING SOON</span>
         </div>
-        <div class="playtile" id="tilePlayTogether">
+        <div class="playtile" id="tilePlayTogether" hidden>
           <div class="picon">🌍</div>
           <h3>Play Together</h3>
           <span class="soonbadge">COMING SOON</span>
@@ -2314,7 +2315,7 @@ var GODDESS_BANK = [
  { k:["wallet","address"], a:"My Wallet is a real Bitcoin wallet inside the game. A wallet holds keys, not coins! Your address is for sharing — it's how coins find you. A grown-up sets the wallet up and holds the password." },
  { k:["secret","recovery","seed","password"], a:"The recovery words are a SECRET — never share them with anyone, ever. Whoever holds the words holds the wallet. Passwords and sending are grown-up jobs, through the Parent Gate." },
  { k:["message","blockchain"], a:"Build a Message lets you write a short message and put it on the Bitcoin blockchain for the whole world to read — that's the Build a Message button on the Play It On page. A grown-up and the wallet password finish the job." },
- { k:["playstation","xbox","vr","headset","play together"], a:"PlayStation, Xbox, VR Headset, and Play Together are on the Play It On page — they say Coming Soon. You can play with a real game controller today, though!" },
+ { k:["playstation","xbox","vr","headset","play together"], a:"PlayStation, Xbox, VR Headset, and Play Together are on the Play It On page — the console and VR versions are not ready yet. You can play with a real game controller today, though!" },
  { k:["controller","gamepad"], a:"Plug in or pair a game controller — Xbox, PlayStation, or another game pad. The D-pad or stick moves the glowing ring, A/Cross chooses, and B/Circle goes back. The Play It On page shows whether your controller is connected." },
  { k:["install","home screen","phone"], a:"The Install button at the top shows how to put this game on a home screen, on iPhone and on Android." },
  { k:["keeper","maya","jonah","priya","who"], a:"The cast is the Keeper, Maya, Jonah, and Priya — from the OPS Juniors books and movies. The Keeper checks the chain; Maya, Jonah, and Priya learn and teach right alongside you." },
@@ -2466,7 +2467,7 @@ function checkXR(){
     READINESS.xrImmersiveVR = !!ok;
     if(ok){
       st.textContent = "This device can do VR!";
-      btn.textContent = "🥽 Enter VR — Coming Soon";
+      btn.textContent = "🥽 Enter VR";
     }else{
       st.textContent = "This device can't do immersive VR. The regular game works great here!";
       btn.textContent = "🥽 VR: Not Available on This Device";
