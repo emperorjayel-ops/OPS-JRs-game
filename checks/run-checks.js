@@ -53,7 +53,7 @@ function check(name, cond, extra=''){ if(cond){pass++; console.log('PASS |', nam
   check('YOUNG needs-sort completes', await sorter('needs-sort'));
 
   await openAct('iso-builder');
-  for(const val of ['Maya','Jonah','10 Coins']){
+  for(const val of ['Lauren','Milo','10 Coins']){
     await ev(`(function(){var c=[...document.querySelectorAll('.chip')].find(x=>x.textContent==='${val}'&&!x.disabled); if(c)c.click();})()`); await sleep(150);
   }
   await page.waitForFunction(`!!document.getElementById('isoWinBtn')`, {timeout:8000});
@@ -121,7 +121,7 @@ function check(name, cond, extra=''){ if(cond){pass++; console.log('PASS |', nam
   check('OLD keeper-walk completes with fake caught', await won('keeper-walk'));
 
   await openAct('iso-builder');
-  for(const val of ['Maya','Jonah','10 Coins (BTC)','PEACH-2026-001']){
+  for(const val of ['Lauren','Milo','10 Coins (BTC)','PEACH-2026-001']){
     await ev(`(function(){var c=[...document.querySelectorAll('.chip')].find(x=>x.textContent==='${val}'&&!x.disabled); if(c)c.click();})()`); await sleep(150);
   }
   await page.waitForFunction(`!!document.getElementById('isoWinBtn')`, {timeout:8000});

@@ -327,12 +327,16 @@ body.litefx header.top{backdrop-filter:none; -webkit-backdrop-filter:none;}
   <section id="homeView">
     <div class="hero">
       <h1>Play the Books. Play the Movies. 🎬📚</h1>
-      <p>Welcome, Junior! The Keeper, Maya, Jonah and Priya turned their books and movies into games you can <b>do</b>. Build the chain, catch the fake link, plant a coin, hunt the great deal — and earn your stars!</p>
+      <p>Welcome, Junior! The Keeper and the OPS JRs crew turned their books and movies into games you can <b>do</b>. Build the chain, catch the fake link, plant a coin, hunt the great deal — and earn your stars!</p>
       <div class="cast">
-        <figure><img src="assets/head_keeper.png" alt="The Keeper" onerror="this.style.visibility='hidden'"><figcaption>The Keeper</figcaption></figure>
-        <figure><img src="assets/head_maya.png" alt="Maya" onerror="this.style.visibility='hidden'"><figcaption>Maya</figcaption></figure>
-        <figure><img src="assets/head_jonah.png" alt="Jonah" onerror="this.style.visibility='hidden'"><figcaption>Jonah</figcaption></figure>
-        <figure><img src="assets/head_priya.png" alt="Priya" onerror="this.style.visibility='hidden'"><figcaption>Priya</figcaption></figure>
+        <figure><img src="assets/head_keeper.jpg" alt="The Keeper"><figcaption>The Keeper</figcaption></figure>
+        <figure><img src="assets/head_james.jpg" alt="James"><figcaption>James</figcaption></figure>
+        <figure><img src="assets/head_madison.jpg" alt="Madison"><figcaption>Madison</figcaption></figure>
+        <figure><img src="assets/head_lauren.jpg" alt="Lauren"><figcaption>Lauren</figcaption></figure>
+        <figure><img src="assets/head_naomi.jpg" alt="Naomi"><figcaption>Naomi</figcaption></figure>
+        <figure><img src="assets/head_amir.jpg" alt="Amir"><figcaption>Amir</figcaption></figure>
+        <figure><img src="assets/head_milo.jpg" alt="Milo"><figcaption>Milo</figcaption></figure>
+        <figure><img src="assets/head_sunny.jpg" alt="Sunny"><figcaption>Sunny</figcaption></figure>
       </div>
       <div class="bandrow" role="group" aria-label="Choose your age band">
         <span class="lbl">I am:</span>
@@ -396,10 +400,14 @@ body.litefx header.top{backdrop-filter:none; -webkit-backdrop-filter:none;}
       planting coins, spotting great deals, and keeping your word.</p>
       <p><b>OPS JUNIORS' BLOCKCHAIN · OPS JUNIORS' MINDSET</b></p>
       <div class="cast">
-        <img src="assets/head_keeper.png" alt="The Keeper" onerror="this.style.visibility='hidden'">
-        <img src="assets/head_maya.png" alt="Maya" onerror="this.style.visibility='hidden'">
-        <img src="assets/head_jonah.png" alt="Jonah" onerror="this.style.visibility='hidden'">
-        <img src="assets/head_priya.png" alt="Priya" onerror="this.style.visibility='hidden'">
+        <img src="assets/head_keeper.jpg" alt="The Keeper">
+        <img src="assets/head_james.jpg" alt="James">
+        <img src="assets/head_madison.jpg" alt="Madison">
+        <img src="assets/head_lauren.jpg" alt="Lauren">
+        <img src="assets/head_naomi.jpg" alt="Naomi">
+        <img src="assets/head_amir.jpg" alt="Amir">
+        <img src="assets/head_milo.jpg" alt="Milo">
+        <img src="assets/head_sunny.jpg" alt="Sunny">
       </div>
       <p style="margin-bottom:0;">Signed, <b>The Keeper</b> · Author of the books: <b>Honorable Jay Ladon Dickey Sr. EL</b></p>
     </div>
@@ -679,10 +687,14 @@ body.litefx header.top{backdrop-filter:none; -webkit-backdrop-filter:none;}
 /* OPS JUNIORS' Activity Game — Created by OPS' Broker.
    In-session state only: no data collection, no storage, no network calls. */
 var CAST = {
-  keeper:{name:"The Keeper", img:"assets/head_keeper.png"},
-  maya:{name:"Maya", img:"assets/head_maya.png"},
-  jonah:{name:"Jonah", img:"assets/head_jonah.png"},
-  priya:{name:"Priya", img:"assets/head_priya.png"}
+  keeper:{name:"The Keeper", img:"assets/head_keeper.jpg"},
+  james:{name:"James", img:"assets/head_james.jpg"},
+  madison:{name:"Madison", img:"assets/head_madison.jpg"},
+  lauren:{name:"Lauren", img:"assets/head_lauren.jpg"},
+  naomi:{name:"Naomi", img:"assets/head_naomi.jpg"},
+  amir:{name:"Amir", img:"assets/head_amir.jpg"},
+  milo:{name:"Milo", img:"assets/head_milo.jpg"},
+  sunny:{name:"Sunny", img:"assets/head_sunny.jpg"}
 };
 var state = { band:"young", stars:0, done:{}, sound:true, current:null };
 var $ = function(id){ return document.getElementById(id); };
@@ -900,7 +912,7 @@ function startSpotChange(stage){
     for(i=0;i<5;i++) base.push(sym);
     var diffAt=Math.floor(Math.random()*5);
     var diffSym = state.band==="young" ? "🍌" : (sym==="⭐" ? "🌟" : "⭐");
-    stage.innerHTML = speakerHTML("maya","Round "+round+" of "+rounds+": the top chain is the TRUE chain. Somebody changed ONE link in the bottom chain last night. Tap the changed link!")+
+    stage.innerHTML = speakerHTML("lauren","Round "+round+" of "+rounds+": the top chain is the TRUE chain. Somebody changed ONE link in the bottom chain last night. Tap the changed link!")+
       '<div class="chainrow" id="scTop"></div><div class="chainrow" id="scBot"></div><div class="feedback" id="scFb"></div>';
     var top=$("scTop"), bot=$("scBot"), fb=$("scFb");
     base.forEach(function(s){ var b=el("div","block"); b.innerHTML="<span>"+s+"</span><span class='seal'>TRUE</span>"; top.appendChild(b); });
@@ -912,7 +924,7 @@ function startSpotChange(stage){
           fb.className="feedback good"; fb.textContent="You found it! Change one link — and the whole chain can tell. 🔍";
           setTimeout(function(){ if(round<rounds) playRound(); else {
             var st=finishActivity("spot-change", mistakes);
-            stage.innerHTML = speakerHTML("maya","Nothing sneaks past you! A changed link breaks the pattern, and the whole world can check it.") +
+            stage.innerHTML = speakerHTML("lauren","Nothing sneaks past you! A changed link breaks the pattern, and the whole world can check it.") +
               winHTML("You Spotted Every Change!", st, "📖 Read Book Part 2 · 🎬 Watch Movie 4: Change One Link, Break Them All");
           } }, 1300);
         } else {
@@ -956,7 +968,7 @@ function runSorter(stage, cfg){
 /* ============ 4. KEYS, NOT COINS ============ */
 function startKeysCoins(stage){
   runSorter(stage, {
-    id:"keys-coins", who:"jonah",
+    id:"keys-coins", who:"milo",
     intro:"My wallet doesn't hold coins — it holds KEYS! For each card, choose: can I SHARE it with the world, or must I KEEP IT SECRET?",
     binA:{cls:"share", label:"🌍 SHARE it"}, binB:{cls:"secret", label:"🤫 KEEP IT SECRET"},
     items:[
@@ -971,7 +983,7 @@ function startKeysCoins(stage){
     ],
     goodText:function(it){ return it.bin==="A" ? "Right! Addresses are for sharing — that's how coins find you." : "Right! Secrets stay secret. Never share them with anyone, ever."; },
     badText:function(it){ return it.bin==="A" ? "Careful! That one is safe to share — it's just an address." : "WHOA! That one is a SECRET. Whoever holds the secret words holds the coins!"; },
-    winWho:"jonah", winText:"Share the address. Guard the secret words. Say it with me: keys, not coins!",
+    winWho:"milo", winText:"Share the address. Guard the secret words. Say it with me: keys, not coins!",
     winTitle:"You Know the Key Rule!", winTie:"📖 Read Book Part 3 · 🎬 Watch Movie 5: Keys, Not Coins"
   });
 }
@@ -980,17 +992,17 @@ function startKeysCoins(stage){
 function startIsoBuilder(stage){
   var mistakes=0;
   var pockets = state.band==="young" ? [
-    {key:"dbtr", label:"Debtor — who sends", correct:"Maya", chips:["Maya","The Moon","A Peach"]},
-    {key:"cdtr", label:"Creditor — who receives", correct:"Jonah", chips:["Jonah","Nobody","The Chain"]},
+    {key:"dbtr", label:"Debtor — who sends", correct:"Lauren", chips:["Lauren","The Moon","A Peach"]},
+    {key:"cdtr", label:"Creditor — who receives", correct:"Milo", chips:["Milo","Nobody","The Chain"]},
     {key:"amt", label:"Amount and Currency", correct:"10 Coins", chips:["10 Coins","Ten Hugs","A Song"]}
   ] : [
-    {key:"dbtr", label:"Debtor — who sends", correct:"Maya", chips:["Maya","The Moon","A Peach"]},
-    {key:"cdtr", label:"Creditor — who receives", correct:"Jonah", chips:["Jonah","Nobody","The Chain"]},
+    {key:"dbtr", label:"Debtor — who sends", correct:"Lauren", chips:["Lauren","The Moon","A Peach"]},
+    {key:"cdtr", label:"Creditor — who receives", correct:"Milo", chips:["Milo","Nobody","The Chain"]},
     {key:"amt", label:"Amount and Currency", correct:"10 Coins (BTC)", chips:["10 Coins (BTC)","Ten Hugs","A Song"]},
     {key:"uetr", label:"End-to-End ID — the message's name tag", correct:"PEACH-2026-001", chips:["PEACH-2026-001","???","No tag needed"]}
   ];
   var filled={};
-  stage.innerHTML = speakerHTML("priya","All over the world, money messages are written ONE shared way — ISO 20022 — so everybody can read them. Fill every pocket of Maya's message to Jonah!")+
+  stage.innerHTML = speakerHTML("sunny","All over the world, money messages are written ONE shared way — ISO 20022 — so everybody can read them. Fill every pocket of Lauren's message to Milo!")+
     '<div class="pockets" id="isoPockets"></div><div class="feedback" id="isoFb" style="text-align:center;"></div><div id="isoStones"></div>';
   var box=$("isoPockets"), fb=$("isoFb");
   pockets.forEach(function(p){
@@ -1019,16 +1031,16 @@ function startIsoBuilder(stage){
   function isoJourney(){
     var stones=$("isoStones");
     stones.innerHTML='<p style="text-align:center;font-weight:900;">Now watch the message travel — and the End-to-End ID rides along, never changing!</p>'+
-      '<div class="stones"><span class="stone" id="st1">pain.001<br>Maya writes it</span><span class="arrow">➜</span>'+
+      '<div class="stones"><span class="stone" id="st1">pain.001<br>Lauren writes it</span><span class="arrow">➜</span>'+
       '<span class="stone" id="st2">pacs.008<br>Banks carry it</span><span class="arrow">➜</span>'+
-      '<span class="stone" id="st3">camt.053<br>Jonah reads it</span></div>'+
+      '<span class="stone" id="st3">camt.053<br>Milo reads it</span></div>'+
       '<p style="text-align:center;" id="isoDone"></p>';
     ["st1","st2","st3"].forEach(function(id,i){ setTimeout(function(){ $(id).classList.add("lit"); beep(520+i*140,0.15); }, 500*(i+1)); });
     setTimeout(function(){
       var st=finishActivity("iso-builder", mistakes);
       $("isoDone").innerHTML='<button class="bigbtn green" id="isoWinBtn">Finish ✔</button>';
       $("isoWinBtn").addEventListener("click", function(){
-        stage.innerHTML = speakerHTML("priya","Debtor, Creditor, Amount, End-to-End ID — you wrote a message the whole world can read!") +
+        stage.innerHTML = speakerHTML("sunny","Debtor, Creditor, Amount, End-to-End ID — you wrote a message the whole world can read!") +
           winHTML("You're an ISO 20022 Writer!", st, "📖 Read Book Part 4 · 🎬 Watch Movie 8: Write It So the World Can Read It");
       });
     }, 1900);
@@ -1041,7 +1053,7 @@ function startTokenDesigner(stage){
   var colors=[["#e4572e","Sunset Orange"],["#2e7d5b","Chain Green"],["#3a86c8","River Blue"],["#b8860b","Champion Gold"],["#8a4b9e","Royal Purple"]];
   var supplies=["100","1,000","10,000"];
   var symbols=["⭐","🔗","🍑","🪙","🦋"];
-  stage.innerHTML = speakerHTML("maya","In the book, Juniors design their OWN token! Pick a name, a crayon color, how many there will ever be, and a symbol. Then write its record!")+
+  stage.innerHTML = speakerHTML("lauren","In the book, Juniors design their OWN token! Pick a name, a crayon color, how many there will ever be, and a symbol. Then write its record!")+
     '<div style="max-width:560px;margin:0 auto;">'+
     '<label style="font-weight:900;">1) Name your token:</label><br><input class="namein" id="tkName" maxlength="20" placeholder="e.g. PeachStar" style="margin:6px 0 12px;">'+
     '<div style="font-weight:900;">2) Pick a crayon color:</div><div class="crayons" id="tkColors"></div>'+
@@ -1083,7 +1095,7 @@ function startTokenDesigner(stage){
     sndGood();
     $("tkDone").addEventListener("click", function(){
       var st=finishActivity("token-designer", 0);
-      stage.innerHTML = speakerHTML("maya","A name, a supply that never grows, and a record anybody can read — that's a token designed the Junior way!") +
+      stage.innerHTML = speakerHTML("lauren","A name, a supply that never grows, and a record anybody can read — that's a token designed the Junior way!") +
         winHTML("You're a Token Maker!", st, "📖 Read Book Part 5 · 🎬 Watch Movie 9: Bitcoin Had Smart Contracts First");
     });
   });
@@ -1108,12 +1120,12 @@ function startDealDetective(stage){
   function render(){
     if(idx>=rounds.length){
       var st=finishActivity("deal-detective", mistakes);
-      stage.innerHTML = speakerHTML("priya","Eyes open, math on — you can spot a great deal anywhere now, Detective!") +
+      stage.innerHTML = speakerHTML("sunny","Eyes open, math on — you can spot a great deal anywhere now, Detective!") +
         winHTML("Case Closed, Deal Detective!", st, "📖 Read the Mindset Book · 🎬 Watch Movie 11: Spot the Great Deal");
       return;
     }
     var r=rounds[idx];
-    stage.innerHTML = speakerHTML("priya","Case "+(idx+1)+" of "+rounds.length+": two shops, two offers. Tap the GREAT deal!")+
+    stage.innerHTML = speakerHTML("sunny","Case "+(idx+1)+" of "+rounds.length+": two shops, two offers. Tap the GREAT deal!")+
       '<div class="dealpair"><button class="deal" id="ddA">🛒<br>'+r.a+'</button><button class="deal" id="ddB">🛒<br>'+r.b+'</button></div>'+
       '<div class="feedback" id="ddFb" style="text-align:center;"></div>';
     function pick(w){
@@ -1130,7 +1142,7 @@ function startDealDetective(stage){
 /* ============ 8. PLANT A COIN ============ */
 function startPlantCoin(stage){
   var coins=6, planted=0, rounds=0, grown=0;
-  stage.innerHTML = speakerHTML("jonah","Here are 6 coins. Coins in the piggy bank just SIT there — savings don't grow! Tap coins to PLANT them in the garden, then let the seasons pass.")+
+  stage.innerHTML = speakerHTML("milo","Here are 6 coins. Coins in the piggy bank just SIT there — savings don't grow! Tap coins to PLANT them in the garden, then let the seasons pass.")+
     '<div class="coinbank" id="pcBank"></div>'+
     '<div class="garden"><div class="pot"><b>🐷 Piggy Bank (saving)</b><div class="plants" id="pcPiggy">🪙</div><div id="pcPiggyN">1 coin, sitting still</div></div>'+
     '<div class="pot"><b>🌱 Garden (investing)</b><div class="plants" id="pcPlants">🟫🟫🟫</div><div id="pcPlantN">Nothing planted yet</div></div></div>'+
@@ -1161,7 +1173,7 @@ function startPlantCoin(stage){
       $("pcSun").disabled=true;
       var st=finishActivity("plant-coin", 0);
       setTimeout(function(){
-        stage.innerHTML = speakerHTML("jonah","Invest a little, wait, and let it grow — that's the Coin Seed secret!") +
+        stage.innerHTML = speakerHTML("milo","Invest a little, wait, and let it grow — that's the Coin Seed secret!") +
           winHTML("Your Coins Grew!", st, "📖 Read the Mindset Book · 🎬 Watch Movies 10 & 14: Invest a Little, Grow a Lot · The Coin Seed");
       }, 1600);
     }
@@ -1171,7 +1183,7 @@ function startPlantCoin(stage){
 /* ============ 9. NEEDS FIRST SORT ============ */
 function startNeedsSort(stage){
   runSorter(stage, {
-    id:"needs-sort", who:"maya",
+    id:"needs-sort", who:"lauren",
     intro:"Champions put NEEDS first, then wants. For each card: is it a NEED — something we must have — or a WANT — something fun for later?",
     binA:{cls:"need", label:"✅ NEED"}, binB:{cls:"want", label:"🎈 WANT"},
     items:[
@@ -1188,7 +1200,7 @@ function startNeedsSort(stage){
     ],
     goodText:function(it){ return it.bin==="A" ? "Right — needs keep us strong, warm and fed. Needs first!" : "Right — wants are fun, but they wait until needs are covered."; },
     badText:function(it){ return it.bin==="A" ? "Hmm — that's a need! We can't skip the things that keep us healthy." : "That one's a want — fun for later, after the needs are handled."; },
-    winWho:"maya", winText:"Needs first, then put what's left to work. That's the champion order!",
+    winWho:"lauren", winText:"Needs first, then put what's left to work. That's the champion order!",
     winTitle:"You Sorted Like a Champion!", winTie:"📖 Read the Mindset Book · 🎬 Watch Movie 13: Needs First, Then Put It to Work"
   });
 }
@@ -1196,19 +1208,19 @@ function startNeedsSort(stage){
 /* ============ 10. CHAMPION CHOICES ============ */
 function startChampionChoices(stage){
   var scenes=[
-    {who:"maya", story:"Maya promised Jonah she would bring him a peach after lunch. Lunchtime comes… and the last peach looks SO tasty.", q:"What does Maya do?",
-     choices:["Keeps her promise and brings Jonah the peach.","Eats it and hopes Jonah forgets."], right:0,
+    {who:"lauren", story:"Lauren promised Milo she would bring him a peach after lunch. Lunchtime comes… and the last peach looks SO tasty.", q:"What does Lauren do?",
+     choices:["Keeps her promise and brings Milo the peach.","Eats it and hopes Milo forgets."], right:0,
      why:"Your word is your worth! A champion keeps a promise, even when it's hard."},
-    {who:"jonah", story:"Jonah wants a new kite. His neighbor offers him 5 coins to help sweep the yard on Saturday.", q:"What does Jonah do?",
+    {who:"milo", story:"Milo wants a new kite. His neighbor offers him 5 coins to help sweep the yard on Saturday.", q:"What does Milo do?",
      choices:["Says 'I'll buy it with coins I found online for free!'","Earns it first — sweeps the yard, then buys the kite."], right:1,
      why:"Earn it first! Work you can point to is worth more than wishes."},
-    {who:"priya", story:"Priya has a big spelling test on Friday. Tonight she could watch shows… or practice her words for 15 minutes first.", q:"What does Priya do?",
+    {who:"sunny", story:"Sunny has a big spelling test on Friday. Tonight she could watch shows… or practice her words for 15 minutes first.", q:"What does Sunny do?",
      choices:["Practices first — investing in herself — then relaxes.","Skips practice. Tests are for luck!"], right:0,
      why:"Invest in yourself first! Skills you build can never be taken away."},
     {who:"keeper", story:"A Junior says: 'I'll start saving my coins next month. Or next year. Sometime.' The Keeper smiles and says…", q:"What does the Keeper say?",
      choices:["'Start now, not later — even one coin today beats ten coins someday.'","'Waiting is wise. Never begin.'"], right:0,
      why:"Start now, not later! Small beginnings, started today, grow into big things."},
-    {who:"maya", story:"Maya accidentally breaks her friend's pencil. Nobody saw it happen.", q:"What does Maya do?",
+    {who:"lauren", story:"Lauren accidentally breaks her friend's pencil. Nobody saw it happen.", q:"What does Lauren do?",
      choices:["Says nothing — nobody saw!","Tells her friend the truth and says sorry."], right:1,
      why:"Credibility is built in the moments nobody sees. Champions tell the truth."}
   ];
@@ -1640,23 +1652,23 @@ var MODULES = [
         "At the top of the screen you can always see your stars, the Sound button (tap it to turn sound on or off), and the Home button, which takes you back to the home screen from anywhere.",
         "Every button opens its own page. Inside an activity, the All Games button takes you back. If a page gets long, a Back to Top button appears to carry you up again."
       ]},
-    { id:"tut-2", title:"Playing and Submitting Your Work", who:"maya",
+    { id:"tut-2", title:"Playing and Submitting Your Work", who:"lauren",
       paras:[
         "To play, tap the Play button on any activity card. Playing IS your work here — every tap is you doing the lesson.",
         "When you finish an activity, your work is handed in right away: stars appear at the top, and the card gets a Done mark with your stars on it.",
         "Courses work the same way. Open a lesson, read it, then tap the Finished button at the bottom to hand it in. When every lesson in a module is handed in, take the module test: answer every question, then tap Finish Test to hand in your test."
       ]},
-    { id:"tut-3", title:"Checking Your Work", who:"priya",
+    { id:"tut-3", title:"Checking Your Work", who:"sunny",
       paras:[
         "You can check your work any time. The star pill at the top shows every star you have earned, and each activity card shows its Done mark.",
         "On a module page, you can see how many lessons you have finished and your best test score.",
         "After a test, the result page shows your score — and for every question you missed, it shows the right answer, so you can learn from it and try again. Finish all 10 activities and your Junior Keeper Certificate opens!"
       ]},
-    { id:"tut-4", title:"My Wallet and Build a Message", who:"jonah",
+    { id:"tut-4", title:"My Wallet and Build a Message", who:"milo",
       paras:[
         "This game has a real wallet called My Wallet. Remember the big rule from the Blockchain book: a wallet holds KEYS, not coins. Your wallet ADDRESS is for sharing — it is how coins and messages find you.",
         "Your wallet's recovery words are a SECRET. Never share them with anyone, ever — whoever holds the words holds the wallet. A grown-up sets the wallet password through the Parent Gate and keeps the backup words safe with you.",
-        "With Build a Message, you can write a short message and put it on the Bitcoin blockchain for the whole world to read — the way Priya's messages work in the book. Sending coins and putting a message on the chain always need a grown-up and the wallet password. An empty wallet can receive coins and messages, and writing the message costs a small network fee paid in Bitcoin when it is sent."
+        "With Build a Message, you can write a short message and put it on the Bitcoin blockchain for the whole world to read — the way Sunny's messages work in the book. Sending coins and putting a message on the chain always need a grown-up and the wallet password. An empty wallet can receive coins and messages, and writing the message costs a small network fee paid in Bitcoin when it is sent."
       ]}
    ],
    test:[
@@ -1700,19 +1712,19 @@ var MODULES = [
         "If somebody changes even one link, the whole chain can tell — the changed link no longer matches, and every link after it breaks the pattern.",
         "When a link's seal doesn't match the others, the Keeper stops. A fake link never gets to pass."
       ]},
-    { id:"chain-3", title:"Keys, Not Coins!", tie:"📖 Book Part 3 · 🎬 Movie 5", who:"jonah",
+    { id:"chain-3", title:"Keys, Not Coins!", tie:"📖 Book Part 3 · 🎬 Movie 5", who:"milo",
       paras:[
         "Here is the big secret of wallets: a wallet doesn't hold coins — it holds KEYS!",
         "Your wallet ADDRESS is for sharing. It is how coins find you, like the address on an envelope. You can show it to the whole world.",
         "Your SECRET WORDS are the opposite — they are never shared with anyone, ever. Whoever holds the secret words holds the coins, so guard them like treasure."
       ]},
-    { id:"chain-4", title:"Write It So the World Can Read It", tie:"📖 Book Part 4 · 🎬 Movie 8", who:"priya",
+    { id:"chain-4", title:"Write It So the World Can Read It", tie:"📖 Book Part 4 · 🎬 Movie 8", who:"sunny",
       paras:[
         "All over the world, money messages are written ONE shared way — it is called ISO 20022 — so everybody, everywhere, can read them the same way.",
         "A message has pockets, and every pocket has a job: the Debtor is who sends, the Creditor is who receives, the Amount is how much, and the End-to-End ID is the message's own name tag, from start to finish.",
         "When every pocket is filled the right way, the whole world can read your message — no guessing!"
       ]},
-    { id:"chain-5", title:"Design a Token", tie:"📖 Book Part 5 · 🎬 Movie 9", who:"maya",
+    { id:"chain-5", title:"Design a Token", tie:"📖 Book Part 5 · 🎬 Movie 9", who:"lauren",
       paras:[
         "A token is something you design: it gets a name, a symbol, and a supply — the number that will ever exist.",
         "In the Junior way, the supply never grows. If the record says there will be 100, there will be 100 — not 101 when nobody is looking.",
@@ -1748,13 +1760,13 @@ var MODULES = [
    ]},
  { id:"mind-course", icon:"🌟", title:"The Champion Course", book:"From the book OPS JUNIORS' MINDSET",
    lessons:[
-    { id:"mind-1", title:"Plant a Coin", tie:"📖 Mindset Book · 🎬 Movies 10 & 14", who:"jonah",
+    { id:"mind-1", title:"Plant a Coin", tie:"📖 Mindset Book · 🎬 Movies 10 & 14", who:"milo",
       paras:[
         "Coins in a piggy bank just SIT there — savings don't grow!",
         "But plant a coin in the garden, let the seasons pass, and it can grow into more than you planted. That is the Coin Seed secret: invest a little, wait, and let it grow.",
         "Growing takes time and care. Champions plant early and let the seasons do their work."
       ]},
-    { id:"mind-2", title:"Spot the Great Deal", tie:"📖 Mindset Book · 🎬 Movie 11", who:"priya",
+    { id:"mind-2", title:"Spot the Great Deal", tie:"📖 Mindset Book · 🎬 Movie 11", who:"sunny",
       paras:[
         "A Deal Detective never grabs the first offer. A Deal Detective compares!",
         "Eyes open, math on: look at what each offer really gives you, and what it really costs. The same peach for fewer coins is the great deal.",
@@ -1766,7 +1778,7 @@ var MODULES = [
         "Needs first is not about saying no to fun. It is about the ORDER: cover the needs, and then what's left can go to wants — or be put to work!",
         "Needs first, then put what's left to work. That's the champion order."
       ]},
-    { id:"mind-4", title:"Your Word Is Your Worth", tie:"📖 Mindset Book · 🎬 Movies 12, 16, 17 & 18", who:"maya",
+    { id:"mind-4", title:"Your Word Is Your Worth", tie:"📖 Mindset Book · 🎬 Movies 12, 16, 17 & 18", who:"lauren",
       paras:[
         "A champion keeps a promise, even when it's hard — your word is your worth.",
         "Champions earn it first: work you can point to is worth more than wishes. And they invest in themselves — skills you build can never be taken away.",
@@ -1787,11 +1799,11 @@ var MODULES = [
     {q:"A want is something we must have to live.", c:["True","False"], r:1},
     {q:"After the needs are covered, what's left can go to wants — or be put to work.", c:["True","False"], r:0},
     {q:"What is the champion order?", c:["Wants first, needs if anything is left","Needs first, then put what's left to work","Spend everything today"], r:1},
-    {q:"Maya promised to bring Jonah the last peach, and it looks SO tasty. What does a champion do?", c:["Eats it and hopes he forgets","Keeps her promise"], r:1},
+    {q:"Lauren promised to bring Milo the last peach, and it looks SO tasty. What does a champion do?", c:["Eats it and hopes he forgets","Keeps her promise"], r:1},
     {q:"Your word is your worth.", c:["True","False"], r:0},
-    {q:"Jonah wants a kite, and a neighbor offers coins for sweeping the yard. What does a champion do?", c:["Earns it first — sweeps, then buys","Waits for a free kite to fall from the sky"], r:0},
+    {q:"Milo wants a kite, and a neighbor offers coins for sweeping the yard. What does a champion do?", c:["Earns it first — sweeps, then buys","Waits for a free kite to fall from the sky"], r:0},
     {q:"Work you can point to is worth more than wishes.", c:["True","False"], r:0},
-    {q:"Priya has a spelling test Friday. What does a champion do tonight?", c:["Skips practice — tests are for luck","Practices first, then relaxes"], r:1},
+    {q:"Sunny has a spelling test Friday. What does a champion do tonight?", c:["Skips practice — tests are for luck","Practices first, then relaxes"], r:1},
     {q:"Skills you build can be taken away from you.", c:["True","False"], r:1},
     {q:"Investing in yourself means…", c:["Building your skills","Buying the most toys","Sleeping all day"], r:0},
     {q:"When is the champion time to start?", c:["Someday","Next year","Now — even one coin today"], r:2},
@@ -2318,7 +2330,7 @@ var GODDESS_BANK = [
  { k:["playstation","xbox","vr","headset","play together"], a:"PlayStation, Xbox, VR Headset, and Play Together are on the Play It On page — the console and VR versions are not ready yet. You can play with a real game controller today, though!" },
  { k:["controller","gamepad"], a:"Plug in or pair a game controller — Xbox, PlayStation, or another game pad. The D-pad or stick moves the glowing ring, A/Cross chooses, and B/Circle goes back. The Play It On page shows whether your controller is connected." },
  { k:["install","home screen","phone"], a:"The Install button at the top shows how to put this game on a home screen, on iPhone and on Android." },
- { k:["keeper","maya","jonah","priya","who"], a:"The cast is the Keeper, Maya, Jonah, and Priya — from the OPS Juniors books and movies. The Keeper checks the chain; Maya, Jonah, and Priya learn and teach right alongside you." },
+ { k:["keeper","lauren","milo","sunny","james","madison","naomi","amir","who"], a:"The cast is the Keeper, Lauren, Milo and Sunny, plus the rest of the OPS JRs crew: James, Madison, Naomi and Amir. The Keeper checks the chain; Lauren, Milo and Sunny learn and teach right alongside you." },
  { k:["book","movie","watch","read"], a:"Every activity names the book part and movie it comes from. The Connections page links the two book apps, and the movies play on the Dominion Network YouTube channel." },
  { k:["parent","grown-up","grown up","mom","dad"], a:"Grown-up questions are special — they go on the Needs a Grown-up list on this page, saved on this device for a parent or administrator to see. The For Parents page is in the footer, too." },
  { k:["hello","hi","hey"], a:"Hello, Junior! Ask me about the activities, the courses, the tests, your stars, the certificate, or My Wallet." },
